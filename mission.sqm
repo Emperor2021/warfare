@@ -8,7 +8,7 @@ class EditorData
 	toggles=513;
 	class ItemIDProvider
 	{
-		nextID=952;
+		nextID=954;
 	};
 	class MarkerIDProvider
 	{
@@ -17,9 +17,9 @@ class EditorData
 	class Camera
 	{
 		pos[]={24209.088,9.6950684,19075.172};
-		dir[]={0.90372747,-0.4271917,-0.028002214};
-		up[]={0.42698681,0.90416104,-0.013230289};
-		aside[]={-0.03097038,0,-0.99952042};
+		dir[]={0.90372747,-0.42719164,-0.028002214};
+		up[]={0.42698675,0.90416104,-0.013230287};
+		aside[]={-0.03097038,0,-0.99952036};
 	};
 };
 binarizationWanted=0;

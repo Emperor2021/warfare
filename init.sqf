@@ -183,21 +183,3 @@ addMissionEventHandler ["Loaded", {
 		execVM "Client\Init\Init_Client.sqf";
 	};
 }];
-//--- Перехват списания денег для режима бесплатной стройки (CTI_INSTANT_BUILD == 2)
-if (hasInterface) then {
-    // Сохраняем оригинальную функцию
-    private _oldChangeFunds = CTI_CL_FNC_ChangePlayerFunds;
-    
-    // Переопределяем функцию
-    CTI_CL_FNC_ChangePlayerFunds = {
-        params ["_amount"];
-        
-        // Если режим 2 и сумма отрицательная (списание) - пропускаем
-        if (missionNamespace getVariable ["CTI_INSTANT_BUILD", 0] == 2 && _amount < 0) exitWith {
-            // Ничего не делаем, деньги не списываются
-        };
-        
-        // Иначе вызываем оригинальную функцию
-        _amount call _oldChangeFunds;
-    };
-};

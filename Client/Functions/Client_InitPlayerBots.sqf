@@ -266,7 +266,7 @@ if (count _vehiclesToSpawn > 0) then {
         clearBackpackCargoGlobal _veh;
 
         _veh addMagazineCargoGlobal ["30Rnd_556x45_Stanag", 15];
-        _veh addMagazineCargoGlobal ["30Rnd_6539_caseless_green", 15];
+        _veh addMagazineCargoGlobal ["30Rnd_65x39_caseless_green", 15];
         _veh addItemCargoGlobal ["FirstAidKit", 5];
         _veh addItemCargoGlobal ["ToolKit", 1];
 

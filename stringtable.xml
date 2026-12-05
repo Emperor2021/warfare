@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project name="Online Help Menu">
-	<Package name="Main">
+<Project name="Warfare2026">
+	<Package name="Online Help Menu">
 		<Key ID="STR_Welcome_Screen">
 			<Original>Welcome Screen</Original>
 			<Russian>Экран приветствия</Russian>
@@ -129,7 +129,6 @@
 			<Original>&lt;t size='1.4' color='#2394ef'&gt;Current Credits&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;- &lt;t color='#e8bd12'&gt;Benny&lt;/t&gt; for the mission&lt;br /&gt;- &lt;t color='#e8bd12'&gt;Bl1p, Fluit&lt;/t&gt; for random AI skill&lt;br /&gt;- &lt;t color='#e8bd12'&gt;=ATM=Pokertour&lt;/t&gt; for ATM airdrop&lt;br /&gt;- &lt;t color='#e8bd12'&gt;Prodavec&lt;/t&gt; for Map Markers titling&lt;br /&gt;- &lt;t color='#e8bd12'&gt;^HS^&lt;/t&gt; for writting the diary help &lt;br /&gt;- &lt;t color='#e8bd12'&gt;Farooq&lt;/t&gt; for his original idea of a revive script &lt;br /&gt;- &lt;t color='#e8bd12'&gt;Sari&lt;/t&gt; for updating the sanitize scripts &lt;br /&gt;- &lt;t color='#e8bd12'&gt;John681611&lt;/t&gt; for his original idea of offroad aug.&lt;br /&gt;- &lt;t color='#e8bd12'&gt;Henroth&lt;/t&gt; for his Aircraft loadout customisation framework.&lt;br /&gt;&lt;br /&gt;&lt;t color='#e8bd12'&gt;And of course, everyone who gave feedback and bug reports.&lt;/t&gt;&lt;br /&gt;</Original>
 			<Russian>&lt;t size='1.4' color='#2394ef'&gt;Благодарности&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;- &lt;t color='#e8bd12'&gt;Benny&lt;/t&gt; создатель миссии&lt;br /&gt;- &lt;t color='#e8bd12'&gt;Bl1p, Fluit&lt;/t&gt; for random AI skill&lt;br /&gt;- &lt;t color='#e8bd12'&gt;=ATM=Pokertour&lt;/t&gt; for ATM airdrop&lt;br /&gt;- &lt;t color='#e8bd12'&gt;Prodavec&lt;/t&gt; за обозначение маркеров на карте&lt;br /&gt;- &lt;t color='#e8bd12'&gt;^HS^&lt;/t&gt; for writting the diary help &lt;br /&gt;- &lt;t color='#e8bd12'&gt;Farooq&lt;/t&gt; for his original idea of a revive script &lt;br /&gt;- &lt;t color='#e8bd12'&gt;Sari&lt;/t&gt; for updating the sanitize scripts &lt;br /&gt;- &lt;t color='#e8bd12'&gt;John681611&lt;/t&gt; for his original idea of offroad aug.&lt;br /&gt;- &lt;t color='#e8bd12'&gt;Henroth&lt;/t&gt; for his Aircraft loadout customisation framework.&lt;br /&gt;- &lt;t color='#e8bd12'&gt;SteelRat&lt;/t&gt; за подсказки в скриптах и немного кода.&lt;br /&gt;&lt;br /&gt;&lt;t color='#e8bd12'&gt;И конечно же, каждый кто оставил отзыв и сообщение об ошибке.&lt;/t&gt;&lt;br /&gt;</Russian>
 		</Key>
-
 		<Key ID="STR_CTI_AMMOINFO_AMMO">
 			<Original>AMMO</Original>
 			<Russian>БОЕКОМПЛЕКТ</Russian>
@@ -150,12 +149,8 @@
 			<Original>HEALTH</Original>
 			<Russian>ЗДОРОВЬЕ</Russian>
 		</Key>
-
-
 	</Package>
-</Project>
-<Project name="Parameters">
-	<Package name="Main">
+	<Package name="Parameters">
 		<Key ID="STR_CTI_AI_TEAMS_ENABLED">
 			<Original>AI: Teams</Original>
 			<Russian>Группы Ботов вместо Игроков</Russian>
@@ -773,9 +768,7 @@
 			<Russian>Новый</Russian>
 		</Key>
 	</Package>
-</Project>
-<Project name="Debriefing">
-	<Package name="Main">
+	<Package name="Debriefing">
 		<Key ID="STR_Mission_Completed">
 			<Original>Mission Completed</Original>
 			<Russian>Миссия Выполнена</Russian>
@@ -821,9 +814,7 @@
 			<Russian>Вы наверное не заметили, но противоположная команда нуждается в игроках, пожалуйста присоединитесь к ней!</Russian>
 		</Key>
 	</Package>
-</Project>
-<Project name="Dialogs">
-	<Package name="Main">
+	<Package name="Dialogs">
 		<Key ID="STR_Icon_Tablet">
 			<Original>Open tablet</Original>
 			<Russian>Открыть планшет</Russian>
@@ -1417,9 +1408,7 @@
 			<Russian>Почему это произошло:\n1)	Вы убили союзника, или его технику\n2)	Или ваши боты убили союзника или его технику\n3)	На ваших минах подорвались союзники, или их боты\n4)	Вы пытались заложить взрывчатку на базе\n5)	Вы убили вражеский HQ в первые 60 минут игры\n\nЧтобы предотвратить подобные инциденты в будущем\nВнимательно следите по карте,  за перемещением ваших союзников,\nЕсли вы не уверены что это враг, можно спрашивать через VON или текстовым сообщением,  перед уничтожением (желательно в синий чат)\n\nТехника всех трех команд отличается по цвету ( Зелёные, Коричневые, Светло серые )</Russian>
 		</Key>
 	</Package>
-</Project>
-<Project name="StratMode_Tablet">
-	<Package name="Events_UI_Interact">
+	<Package name="StratMode_Tablet">
 		<Key ID="STR_Tooltip_HALO_Jump">
 			<Original>HALO Jump (%1 min. %2 sec.)</Original>
 			<Russian>HALO Прыжок (%1 мин. %2 сек.)</Russian>
@@ -1464,8 +1453,6 @@
 			<Original>SOLD</Original>
 			<Russian>ПРОДАНО</Russian>
 		</Key>
-	</Package>
-	<Package name="Events_UI_TabletMain">
 		<Key ID="STR_Eject_Com_UI">
 			<Original>Eject Com. (%1/%2)</Original>
 			<Russian>Изгнать Ком. (%1/%2)</Russian>
@@ -1486,8 +1473,6 @@
 			<Original>Net-Recon.</Original>
 			<Russian>Сеть-Подкл.</Russian>
 		</Key>
-	</Package>
-	<Package name="Events_UI_TabletVideoSettingsMenu">
 		<Key ID="STR_View_Distance_VSM">
 			<Original>View Distance: %1</Original>
 			<Russian>Видимость общее: %1</Russian>
@@ -1536,8 +1521,6 @@
 			<Original>Tactical hud: Off</Original>
 			<Russian>Тактический HUD: Выкл</Russian>
 		</Key>
-	</Package>
-	<Package name="GUI_TabletMain">
 		<Key ID="STR_MAX_MISSION_TIME">
 			<Original>Mission Time: &lt;t color='#d4ceff'&gt;%1D %2:%3:%4&lt;/t&gt;,&lt;br/&gt;Max. Mission time: &lt;t color='#d4ceff'&gt;%5 h&lt;/t&gt;&lt;br /&gt;</Original>
 			<Russian>Время Миссии: &lt;t color='#d4ceff'&gt;%1Д %2:%3:%4&lt;/t&gt;,&lt;br/&gt;Макс. Время Миссии: &lt;t color='#d4ceff'&gt;%5 ч&lt;/t&gt;&lt;br /&gt;</Russian>
@@ -1559,15 +1542,11 @@
 			<Russian>&lt;t&gt;Значение Удержанных Городов: &lt;t color='#66baff'&gt;%1$&lt;/t&gt;/ %2$&lt;/t&gt;&lt;br /&gt;Победа : &lt;t color='#ff9900'&gt;%3$&lt;/t&gt;&lt;br /&gt;</Russian>
 		</Key>
 	</Package>
-</Project>
-<Project name="Other Strings">
-	<Package name="Game.hpp">
+	<Package name="Other Strings">
 		<Key ID="STR_OnLoadMission">
 			<Original>Give up hope, everyone who enters here.</Original>
 			<Russian>Оставь надежду, всяк сюда входящий.</Russian>
 		</Key>
-	</Package>
-	<Package name="NameOfTowns">
 		<Key ID="STR_Map_Theater_Ruins">
 			<Original>Theater Ruins</Original>
 			<Russian>Руины Театра</Russian>
@@ -1588,8 +1567,6 @@
 			<Original>Military Base</Original>
 			<Russian>Военная База</Russian>
 		</Key>
-	</Package>
-	<Package name="Events_UI_BuildMenu">
 		<Key ID="STR_Walls_On">
 			<Original>Auto-Align Walls: On</Original>
 			<Russian>Авто-Выравнивание Стен: Вкл</Russian>
@@ -1626,14 +1603,10 @@
 			<Original>&lt;t color='#ff9900'&gt;Cancel Fast building&lt;t&gt;</Original>
 			<Russian>&lt;t color='#ff9900'&gt;Отменить строительство&lt;t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="Events_UI_RespawnMenu">
 		<Key ID="STR_UI_RespawnMenu">
 			<Original>Respawning at &lt;t color='#BAFF81'&gt;%1&lt;/t&gt; in &lt;t color='#EBC451'&gt;%2&lt;/t&gt; seconds</Original>
 			<Russian>Возрождение на &lt;t color='#BAFF81'&gt;%1&lt;/t&gt; через &lt;t color='#EBC451'&gt;%2&lt;/t&gt; секунд</Russian>
 		</Key>
-	</Package>
-	<Package name="Events_UI_GearMenu">
 		<Key ID="STR_UI_GearMenu">
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;&lt;t align='left'&gt;The template could not be created since some items does not meet the current &lt;t color='#F5D363'&gt;Gear&lt;/t&gt; upgrade level&lt;/t&gt;</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;&lt;t align='left'&gt;Шаблон не может быть создан, так как некоторые элементы не соответствует текущему уровню улучшения &lt;t color='#F5D363'&gt;Снаряжения&lt;/t&gt;&lt;/t&gt;</Russian>
@@ -1650,8 +1623,6 @@
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;&lt;t align='left'&gt;Templates may only be removed from the &lt;t color='#eaff96'&gt;Template&lt;/t&gt; tab&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;&lt;img image='Rsc\Pictures\icon_wf_building_barracks.paa' size='2.5'/&gt;</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;&lt;t align='left'&gt;Шаблоны могут быть удалены только из раздела &lt;t color='#eaff96'&gt;Шаблоны&lt;/t&gt;&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;&lt;img image='Rsc\Pictures\icon_wf_building_barracks.paa' size='2.5'/&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="Events_UI_UpgradeMenu">
 		<Key ID="STR_Upgrade_Start">
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;&lt;t color='#F5D363'&gt;%1&lt;/t&gt; upgrade has started.</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Улучшение &lt;t color='#F5D363'&gt;%1&lt;/t&gt; начато.</Russian>
@@ -1676,8 +1647,6 @@
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Only the Commander may perform upgrades.</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Только Командир может начинать улучшения.</Russian>
 		</Key>
-	</Package>
-	<Package name="Events_UI_PurchaseMenu">
 		<Key ID="STR_Purchase_Empty">
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Empty vehicles may not be purchased for other groups.</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Пустая техника не может быть куплена для других групп.</Russian>
@@ -1710,8 +1679,6 @@
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;The factory shouldn't be in use in order to buy an independent salvager.</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Завод не используется для покупки Независимого Утилизаторщика.</Russian>
 		</Key>
-	</Package>
-	<Package name="Events_UI_TeamsMenu">
 		<Key ID="STR_UI_Teams_Transfered">
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Transfered &lt;t color='%1'&gt;$%2&lt;/t&gt; to group &lt;t color='#55bcfc'&gt;%3&lt;/t&gt;.</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Отправлено &lt;t color='%1'&gt;$%2&lt;/t&gt; группе &lt;t color='#55bcfc'&gt;%3&lt;/t&gt;.</Russian>
@@ -1724,8 +1691,6 @@
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;You do not have enough resources to perform this operation.</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;У вас не хватает средств для этого.</Russian>
 		</Key>
-	</Package>
-	<Package name="Events_UI_TransferResourcesMenu">
 		<Key ID="STR_Group_Resources">
 			<Original>Group Resources: &lt;t color='%1'&gt;$%2&lt;/t&gt;</Original>
 			<Russian>Ресурсы Группы: &lt;t color='%1'&gt;$%2&lt;/t&gt;</Russian>
@@ -1750,8 +1715,6 @@
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Request of transfer of &lt;t color='%1'&gt;$%2&lt;/t&gt; to %3 sent to server</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Запрос о передаче &lt;t color='%1'&gt;$%2&lt;/t&gt; %3 отправлен серверу</Russian>
 		</Key>
-	</Package>
-	<Package name="Action_RepairHQ">
 		<Key ID="STR_RepairHQ">
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Attempting to repair the HQ...</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Пробуем отремонтировать КШМ...</Russian>
@@ -1772,8 +1735,6 @@
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;The repair vehicle has moved too far from the HQ.</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Ремонтная машина далеко находится от КШМ.</Russian>
 		</Key>
-	</Package>
-	<Package name="Client_DisplayMessage">
 		<Key ID="STR_Award_Bounty">
 			<Original>Kill reward  %2: $%1</Original>
 			<Russian>Награда за убийство  %2: $%1</Russian>
@@ -1878,8 +1839,6 @@
 			<Original>Player %1 destroyed enemy %2.</Original>
 			<Russian>Игрок %1 уничтожил вражеский %2.</Russian>
 		</Key>
-	</Package>
-	<Package name="Client_Init_Client">
 		<Key ID="STR_Begin_Tut">
 			<Original>Loading...</Original>
 			<Russian>Загрузка...</Russian>
@@ -1896,8 +1855,6 @@
 			<Original>Sending to tutorial area...</Original>
 			<Russian>Отправка в зону обучения...</Russian>
 		</Key>
-	</Package>
-	<Package name="TUTORIAL_run">
 		<Key ID="STR_End_Tutorial">
 			<Original>Tutorial ended...</Original>
 			<Russian>Обучение закончено...</Russian>
@@ -1910,14 +1867,10 @@
 			<Original>Waiting for group creation...</Original>
 			<Russian>Ожидание создания группы...</Russian>
 		</Key>
-	</Package>
-	<Package name="Client_OnPlayerFired">
 		<Key ID="STR_Missile_Range">
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;BE AWARE&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Missile range is&lt;br /&gt; &lt;t color='#ccffaf'&gt; %1 Meters &lt;/t&gt;</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;ПРЕДУПРЕЖДЕНИЕ&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Дальность полёта у ракет&lt;br /&gt; &lt;t color='#ccffaf'&gt; %1 Метров &lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="Client_OnPurchaseOrderReceived">
 		<Key ID="STR_Buy_Notify">
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;%4&lt;t&gt;Your &lt;t color='#ccffaf'&gt;%1&lt;/t&gt; has arrived from the &lt;t color='#fcffaf'&gt;%2&lt;/t&gt; at grid &lt;t color='#beafff'&gt;%3&lt;/t&gt;&lt;/t&gt;</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;%4&lt;t&gt;Ваш &lt;t color='#ccffaf'&gt;%1&lt;/t&gt; прибыл с &lt;t color='#fcffaf'&gt;%2&lt;/t&gt; в коорд. &lt;t color='#beafff'&gt;%3&lt;/t&gt;&lt;/t&gt;</Russian>
@@ -1930,14 +1883,10 @@
 			<Original>&lt;t size='1.3' color='#BB0000'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;%2&lt;t&gt;Your &lt;t color='#ccffaf'&gt;%1&lt;/t&gt; order has been &lt;t color='#fcffaf'&gt;Denied&lt;/t&gt;, too much units in group.</Original>
 			<Russian>&lt;t size='1.3' color='#BB0000'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;%2&lt;t&gt;Ваш заказ &lt;t color='#ccffaf'&gt;%1&lt;/t&gt; &lt;t color='#fcffaf'&gt;Отклонён&lt;/t&gt;, слишко много юнитов в группе.</Russian>
 		</Key>
-	</Package>
-	<Package name="Client_OnStructureConstructed">
 		<Key ID="STR_Structure_Constructed">
 			<Original>%1 now available (%2).</Original>
 			<Russian>%1 доступны в коорд. - (%2).</Russian>
 		</Key>
-	</Package>
-	<Package name="Client_OnFriendlyStructureDestroyed">
 		<Key ID="STR_Structure_Destroyed">
 			<Original>%1 Destroyed (%2)!</Original>
 			<Russian>%1 уничтожен в коорд. - (%2)!</Russian>
@@ -1946,8 +1895,6 @@
 			<Original>%1 Sold (%2)!</Original>
 			<Russian>%1 в коорд. - (%2) продан!</Russian>
 		</Key>
-	</Package>
-	<Package name="Client_PlacingBuilding">
 		<Key ID="STR_Base_Areas_Limit_Reached">
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br/&gt;&lt;br/&gt;The base area limit has been reached.</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br/&gt;&lt;br/&gt;Достигнуто максимальное количество баз.</Russian>
@@ -1960,20 +1907,14 @@
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br/&gt;&lt;br/&gt;You can not build two bases nearby!</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br/&gt;&lt;br/&gt;Нельзя строить рядом две базы!</Russian>
 		</Key>
-	</Package>
-	<Package name="REV_obj_init">
 		<Key ID="STR_Action_Suicide">
 			<Original>&lt;t color='#C90000'&gt;Suicide&lt;/t&gt;</Original>
 			<Russian>&lt;t color='#C90000'&gt;Суицид&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="Client_DeleteSelectedBot">
 		<Key ID="STR_CTI_DeleteSelectedBot">
 			<Original>Delete Bot</Original>
 			<Russian>Удалить бота</Russian>
 		</Key>
-	</Package>
-	<Package name="Strat_mode_Init">
 		<Key ID="STR_Strat">
 			<Original>Strat: %1 </Original>
 			<Russian>Доклад: %1 </Russian>
@@ -1982,14 +1923,10 @@
 			<Original>Mortar Team - %1</Original>
 			<Russian>Миномёты - %1</Russian>
 		</Key>
-	</Package>
-	<Package name="SM_AdaptGroup">
 		<Key ID="STR_AdaptGroup">
 			<Original>Group size is now : %1 </Original>
 			<Russian>Текущий размер группы : %1 </Russian>
 		</Key>
-	</Package>
-	<Package name="SM_TownPriority">
 		<Key ID="STR_TownPriority">
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Priority Target&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Click near the town you want to activate next. &lt;br /&gt; It wont be activated until it is available for capture.&lt;br /&gt; Once disactivated, the priority target will be removed. &lt;br /&gt;Current priority target :&lt;t color='#2394ef'&gt; %1 &lt;/t&gt;</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Приоритетная цель&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Кликните на нужном городе для его активации. &lt;br /&gt; Он будет активирован и доступен для захвата.&lt;br /&gt; После деактивации, приоритетная цель будет удалена. &lt;br /&gt;Текущая приоритетная цель : :&lt;t color='#2394ef'&gt; %1 &lt;/t&gt;</Russian>
@@ -2010,14 +1947,10 @@
 			<Original>Commander is disactivating %1</Original>
 			<Russian>Командир Дезактивировал %1</Russian>
 		</Key>
-	</Package>
-	<Package name="SM_Allow_Capture">
 		<Key ID="STR_TownInactive">
 			<Original>Town %1 is now Inactive</Original>
 			<Russian>&lt;t color='#33FF00'&gt;Город %1 теперь Неактивный&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="SM_RepairVehicule">
 		<Key ID="STR_StartingRepairsVehicle">
 			<Original>Starting Repairs</Original>
 			<Russian>Начинаем ремонт</Russian>
@@ -2050,14 +1983,10 @@
 			<Original>&lt;t color='#86F078'&gt;Lock&lt;/t&gt;</Original>
 			<Russian>&lt;t color='#86F078'&gt;Блокировать&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="SM_Action_Build">
 		<Key ID="STR_Action_Build">
 			<Original>Building</Original>
 			<Russian>Строим</Russian>
 		</Key>
-	</Package>
-	<Package name="SM_AttachStatics">
 		<Key ID="STR_ST_Load">
 			<Original>ST LOAD :: Static Loaded : %1 in %2 </Original>
 			<Russian>ST LOAD :: Обьект Загружен : %1 в %2 </Russian>
@@ -2070,32 +1999,22 @@
 			<Original>ST LOAD :: No Static/Crate found, it must be behind your offroad</Original>
 			<Russian>ST LOAD :: Нет обьектов, позади вашей машины, которые можно загрузить </Russian>
 		</Key>
-	</Package>
-	<Package name="town_markers">
 		<Key ID="STR_MarkerActive">
 			<Original>%1 :: %2 :: Is active</Original>
 			<Russian>%1 :: %2 :: Активный</Russian>
 		</Key>
-	</Package>
-	<Package name="town_resistance">
 		<Key ID="STR_TownActive">
 			<Original>Town %1 is now Active</Original>
 			<Russian>&lt;t color='#FF0000'&gt;Город %1 Активный&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="DYNG_waitforgroup">
 		<Key ID="STR_WaitForGroup">
 			<Original>Please either join or create a group</Original>
 			<Russian>Пожалуйста присоединитесь к группе или создайте новую</Russian>
 		</Key>
-	</Package>
-	<Package name="Units_East">
 		<Key ID="STR_Mobile_Gear_Access_Crate">
 			<Original>Mobile Gear access Crate</Original>
 			<Russian>Ящик с мобильным снаряжением</Russian>
 		</Key>
-	</Package>
-	<Package name="SA_Action_Pack">
 		<Key ID="STR_UnpackingVehicle">
 			<Original>Unpacking</Original>
 			<Russian>Распаковка</Russian>
@@ -2108,32 +2027,22 @@
 			<Original>Error: The vehicle needs to be empty,unlocked and not moving to perform that action</Original>
 			<Russian>Ошибка: Техника должна быть пустой, открытой и не двигаться для выполнения данной операции</Russian>
 		</Key>
-	</Package>
-	<Package name="UAV_Range">
 		<Key ID="STR_UAV_Range">
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;Information&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;You have lost connection to your UAV. Maximum range is &lt;t color='#ccffaf'&gt;%1 meters.&lt;/t&gt;</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Вы потеряли связь с вашим маленьким БПЛА. Макс.дальность - &lt;t color='#ccffaf'&gt;%1 метров.&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="SM_COM_UnSet_Client">
 		<Key ID="STR_LeftCommand">
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;You have been relieved of command.&lt;/t&gt;</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Вы покинули пост командира!&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="GUI_UpgradeMenu">
 		<Key ID="STR_GUI_UPGRADES_LABELS">
 			<Original>Running: &lt;t color='#F5D363'&gt;%1 :: %2 s left.&lt;/t&gt;</Original>
 			<Russian>Запущено: &lt;t color='#F5D363'&gt;%1 Осталось:: %2 сек.&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="GUI_TeamsMenu">
 		<Key ID="STR_GUI_Resources">
 			<Original>Resources: &lt;t color='%1'&gt;$%2&lt;/t&gt;</Original>
 			<Russian>Ресурсы: &lt;t color='%1'&gt;$%2&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="GUI_PurchaseMenu">
 		<Key ID="STR_GUI_Group_Size">
 			<Original>&lt;t align='right'&gt;Group Size: &lt;t color='#66baff'&gt;%1&lt;/t&gt;/%2&lt;/t&gt;</Original>
 			<Russian>&lt;t align='right'&gt;Размер Группы: &lt;t color='#66baff'&gt;%1&lt;/t&gt;/%2&lt;/t&gt;</Russian>
@@ -2142,8 +2051,6 @@
 			<Original>&lt;t align='left'&gt;Group Size: &lt;t color='#66baff'&gt;%1&lt;/t&gt;/%2+%3&lt;/t&gt;</Original>
 			<Russian>&lt;t align='left'&gt;Размер Группы: &lt;t color='#66baff'&gt;%1&lt;/t&gt;/%2+%3&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="GUI_TransferResourcesMenu">
 		<Key ID="STR_Сmd_Pool">
 			<Original>&lt;t align='left'&gt;Commander Pool:&lt;/t&gt; &lt;t align='right' color='%1'&gt;$%2&lt;/t&gt;</Original>
 			<Russian>&lt;t align='left'&gt;Доля Командира:&lt;/t&gt; &lt;t align='right' color='%1'&gt;$%2&lt;/t&gt;</Russian>
@@ -2160,14 +2067,10 @@
 			<Original>&lt;t align='left'&gt;Player Resources:&lt;/t&gt; &lt;t align='right' color='%1'&gt;$%2&lt;/t&gt;</Original>
 			<Russian>&lt;t align='left'&gt;Ресурсы Игрока:&lt;/t&gt; &lt;t align='right' color='%1'&gt;$%2&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="Common_CreateUnit">
 		<Key ID="STR_Common_CreateUnit_Remote_Control">
 			<Original>&lt;t color='#ff9900'&gt;Remote Control&lt;/t&gt;</Original>
 			<Russian>&lt;t color='#ff9900'&gt;Удаленное Управление&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="Functions_UI_UpgradeMenu">
 		<Key ID="STR_UI_Dependencies">
 			<Original>Dependencies:</Original>
 			<Russian>Зависимости:</Russian>
@@ -2188,8 +2091,6 @@
 			<Original>&lt;t color='#76F563' shadow='1'&gt;The maximum upgrade level has been reached.&lt;/t&gt;</Original>
 			<Russian>&lt;t color='#76F563' shadow='1'&gt;Достигнут макс. уровень улучшения&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="HUD_UpdateInfo">
 		<Key ID="STR_CTI_Net">
 			<Original>&lt;t color='#ff0000'&gt;Forced Dis.&lt;/t&gt;</Original>
 			<Russian>&lt;t color='#ff0000'&gt;Отключены от сети.&lt;/t&gt;</Russian>
@@ -2218,8 +2119,6 @@
 			<Original>Base %1/%2 | </Original>
 			<Russian>База %1/%2 | </Russian>
 		</Key>
-	</Package>
-	<Package name="HUD_UpdateVehicle">
 		<Key ID="STR_TROPHY_Ammo">
 			<Original> |  Trophy : &lt;t color='%3'&gt;%1&lt;/t&gt;|&lt;t color='%4'&gt;%2&lt;/t&gt;</Original>
 			<Russian> |  Trophy : &lt;t color='%3'&gt;%1&lt;/t&gt;|&lt;t color='%4'&gt;%2&lt;/t&gt;</Russian>
@@ -2232,8 +2131,6 @@
 			<Original>Net: %1 &lt;br /&gt;---------&lt;br /&gt;</Original>
 			<Russian>Сеть: %1 &lt;br /&gt;---------&lt;br /&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="atm_airdrop">
 		<Key ID="STR_HALO_No_Funds">
 			<Original>Not enough funds</Original>
 			<Russian>Недостаточно средств для этого!</Russian>
@@ -2254,8 +2151,6 @@
 			<Original>&lt;t size='1.3' color='#2394ef'&gt;HALO JUMP&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;GEAR LOADED &lt;br /&gt;</Original>
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;HALO ПРЫЖОК&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;СНАРЯЖЕНИЕ ЗАГРУЖЕНО&lt;br /&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="Common_InitializeNetVehicle">
 		<Key ID="STR_Eject_With_Parachute">
 			<Original>&lt;t color='#C90000'&gt;Eject With Parachute&lt;/t&gt;</Original>
 			<Russian>&lt;t color='#C90000'&gt;Выпрыгнуть с парашютом&lt;/t&gt;</Russian>
@@ -2264,8 +2159,6 @@
 			<Original>&lt;t color='#C90000'&gt;Eject Players&lt;/t&gt;</Original>
 			<Russian>&lt;t color='#C90000'&gt;Высадить игроков&lt;/t&gt;</Russian>
 		</Key>
-	</Package>
-	<Package name="Client_OnJailed">
 		<Key ID="STR_OnJailed_Escape">
 			<Original>Nice try!</Original>
 			<Russian>Хорошая попытка!</Russian>
@@ -2283,9 +2176,7 @@
 			<Russian>Прогулка никогда не заканчивается!</Russian>
 		</Key>
 	</Package>
-</Project>
-<Project name="Upgrades_East_West">
-	<Package name="Main">
+	<Package name="Upgrades_East_West">
 		<Key ID="STR_Up_Barracks">
 			<Original>Barracks</Original>
 			<Russian>Казармы</Russian>
@@ -2314,7 +2205,7 @@
 			<Original>Factory: Aircraft Factory</Original>
 			<Russian>Завод Авиа Техники</Russian>
 		</Key>
-			<Key ID="STR_Up_Aircraft_Factory_Descr">
+		<Key ID="STR_Up_Aircraft_Factory_Descr">
 			<Original>Unlock better aircraft units</Original>
 			<Russian>Разблокировать новую авиа технику</Russian>
 		</Key>
@@ -2491,9 +2382,7 @@
 			<Russian>Применяется когда ваша сеть была взломана</Russian>
 		</Key>
 	</Package>
-</Project>
-<Project name="Base_East_West">
-	<Package name="Main">
+	<Package name="Base_East_West">
 		<Key ID="STR_Light_Vehicle_Factory">
 			<Original>Light Vehicle Factory</Original>
 			<Russian>Завод Легкой Техники</Russian>
@@ -2575,14 +2464,7 @@
 			<Russian>Беспилотная техника</Russian>
 		</Key>
 	</Package>
-</Project>
-
-
-
-
-
-<Project name="Nuke">
-	<Package name="Parameters">
+	<Package name="Nuke">
 		<Key ID="STR_CTI_NUKE_SEPARATOR">
 			<Original>===================== Nuclear weapon =======================</Original>
 			<Russian>===================== Ядерное оружие =======================</Russian>
@@ -2615,8 +2497,6 @@
 			<Original>ICBM: Flight time</Original>
 			<Russian>МБР: Время полёта</Russian>
 		</Key>
-	</Package>
-	<Package name="Upgrade">
 		<Key ID="STR_CTI_NUKE_UPGRADE">
 			<Original>Nuclear weapon</Original>
 			<Russian>Ядерное оружие</Russian>
@@ -2625,8 +2505,6 @@
 			<Original>Allows the commander make the launch of ICBM.&lt;br/&gt;Allows the players make the drop of nuclear device.</Original>
 			<Russian>Даёт возможность командиру произвести запуск МБР.&lt;br/&gt;Даёт возможность игрокам произвести сброс ядерного устройства.</Russian>
 		</Key>
-	</Package>
-	<Package name="Other">
 		<Key ID="STR_CTI_NUKE_LAUNCH">
 			<Original>&lt;t color='#C90000'&gt;Launch ICBM&lt;/t&gt;</Original>
 			<Russian>&lt;t color='#C90000'&gt;Запуск МБР&lt;/t&gt;</Russian>
@@ -2652,12 +2530,7 @@
 			<Russian>&lt;t size='1.3' color='#C90000'&gt;ВНИМАНИЕ!&lt;/t&gt;&lt;br/&gt;&lt;br/&gt;Ядерное устройство активировано.&lt;br/&gt;Детонация произойдёт вблизи поверхности.&lt;br/&gt;Поддерживайте безопасную высоту.&lt;br/&gt;Производите сброс с безопасной высоты.</Russian>
 		</Key>
 	</Package>
-</Project>
-
-
-
-<Project name="town">
-	<Package name="Names">
+	<Package name="town">
 		<Key ID="str_fortress">
 			<Original>fortress</Original>
 			<Russian>крепость</Russian>
@@ -2714,22 +2587,22 @@
 			<Original>Bickleigh</Original>
 			<Russian>Бикли</Russian>
 		</Key>
-    <Key ID="str_Agia_Pelagia">
+		<Key ID="str_Agia_Pelagia">
 			<Original>Agia-Pelagia</Original>
 			<Russian>Айя-Пелагия</Russian>
 		</Key>
 		<Key ID="str_Trachia">
-    	<Russian>Трахия</Russian>
-    	<English>Trachia</English>
-    </Key>
+			<Russian>Трахия</Russian>
+			<English>Trachia</English>
+		</Key>
 		<Key ID="str_Mazi">
-    	<Russian>Мази</Russian>
-    	<English>Mazi</English>
+			<Russian>Мази</Russian>
+			<English>Mazi</English>
 		</Key>
 		<Key ID="str_Livadi">
-     	<Russian>Ливади</Russian>
-     	<English>Livadi</English>
-    </Key>
+			<Russian>Ливади</Russian>
+			<English>Livadi</English>
+		</Key>
 		<Key ID="str_siga">
 			<Original>Siga</Original>
 			<Russian>Сига</Russian>
@@ -2802,11 +2675,8 @@
 			<Original>highway 9</Original>
 			<Russian>Шоссе 9</Russian>
 		</Key>
-
 	</Package>
-</Project>
-<Project name="Platforms">
-	<Package name="Names">
+	<Package name="Platforms">
 		<Key ID="STR_Platform_Navy_Base">
 			<Original>Navy Base</Original>
 			<Russian>База ВМФ</Russian>
@@ -2836,31 +2706,19 @@
 			<Russian>Ветряная электростанция</Russian>
 		</Key>
 	</Package>
-</Project>
-
-<Project name="Additional Map Screen Information">
-	<Package name="Main">
+	<Package name="Additional Map Screen Information">
 		<Key ID="STR_Additional_Map_Screen_Information">
 			<Original>Income (my/commander): %1/%2 | Funds (my/commander): %3/%4 | HQ cost: %5 | Skill my units: %6</Original>
 			<Russian>Доход (мой/командира): %1/%2 | Средства (мои/командира): %3/%4 | Стоимость КШМ: %5 | Скилл моих юнитов: %6</Russian>
 		</Key>
 	</Package>
-</Project>
-<Project name="Piers">
-	<Package name="Main">
+	<Package name="Piers">
 		<Key ID="STR_Pier_Buy_Boat">
 			<Original>&lt;t color='#e67b09'&gt;Buy %1 (%2$)&lt;/t&gt;</Original>
 			<Russian>&lt;t color='#e67b09'&gt;Купить %1 (%2$)&lt;/t&gt;</Russian>
 		</Key>
 	</Package>
-</Project>
-
-
-
-
-
-<Project name="AZ for BECTI">
-	<Package name="Main">
+	<Package name="AZ for BECTI">
 		<Key ID="STR_AZ_GroupsHide">
 			<Original>Hide groups</Original>
 			<Russian>Скрыть группы</Russian>
@@ -2885,8 +2743,6 @@
 			<Original>Show map</Original>
 			<Russian>Показать карту</Russian>
 		</Key>
-	</Package>
-	<Package name="AZ_RscUnitsCamera">
 		<Key ID="STR_AZ_Menu_Options_FixHQ">
 			<Original>Fix HQ</Original>
 			<Russian>Восстановить КШМ</Russian>
@@ -2931,8 +2787,6 @@
 			<Original>Switching view mode between normal, night (NVG) and thermal.</Original>
 			<Russian>Переключение между нормальным, ночным (ПНВ) и тепловым режимами.</Russian>
 		</Key>
-	</Package>
-	<Package name="Client_ParseMatchInfo">
 		<Key ID="STR_AZ_MatchInfo_Header">
 			<Original>&lt;t size='1.5' color='#00C900' align='center'&gt;Info&lt;/t&gt;&lt;br /&gt;</Original>
 			<Russian>&lt;t size='1.5' color='#00C900' align='center'&gt;Информация&lt;/t&gt;&lt;br /&gt;</Russian>
@@ -2982,14 +2836,7 @@
 			<Russian>Количество игроков: &lt;t color='#0000FF'&gt;%1&lt;/t&gt; | &lt;t color='#FF0000'&gt;%2&lt;/t&gt;&lt;br /&gt;</Russian>
 		</Key>
 	</Package>
-</Project>
-
-
-
-
-
-<Project name="Big FOB">
-	<Package name="Main">
+	<Package name="Big FOB">
 		<Key ID="STR_BigFOB_Action_Convert">
 			<Original>&lt;t color='#e67b09'&gt;Convert to big FOB (50000$)&lt;/t&gt;</Original>
 			<Russian>&lt;t color='#e67b09'&gt;Преобразовать в большой ДОТ (50000$)&lt;/t&gt;</Russian>
@@ -3015,14 +2862,7 @@
 			<Russian>&lt;t size='1.3' color='#2394ef'&gt;Информация&lt;/t&gt;&lt;br /&gt;&lt;br /&gt;Достигнут лимит.</Russian>
 		</Key>
 	</Package>
-</Project>
-
-
-
-
-
-<Project name="Client_KeyHandler">
-	<Package name="Main">
+	<Package name="Client_KeyHandler">
 		<Key ID="STR_CTI_KeyHandler_ForceLock_1">
 			<Original>For forcing locks you need the toolkit.</Original>
 			<Russian>Для взлома замков вам нужен набор инструментов.</Russian>
@@ -3187,220 +3027,162 @@
 			<Original>Those Keys may be found after selecting &lt;t color='#bd9df2'&gt;Custom Controls&lt;/t&gt; from the 'Show' filter.</Original>
 			<Russian>Клавиши можно найти, выбрав &lt;t color='#bd9df2'&gt;Пользовательское управление&lt;/t&gt; в фильтре 'Показать'.</Russian>
 		</Key>
-	</Package>
-</Project>
-
-<Container name="BECTI_Custom_Bot_Spawner">
-    
 		<Key ID="STR_BECTI_SpawningBots">
-    			<Original>We are requesting %1 support soldiers...</Original>
-   				<Russian>Запрашиваем %1 бойцов поддержки...</Russian>
-    </Key>
-			<Key ID="STR_CTI_RequestingVehicle_Custom">
-    		<Original>Requesting vehicle %1...</Original>
-    		<Russian>Запрашиваем технику %1...</Russian>
-			</Key>
-
-			<Key ID="STR_BECTI_AlreadyHasSquad">
-        <English> You already have a combat-ready squad. Spawning canceled.</English>
-        <Russian> У вас уже есть боеспособный отряд. Спавн ботов отменен.</Russian>
-       </Key>
-        
-				<Key ID="STR_CTI_InfantryArrived_Custom">
-            <English> %1 support soldiers have arrived!</English>
-            <Russian> Прибыли %1 бойца поддержки!</Russian>
-        </Key>
-        
-				<Key ID="STR_CTI_VehicleArrived_Custom">
-            <English> Vehicle %1 with crew has arrived!</English>
-            <Russian> Прибыла техника %1 с экипажем!</Russian>
-        </Key>
-        
-				<Key ID="STR_CTI_SquadReady_Custom">
-            <English> The squad is ready for combat operations!</English>
-            <Russian> Отряд готов к выполнению боевых задач!</Russian>
-        </Key>
-        <Key ID="STR_CTI_ERROR">
-            <English> ОШИБКА: Не удалось создать!</English>
-            <Russian> ERROR: Failed to create</Russian>
-        </Key>
-
-</Container>
-
-<Container name="GEAR_LOADED">
-    <Key ID="CTI_GEAR_LOADED">
-        <English> GEAR ISSUED</English>
-        <Russian> СНАРЯЖЕНИЕ ВЫДАНО</Russian>
-    </Key>
-
-<Project name="Warfare2026">
-  <Package name="Intel_Report_Custom">
-    <Container name="HQ_Report">
-      
-      <Key ID="STR_CTI_Intel_Time_Hours_Mins">
-        <English>%1 h. %2 min. ago</English>
-        <Russian>%1 ч. %2 мин. назад</Russian>
-      </Key>
-
-      <Key ID="STR_CTI_Intel_Time_Hours">
-        <English>%1 h. ago</English>
-        <Russian>%1 ч. назад</Russian>
-      </Key>
-
-      <Key ID="STR_CTI_Intel_Time_Mins">
-        <English>%1 min. ago</English>
-        <Russian>%1 мин. назад</Russian>
-      </Key>
-
-      <Key ID="STR_CTI_Intel_Time_Default">
-        <English>about an hour ago</English>
-        <Russian>около часа назад</Russian>
-      </Key>
-
-      <Key ID="STR_CTI_Intel_Report">
-        <English>Intel: Enemy HQ was spotted %1 approximately %2 km away from our positions.</English>
-        <Russian>Разведка: Штаб противника %1 был замечен примерно в %2 км от наших позиций.</Russian>
-      </Key>
-<Key ID="STR_CTI_UPGRADES_START_LEVEL">
-    <English>Starting Base Upgrades</English>
-    <Russian>Стартовые улучшения баз</Russian>
-</Key>
-<Key ID="STR_CTI_UPGRADES_START_LEVEL_0">
-    <English>Default (Level 0)</English>
-    <Russian>По умолчанию (с 0 уровня)</Russian>
-</Key>
-<Key ID="STR_CTI_UPGRADES_START_LEVEL_1">
-    <English>All Upgrades Maxed</English>
-    <Russian>Все улучшения на Максимум</Russian>
-</Key>
-    </Container>
-  </Package>
-</Project>
-</Key>
-<Key ID="STR_CTI_UPGRADES_START_LEVEL_0">
-    <English>Default (Level 0)</English>
-    <Russian>По умолчанию (с 0 уровня)</Russian>
-</Key>
-<Key ID="STR_CTI_UPGRADES_START_LEVEL_1">
-    <English>All Upgrades Maxed</English>
-    <Russian>Все улучшения на Максимум</Russian>
-</Key>
-    </Container>
-  </Package>
-
-<Package name="Artillery">
-        <Key ID="STR_Artillery_Unitsl">
-            <English>Artillery Units</English>
-            <Russian>список артиллерийских установок</Russian>
-        </Key>
-      </Package>
-</Project>
-
-<Package name="CrewRoles">
-        <Key ID="STR_CREW_DRIVER_SHORT">
-            <English>D</English>
-            <Russian>В</Russian>
-        </Key>
-        <Key ID="STR_CREW_COMMANDER_SHORT">
-            <English>C</English>
-            <Russian>К</Russian>
-        </Key>
-        <Key ID="STR_CREW_GUNNER_SHORT">
-            <English>G</English>
-            <Russian>С</Russian>
-        </Key>
-        <Key ID="STR_CREW_TURRET_SHORT">
-            <English>G</English>
-            <Russian>С</Russian>
-        </Key>
-        <Key ID="STR_CREW_CARGO_SHORT">
-            <English>P</English>
-            <Russian>П</Russian>
-        </Key>
-    </Package>
-
-	<Package name="EndGameAnalysis">
+			<Original>We are requesting %1 support soldiers...</Original>
+			<Russian>Запрашиваем %1 бойцов поддержки...</Russian>
+		</Key>
+		<Key ID="STR_CTI_RequestingVehicle_Custom">
+			<Original>Requesting vehicle %1...</Original>
+			<Russian>Запрашиваем технику %1...</Russian>
+		</Key>
+		<Key ID="STR_BECTI_AlreadyHasSquad">
+			<English> You already have a combat-ready squad. Spawning canceled.</English>
+			<Russian> У вас уже есть боеспособный отряд. Спавн ботов отменен.</Russian>
+		</Key>
+		<Key ID="STR_CTI_InfantryArrived_Custom">
+			<English> %1 support soldiers have arrived!</English>
+			<Russian> Прибыли %1 бойца поддержки!</Russian>
+		</Key>
+		<Key ID="STR_CTI_VehicleArrived_Custom">
+			<English> Vehicle %1 with crew has arrived!</English>
+			<Russian> Прибыла техника %1 с экипажем!</Russian>
+		</Key>
+		<Key ID="STR_CTI_SquadReady_Custom">
+			<English> The squad is ready for combat operations!</English>
+			<Russian> Отряд готов к выполнению боевых задач!</Russian>
+		</Key>
+		<Key ID="STR_CTI_ERROR">
+			<English> ОШИБКА: Не удалось создать!</English>
+			<Russian> ERROR: Failed to create</Russian>
+		</Key>
+		<Key ID="CTI_GEAR_LOADED">
+			<English> GEAR ISSUED</English>
+			<Russian> СНАРЯЖЕНИЕ ВЫДАНО</Russian>
+		</Key>
+	</Package>
+	<Package name="Warfare2026">
+		<Key ID="STR_CTI_Intel_Time_Hours_Mins">
+			<English>%1 h. %2 min. ago</English>
+			<Russian>%1 ч. %2 мин. назад</Russian>
+		</Key>
+		<Key ID="STR_CTI_Intel_Time_Hours">
+			<English>%1 h. ago</English>
+			<Russian>%1 ч. назад</Russian>
+		</Key>
+		<Key ID="STR_CTI_Intel_Time_Mins">
+			<English>%1 min. ago</English>
+			<Russian>%1 мин. назад</Russian>
+		</Key>
+		<Key ID="STR_CTI_Intel_Time_Default">
+			<English>about an hour ago</English>
+			<Russian>около часа назад</Russian>
+		</Key>
+		<Key ID="STR_CTI_Intel_Report">
+			<English>Intel: Enemy HQ was spotted %1 approximately %2 km away from our positions.</English>
+			<Russian>Разведка: Штаб противника %1 был замечен примерно в %2 км от наших позиций.</Russian>
+		</Key>
+		<Key ID="STR_CTI_UPGRADES_START_LEVEL">
+			<English>Starting Base Upgrades</English>
+			<Russian>Стартовые улучшения баз</Russian>
+		</Key>
+		<Key ID="STR_CTI_UPGRADES_START_LEVEL_0">
+			<English>Default (Level 0)</English>
+			<Russian>По умолчанию (с 0 уровня)</Russian>
+		</Key>
+		<Key ID="STR_CTI_UPGRADES_START_LEVEL_1">
+			<English>All Upgrades Maxed</English>
+			<Russian>Все улучшения на Максимум</Russian>
+		</Key>
+		<Key ID="STR_Artillery_Unitsl">
+			<English>Artillery Units</English>
+			<Russian>список артиллерийских установок</Russian>
+		</Key>
+		<Key ID="STR_CREW_DRIVER_SHORT">
+			<English>D</English>
+			<Russian>В</Russian>
+		</Key>
+		<Key ID="STR_CREW_COMMANDER_SHORT">
+			<English>C</English>
+			<Russian>К</Russian>
+		</Key>
+		<Key ID="STR_CREW_GUNNER_SHORT">
+			<English>G</English>
+			<Russian>С</Russian>
+		</Key>
+		<Key ID="STR_CREW_TURRET_SHORT">
+			<English>G</English>
+			<Russian>С</Russian>
+		</Key>
+		<Key ID="STR_CREW_CARGO_SHORT">
+			<English>P</English>
+			<Russian>П</Russian>
+		</Key>
 		<Key ID="STR_EndGame_SpectatorHint">
 			<English>&lt;t size='1.5' color='#00FF00' align='center'&gt;GAME ENDED&lt;/t&gt;&lt;br/&gt;&lt;br/&gt;You have been switched to &lt;t color='#FFFF00'&gt;Spectator Mode&lt;/t&gt;.&lt;br/&gt;All units are revealed on the map.&lt;br/&gt;&lt;br/&gt;Results screen in 3 minutes.</English>
 			<Russian>&lt;t size='1.5' color='#00FF00' align='center'&gt;ИГРА ЗАВЕРШЕНА&lt;/t&gt;&lt;br/&gt;&lt;br/&gt;Вы переведены в режим &lt;t color='#FFFF00'&gt;Наблюдателя&lt;/t&gt;.&lt;br/&gt;Все юниты раскрыты на карте.&lt;br/&gt;&lt;br/&gt;Экран результатов через 3 минуты.</Russian>
 		</Key>
+		<Key ID="STR_CTI_AUTO_REARM_START">
+			<Original>Your vehicle is being rearmed. Please wait...</Original>
+			<Russian>Идёт перезарядка техники. Пожалуйста, подождите...</Russian>
+		</Key>
+		<Key ID="STR_CTI_AUTO_REARM_DONE">
+			<Original>Your vehicle has been automatically rearmed at the ammo supply point.</Original>
+			<Russian>Ваша техника автоматически перезаряжена на пункте боепитания.</Russian>
+		</Key>
 	</Package>
-<Package name="Auto_Rearm">
-    <Key ID="STR_CTI_AUTO_REARM_START">
-        <Original>Your vehicle is being rearmed. Please wait...</Original>
-        <Russian>Идёт перезарядка техники. Пожалуйста, подождите...</Russian>
-    </Key>
-    <Key ID="STR_CTI_AUTO_REARM_DONE">
-        <Original>Your vehicle has been automatically rearmed at the ammo supply point.</Original>
-        <Russian>Ваша техника автоматически перезаряжена на пункте боепитания.</Russian>
-    </Key>
-
-</Package>
-<Project name="SVB">
-    <Package name="SpawnPoints">
-
-        <Key ID="STR_SVB_Spawn_Barracks">
-            <Original>Infantry Spawn Point</Original>
-            <Russian>Точка появления пехоты</Russian>
-        </Key>
-
-        <Key ID="STR_SVB_Spawn_Light">
-            <Original>Light Vehicle Spawn Point</Original>
-            <Russian>Точка появления лёгкой техники</Russian>
-        </Key>
-
-        <Key ID="STR_SVB_Spawn_Heavy">
-            <Original>Heavy Vehicle Spawn Point</Original>
-            <Russian>Точка появления тяжёлой техники</Russian>
-        </Key>
-
-        <Key ID="STR_SVB_Spawn_Ammo">
-            <Original>Ammo Spawn Point</Original>
-            <Russian>Точка появления боеприпасов</Russian>
-        </Key>
-
-        <Key ID="STR_SVB_Spawn_Repair">
-            <Original>Repair Spawn Point</Original>
-            <Russian>Точка появления запчастей</Russian>
-        </Key>
-
-        <Key ID="STR_SVB_Spawn_Air">
-            <Original>Aircraft Spawn Point</Original>
-            <Russian>Точка появления авиации</Russian>
-        </Key>
-
-        <Key ID="STR_SVB_Spawn_Naval">
-            <Original>Naval Spawn Point</Original>
-            <Russian>Морская точка появления</Russian>
-        </Key>
-    </Package>
-						<Package name="RespawnMenu">
-        <Key ID="STR_SVB_Respawn_MapTitle">
-            <Original>Location Map</Original>
-            <Russian>Карта локаций</Russian>
-        </Key>
-				<Key ID="STR_SVB_Respawn_HQ">
-            <Original>Headquarters (MHQ)</Original>
-            <Russian>КШМ (командно-штабная машина)</Russian>
-        </Key>
-        <Key ID="STR_SVB_Respawn_Structure">
-            <Original>Structure</Original>
-            <Russian>Строение</Russian>
-        </Key>
-        <Key ID="STR_SVB_Respawn_Leader">
-            <Original>[LEADER] %1</Original>
-            <Russian>[КОМАНДИР] %1</Russian>
-        </Key>
-        <Key ID="STR_SVB_Respawn_TimeFormat">
-            <Original>(%1 s)</Original>
-            <Russian>(%1 с)</Russian>
-        </Key>
-				<Key ID="STR_SVB_DeathCam_KillLine">
-            <Original>YOU GOT KILLED AND OWNED BY: %1</Original>
-            <Russian>ТЕБЯ УБИЛ И ОБОСАЛ: %1</Russian>
-        </Key>
-    </Package>
-	<Package name="TownBuyout">
+	<Package name="SVB">
+		<Key ID="STR_SVB_Spawn_Barracks">
+			<Original>Infantry Spawn Point</Original>
+			<Russian>Точка появления пехоты</Russian>
+		</Key>
+		<Key ID="STR_SVB_Spawn_Light">
+			<Original>Light Vehicle Spawn Point</Original>
+			<Russian>Точка появления лёгкой техники</Russian>
+		</Key>
+		<Key ID="STR_SVB_Spawn_Heavy">
+			<Original>Heavy Vehicle Spawn Point</Original>
+			<Russian>Точка появления тяжёлой техники</Russian>
+		</Key>
+		<Key ID="STR_SVB_Spawn_Ammo">
+			<Original>Ammo Spawn Point</Original>
+			<Russian>Точка появления боеприпасов</Russian>
+		</Key>
+		<Key ID="STR_SVB_Spawn_Repair">
+			<Original>Repair Spawn Point</Original>
+			<Russian>Точка появления запчастей</Russian>
+		</Key>
+		<Key ID="STR_SVB_Spawn_Air">
+			<Original>Aircraft Spawn Point</Original>
+			<Russian>Точка появления авиации</Russian>
+		</Key>
+		<Key ID="STR_SVB_Spawn_Naval">
+			<Original>Naval Spawn Point</Original>
+			<Russian>Морская точка появления</Russian>
+		</Key>
+		<Key ID="STR_SVB_Respawn_MapTitle">
+			<Original>Location Map</Original>
+			<Russian>Карта локаций</Russian>
+		</Key>
+		<Key ID="STR_SVB_Respawn_HQ">
+			<Original>Headquarters (MHQ)</Original>
+			<Russian>КШМ (командно-штабная машина)</Russian>
+		</Key>
+		<Key ID="STR_SVB_Respawn_Structure">
+			<Original>Structure</Original>
+			<Russian>Строение</Russian>
+		</Key>
+		<Key ID="STR_SVB_Respawn_Leader">
+			<Original>[LEADER] %1</Original>
+			<Russian>[КОМАНДИР] %1</Russian>
+		</Key>
+		<Key ID="STR_SVB_Respawn_TimeFormat">
+			<Original>(%1 s)</Original>
+			<Russian>(%1 с)</Russian>
+		</Key>
+		<Key ID="STR_SVB_DeathCam_KillLine">
+			<Original>YOU GOT KILLED AND OWNED BY: %1</Original>
+			<Russian>ТЕБЯ УБИЛ И ОБОСАЛ: %1</Russian>
+		</Key>
 		<Key ID="STR_SVB_TownBuyout_Param">
 			<Original>Town buyout via negotiator</Original>
 			<Russian>Выкуп городов через переговорщика</Russian>
@@ -3445,7 +3227,7 @@
 			<Original>The town already changed hands — funds refunded</Original>
 			<Russian>Город уже сменил владельца — деньги возвращены</Russian>
 		</Key>
-				<Key ID="STR_SVB_TownBuyout_DealFriendly">
+		<Key ID="STR_SVB_TownBuyout_DealFriendly">
 			<Original>Ally is buying %1 for $%2. Protect the negotiator for %3 sec!</Original>
 			<Russian>Союзник выкупает %1 за $%2. Защити переговорщика %3 сек!</Russian>
 		</Key>
@@ -3470,5 +3252,14 @@
 			<Russian>Переговорщик убит своими во время сделки. Деньги потеряны, город остаётся нейтральным.</Russian>
 		</Key>
 	</Package>
+	<Package name="SVB_Fixups">
+		<Key ID="STR_CREW_PILOT_SHORT">
+			<English>P</English>
+			<Russian>П</Russian>
+		</Key>
+		<Key ID="STR_DISENGAGE">
+			<English>Disengage</English>
+			<Russian>Прекратить бой</Russian>
+		</Key>
+	</Package>
 </Project>
-

@@ -184,7 +184,6 @@ _sections = [
 
     // --- Городской завод ---
     [CTI_FACTORY_TOWN, [
-        ["SUV_01_base_red_F", "", "", 1000, 5, 0],
         ["C_Hatchback_01_sport_F", "", "", 2000, 5, 0],
         ["Box_East_Wps_F", "", "", 125, 5, 0],
         ["Box_East_Ammo_F", "", "", 100, 5, 0],

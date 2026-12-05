@@ -198,7 +198,6 @@ missionNamespace setVariable [format ["CTI_%1_%2Units", _side, CTI_NAVAL], _u];
 _u = ['B_soldier_LAT2_F'];
 _u = _u		+ ['B_supplyCrate_F']; // ящик БК 
 _u = _u		+ ['B_Quadbike_01_F'];
-_u = _u		+ ['SUV_01_base_blue_F']; // new
 _u = _u		+ ['C_Hatchback_01_sport_F']; // new
 _u = _u		+ ['B_G_Offroad_01_F'];
 _u = _u		+ ['B_MRAP_01_hmg_F'];
