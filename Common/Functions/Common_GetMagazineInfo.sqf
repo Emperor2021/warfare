@@ -10,7 +10,6 @@ params ["_magazineClass", "_data"];
 
 // Проверка входящих параметров
 if (isNil "_magazineClass" || {_magazineClass == ""}) exitWith {
-    diag_log "[ARTILLERY ERROR] CTI_CO_FNC_GetMagazineInfo: _magazineClass is nil or empty";
     [0, 0, 0, 0, 0]
 };
 
@@ -20,19 +19,15 @@ private _total = 0;
 private _current = 0;
 private _found = false;
 
-diag_log format ["[ARTILLERY] CTI_CO_FNC_GetMagazineInfo: Searching for %1", _magazineClass];
-
 // ============================================
 // 1. Ищем в технике артиллерии из меню
 // ============================================
 private _artilleryArray = uiNamespace getVariable ["cti_dialog_ui_artillerymenu_artillery", []];
-diag_log format ["[ARTILLERY] Artillery array count: %1", count _artilleryArray];
 
 {
     private _piece = _x select 0;
     if (!isNull _piece && alive _piece) then {
         private _mags = magazinesAmmo _piece;
-        diag_log format ["[ARTILLERY] Checking %1, magazines: %2", typeOf _piece, count _mags];
         {
             private _magClass = _x select 0;
             private _ammoCount = _x select 1;
@@ -44,9 +39,6 @@ diag_log format ["[ARTILLERY] Artillery array count: %1", count _artilleryArray]
                 _current = _current + _ammoCount;
                 _total = _total + _maxCount;
                 _found = true;
-                
-                diag_log format ["[ARTILLERY] Found %1 in artillery %2: %3/%4 (total: %5)", 
-                    _magazineClass, typeOf _piece, _ammoCount, _maxCount, _current];
             };
         } forEach _mags;
     };
@@ -56,24 +48,26 @@ diag_log format ["[ARTILLERY] Artillery array count: %1", count _artilleryArray]
 // 2. Если не нашли - ищем во всех vehicles
 // ============================================
 if (!_found) then {
-    diag_log "[ARTILLERY] Not found in artillery array, searching all vehicles";
+
     {
-        if (alive _x) then {
-            private _mags = magazinesAmmo _x;
+        // Сохраняем технику в отдельную переменную,
+        // иначе внутренний forEach по магазинам перетрёт _x
+        private _veh = _x;
+
+        if (alive _veh) then {
+            private _mags = magazinesAmmo _veh;
+
             {
                 private _magClass = _x select 0;
                 private _ammoCount = _x select 1;
-                
+
                 if (_magClass == _magazineClass) then {
-                    private _maxCount = getNumber(configFile >> "CfgMagazines" >> _magazineClass >> "count");
+                    private _maxCount = getNumber (configFile >> "CfgMagazines" >> _magazineClass >> "count");
                     if (_maxCount == 0) then { _maxCount = 1 };
-                    
+
                     _current = _current + _ammoCount;
                     _total = _total + _maxCount;
                     _found = true;
-                    
-                    diag_log format ["[ARTILLERY] Found %1 in vehicle %2: %3/%4", 
-                        _magazineClass, typeOf _x, _ammoCount, _maxCount];
                 };
             } forEach _mags;
         };
@@ -84,18 +78,22 @@ if (!_found) then {
 // 3. Если все еще не нашли - проверяем игроков
 // ============================================
 if (!_found) then {
-    diag_log format ["[ARTILLERY] No ammo found for %1, checking players", _magazineClass];
+
     {
-        if (alive _x) then {
-            private _mags = magazinesAmmo _x;
+        // Сохраняем юнита отдельно, чтобы не перетереть _x во внутреннем цикле
+        private _unit = _x;
+
+        if (alive _unit) then {
+            private _mags = magazinesAmmo _unit;
+
             {
                 private _magClass = _x select 0;
                 private _ammoCount = _x select 1;
-                
+
                 if (_magClass == _magazineClass) then {
-                    private _maxCount = getNumber(configFile >> "CfgMagazines" >> _magazineClass >> "count");
+                    private _maxCount = getNumber (configFile >> "CfgMagazines" >> _magazineClass >> "count");
                     if (_maxCount == 0) then { _maxCount = 1 };
-                    
+
                     _current = _current + _ammoCount;
                     _total = _total + _maxCount;
                     _found = true;
@@ -106,13 +104,14 @@ if (!_found) then {
 };
 
 // ============================================
-// 4. Если все еще 0 - используем стандартные значения
+// 4. Если снаряды не найдены - возвращаем пустой боекомплект
 // ============================================
 if (!_found || _total == 0) then {
-    diag_log format ["[ARTILLERY] No ammo found for %1, using defaults", _magazineClass];
+
     _total = getNumber(configFile >> "CfgMagazines" >> _magazineClass >> "count");
     if (_total == 0) then { _total = 32 };
-    _current = _total;
+
+    _current = 0;
 };
 
 // Получаем данные о снаряде
@@ -142,7 +141,5 @@ if (count _data >= 3) then {
 };
 
 private _result = [_current, _total, _flightTime, _dispersion, _reloadTime];
-diag_log format ["[ARTILLERY] CTI_CO_FNC_GetMagazineInfo result for %1: %2 (found: %3)", 
-    _magazineClass, _result, _found];
 
 _result

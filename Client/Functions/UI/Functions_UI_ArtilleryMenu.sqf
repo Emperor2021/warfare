@@ -1,3 +1,5 @@
+// Client\Functions\UI\Functions_UI_ArtilleryMenu.sqf
+
 CTI_UI_Artillery_GetTeamArtillery = {
 	private ["_available", "_types", "_vehicles"];
 	_available = [];
@@ -60,12 +62,10 @@ CTI_UI_Artillery_GetArtilleryRange = {
     params ["_ranges"];
 
     if (isNil "_ranges") exitWith {
-        diag_log "ARTY ERROR: _ranges = NIL";
         [0,0]
     };
 
     if ((count _ranges) == 0) exitWith {
-        diag_log "ARTY ERROR: empty range array";
         [0,0]
     };
 
@@ -74,12 +74,6 @@ CTI_UI_Artillery_GetArtilleryRange = {
     if (_setup < 0) then {_setup = 0};
 
     if (_setup >= count _ranges) then {
-        diag_log format [
-            "ARTY ERROR: setup=%1 count=%2",
-            _setup,
-            count _ranges
-        ];
-
         _setup = (count _ranges) - 1;
     };
 
@@ -104,14 +98,16 @@ CTI_UI_Artillery_CreateArtilleryMarker = {
 	_range_min = _this select 1;
 	_range_max = _this select 2;
 
-	_marker_min = createMarkerLocal [Format ["cti_artillery_%1", CTI_P_MarkerIterator], getPos _artillery];CTI_P_MarkerIterator = CTI_P_MarkerIterator + 1;
+	_marker_min = createMarkerLocal [Format ["cti_artillery_%1", CTI_P_MarkerIterator], getPos _artillery];
+	CTI_P_MarkerIterator = CTI_P_MarkerIterator + 1;
 	_marker_min setMarkerAlphaLocal 0;
 	_marker_min setMarkerColorLocal "ColorBlack";
 	_marker_min setMarkerShapeLocal "ELLIPSE";
 	_marker_min setMarkerBrushLocal "SOLID";
 	_marker_min setMarkerSizeLocal [_range_min, _range_min];
 
-	_marker_max = createMarkerLocal [Format ["cti_artillery_%1", CTI_P_MarkerIterator], getPos _artillery];CTI_P_MarkerIterator = CTI_P_MarkerIterator + 1;
+	_marker_max = createMarkerLocal [Format ["cti_artillery_%1", CTI_P_MarkerIterator], getPos _artillery];
+	CTI_P_MarkerIterator = CTI_P_MarkerIterator + 1;
 	_marker_max setMarkerAlphaLocal 0;
 	_marker_max setMarkerColorLocal "ColorBlack";
 	_marker_max setMarkerShapeLocal "ELLIPSE";
@@ -142,7 +138,7 @@ CTI_UI_Artillery_GetSelectedArtilleryArray = {
 	_artillery_array = _this;
 
 	_return = [];
-	{_return pushBack  (_artillery_array select _x)} forEach (lbSelection ((uiNamespace getVariable "cti_dialog_ui_artillerymenu") displayCtrl 290014));
+	{_return pushBack (_artillery_array select _x)} forEach (lbSelection ((uiNamespace getVariable "cti_dialog_ui_artillerymenu") displayCtrl 290014));
 
 	_return
 };
@@ -156,7 +152,6 @@ CTI_UI_Artillery_UpdateInfoDisplay = {
     if (isNull _display) exitWith {};
     
     if (typeName _magInfo != "ARRAY") then {
-        diag_log format ["[ARTILLERY ERROR] _magInfo is not array: %1", _magInfo];
         _magInfo = [0, 0, 0, 0, 0];
     };
     
@@ -288,9 +283,6 @@ CTI_UI_Artillery_UpdateFlightInfo = {
         _dispersionMarker setMarkerSizeLocal [_dispersionLong, _dispersionShort];
         _dispersionMarker setMarkerDirLocal _dir;
     };
-    
-    diag_log format ["[ARTILLERY] Flight info: distance=%1, flightTime=%2, dispersion=%3/%4 (dir=%5)", 
-        round _distance, round _realFlightTime, round _dispersionLong, round _dispersionShort, round _dir];
 };
 
 // ============================================
@@ -329,14 +321,10 @@ CTI_UI_Artillery_SelectMagazine = {
 // ============================================
 CTI_UI_Artillery_RefreshInfo = {
     private _display = uiNamespace getVariable ["cti_dialog_ui_artillerymenu", displayNull];
-    if (isNull _display) exitWith {
-        diag_log "[ARTILLERY] RefreshInfo: display is null";
-    };
+    if (isNull _display) exitWith {};
     
     private _magazine = uiNamespace getVariable ["cti_dialog_ui_artillerymenu_artillery_magazine", ""];
-    if (_magazine == "") exitWith {
-        diag_log "[ARTILLERY] RefreshInfo: magazine is empty";
-    };
+    if (_magazine == "") exitWith {};
     
     private _dataArray = uiNamespace getVariable ["cti_dialog_ui_artillerymenu_artillery_data", []];
     private _magIndex = lbCurSel 290009;
@@ -347,82 +335,62 @@ CTI_UI_Artillery_RefreshInfo = {
         _magData = _dataArray select _magIndex;
     };
     
-    diag_log format ["[ARTILLERY] RefreshInfo: magazine=%1, index=%2", _magazine, _magIndex];
-    
     private _maxCount = getNumber(configFile >> "CfgMagazines" >> _magazine >> "count");
     if (_maxCount == 0) then { _maxCount = 32 };
     
-    private _current = 0;
-    private _found = false;
+    // Получаем актуальный боезапас через общую функцию.
+    // Она ищет в артиллерийском массиве, во всех vehicles и в игроках.
+    private _magInfoFromFunc = [0, _maxCount, 0, 0, 0];
     
-    private _artilleryArray = uiNamespace getVariable ["cti_dialog_ui_artillerymenu_artillery", []];
-    diag_log format ["[ARTILLERY] Artillery array count: %1", count _artilleryArray];
-    
-    {
-        private _piece = _x select 0;
-        if (!isNull _piece && alive _piece) then {
-            private _mags = magazinesAmmo _piece;
-            diag_log format ["[ARTILLERY] Checking %1, magazines: %2", typeOf _piece, count _mags];
-            {
-                if ((_x select 0) == _magazine) then {
-                    _current = _current + (_x select 1);
-                    _found = true;
-                    diag_log format ["[ARTILLERY] Found %1 in artillery %2: %3/%4", 
-                        _magazine, typeOf _piece, _current, _maxCount];
-                };
-            } forEach _mags;
+    if (!isNil "CTI_CO_FNC_GetMagazineInfo" && {typeName CTI_CO_FNC_GetMagazineInfo == "CODE"}) then {
+        private _tmp = [_magazine, _magData] call CTI_CO_FNC_GetMagazineInfo;
+        
+        if (!isNil "_tmp" && {typeName _tmp == "ARRAY"} && {count _tmp >= 5}) then {
+            _magInfoFromFunc = _tmp;
         };
-    } forEach _artilleryArray;
-    
-    if (!_found) then {
-        diag_log format ["[ARTILLERY] Magazine %1 not found, ammo = 0", _magazine];
-        _current = 0;
     };
     
-    private _flightTime = 0;
-    private _dispersion = 0;
-    private _reloadTime = 0;
+    private _current = _magInfoFromFunc select 0;
+    private _total = _magInfoFromFunc select 1;
+    if (_total <= 0) then { _total = _maxCount };
+    
+    private _found = (_current > 0);
+    
+    private _flightTime = _magInfoFromFunc select 2;
+    private _dispersion = _magInfoFromFunc select 3;
+    private _reloadTime = _magInfoFromFunc select 4;
     
     if (count _magData >= 3) then {
         _flightTime = _magData select 0;
         _dispersion = _magData select 1;
         _reloadTime = _magData select 2;
-    } else {
-        if (_magazine find "155mm" != -1) then {
-            _flightTime = 30; _dispersion = 25; _reloadTime = 10;
-        } else {
-            if (_magazine find "82mm" != -1) then {
-                _flightTime = 12; _dispersion = 15; _reloadTime = 8;
-            } else {
-                if (_magazine find "230mm" != -1) then {
-                    _flightTime = 20; _dispersion = 35; _reloadTime = 15;
-                } else {
-                    _flightTime = 20; _dispersion = 20; _reloadTime = 10;
-                };
-            };
-        };
     };
     
-    private _magInfo = [_current, _maxCount, _flightTime, _dispersion, _reloadTime];
+    private _magInfo = [_current, _total, _flightTime, _dispersion, _reloadTime];
     uiNamespace setVariable ["cti_dialog_ui_artillerymenu_artillery_info", _magInfo];
-    
-    diag_log format ["[ARTILLERY] RefreshInfo: magInfo=[%1,%2] (found: %3)", _current, _maxCount, _found];
     
     // ============================================
     // ОБНОВЛЯЕМ СПИСОК ОРУДИЙ С БОЕПРИПАСАМИ
     // ============================================
+    private _artilleryArray = uiNamespace getVariable ["cti_dialog_ui_artillerymenu_artillery", []];
+    
     if (count _artilleryArray > 0) then {
         private _ctrlList = _display displayCtrl 290014;
+        
         if (!isNull _ctrlList) then {
             private _magazineLocal = _magazine;
             
-            for "_i" from 0 to (lbSize _ctrlList - 1) do {
-                private _piece = _artilleryArray select _i select 0;
+            for "_i" from 0 to (count _artilleryArray - 1) do {
+                if (_i >= lbSize _ctrlList) exitWith {};
+                
+                private _pieceData = _artilleryArray select _i;
+                private _piece = _pieceData select 0;
                 private _ammoCount = 0;
                 private _maxCountLocal = 0;
                 
                 if (!isNull _piece && alive _piece && _magazineLocal != "") then {
                     private _mags = magazinesAmmo _piece;
+                    
                     {
                         if ((_x select 0) == _magazineLocal) then {
                             _ammoCount = _ammoCount + (_x select 1);
@@ -464,14 +432,10 @@ CTI_UI_Artillery_UpdateLoop = {
     private _display = uiNamespace getVariable ["cti_dialog_ui_artillerymenu", displayNull];
     if (isNull _display) exitWith {};
     
-    diag_log "[ARTILLERY] UpdateLoop started";
-    
     while {!isNull _display} do {
         sleep 2;
         [] call CTI_UI_Artillery_RefreshInfo;
     };
-    
-    diag_log "[ARTILLERY] UpdateLoop ended";
 };
 
 // ============================================
@@ -485,6 +449,4 @@ CTI_UI_Artillery_ForceRefreshAmmo = {
     if (_magazine == "") exitWith {};
     
     [] call CTI_UI_Artillery_RefreshInfo;
-    
-    diag_log "[ARTILLERY] Force refresh ammo called";
 };

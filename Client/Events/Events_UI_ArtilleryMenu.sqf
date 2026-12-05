@@ -80,15 +80,16 @@ switch (_action) do {
                 uiNamespace setVariable ["cti_dialog_ui_artillerymenu_artillery_data", _data];
                 uiNamespace setVariable ["cti_dialog_ui_artillerymenu_artillery_range", _ranges select 0];
                 
-                private _ctrlMags = _display displayCtrl 290009;
+                                private _ctrlMags = _display displayCtrl 290009;
                 for '_i' from 0 to count(_magazines)-1 do {
                     private _idx = _ctrlMags lbAdd (_magazines_labels select _i);
                     _ctrlMags lbSetData [_idx, _magazines select _i];
                     _ctrlMags lbSetValue [_idx, _i]; 
                 };
+                
+                // ВНИМАНИЕ: Убрали вызов SelectMagazine отсюда, так как массив техники еще пуст!
                 if (count _magazines > 0) then {
                     _ctrlMags lbSetCurSel 0;
-                    [_ctrlMags lbData 0, 0] call CTI_UI_Artillery_SelectMagazine;
                 };
 
                 private _ctrlBurst = _display displayCtrl 290011;
@@ -143,13 +144,20 @@ switch (_action) do {
                     _artillery_array pushBack [_x, _markers, _thread];
                 } forEach _artillery;
                 
+                // СНАЧАЛА сохраняем массив техники в uiNamespace
                 uiNamespace setVariable ["cti_dialog_ui_artillerymenu_artillery", _artillery_array];
                 
-                // Принудительно обновляем список с боеприпасами
+                // И ТОЛЬКО ПОТОМ запрашиваем инфу о боеприпасах и обновляем UI
+                if (count _magazines > 0) then {
+                    [_ctrlMags lbData 0, 0] call CTI_UI_Artillery_SelectMagazine;
+                };
+                
+                // Принудительно обновляем список с боеприпасами (подстраховка для анимации/таймеров)
                 [] spawn {
                     sleep 0.5;
                     [] call CTI_UI_Artillery_RefreshInfo;
                 };
+                
             };
         };
     };
