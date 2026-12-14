@@ -77,11 +77,11 @@ while {!CTI_GameOver} do {
             if (_x isKindOf "Air") then {_hasAir = true};
         } forEach _hostiles;
         
-        // === ВЫБОР ТАКТИКИ ===
+// Блок выбора тактики: не предлагать MINEFIELD, если поле уже поставлено
         private _tactics = [];
-        
+
         if (_hasInfantry || _hasVehicles) then {_tactics pushBack "AMBUSH"};
-        if (_hasVehicles || _hasArmor) then {_tactics pushBack "MINEFIELD"};
+        if ((_hasVehicles || _hasArmor) && {!(_town getVariable ["SR_minefieldDone", false])}) then {_tactics pushBack "MINEFIELD"};
         if (_hasAir) then {_tactics pushBack "AA"};
         if (_hasInfantry && count _hostiles > 5) then {_tactics pushBack "URBAN"};
         

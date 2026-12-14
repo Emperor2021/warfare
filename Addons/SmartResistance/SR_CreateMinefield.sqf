@@ -1,86 +1,124 @@
+// Файл: Addons/SmartResistance/SR_CreateMinefield.sqf
 /*
-    SR Минное поле на дороге
+    SR Минное поле вокруг города на дорогах.
+    До 4 точек по квадрантам вокруг города, на удалении 300-400 м.
+    Мины вдоль дороги в шахматном порядке, направленные - сектором от города.
+    Одно поле на город за миссию (флаг SR_minefieldDone).
+    Мины не удаляются при деактивации города.
+    Возвращает: true/false
 */
-params ["_town"];
+params [["_town", objNull, [objNull]]];
 if (!isServer) exitWith {false};
-
-private _roads = _town nearRoads 350;
-if (count _roads == 0) exitWith {false};
+if (isNull _town) exitWith {false};
+// Лимит: поле уже поставлено в этой миссии, повторно не ставить
+if (_town getVariable ["SR_minefieldDone", false]) exitWith {false};
 
 private _townPos = getPos _town;
-private _bestRoad = objNull;
-private _bestDist = 0;
 
+// Стартовый сегмент: ближайший к центру города
+private _start = objNull;
+private _bestDist = 1e9;
 {
-    private _dist = (getPos _x) distance _townPos;
-    if (_dist > 100 && _dist > _bestDist) then {
-        _bestDist = _dist;
-        _bestRoad = _x;
-    };
-} forEach _roads;
+    private _d = (getPos _x) distance2D _townPos;
+    if (_d < _bestDist) then {_bestDist = _d; _start = _x};
+} forEach (_town nearRoads 150);
 
-if (isNull _bestRoad) exitWith {false};
-
-private _minePos = getPos _bestRoad;
-private _roadDir = getDir _bestRoad;
-
-// Группа наблюдателя
-private _group = createGroup resistance;
-private _observer = _group createUnit ["I_soldier_F", _minePos, [], 0, "NONE"];
-
-// Мины поперёк дороги
-private _mineCount = 5 + floor(random 4);
-_minesCreated = [];
-for "_i" from 0 to (_mineCount - 1) do {
-    private _offset = (_i - (_mineCount / 2)) * 2.5;
-    private _mPos = _minePos getPos [abs _offset, _roadDir + 90];
-    private _mineType = selectRandom ["ATMine", "ATMine", "SLAMDirectionalMine"];
-    
-    //--- Use createMine + addOwnedMine for active mines
-    _mine = createMine [_mineType, _mPos, [], 0];
-    //--- Register mine with observer unit to activate it
-    if (!isNull _observer) then {
-        _observer addOwnedMine _mine;
-    };
-    _minesCreated pushBack _mine;
-    
-    //--- Monitor each mine for enemy proximity
-    [_mine, resistance] spawn {
-        params ["_mine", "_mineSide"];
-        while {alive _mine && !isNull _mine} do {
-            _enemies = nearestObjects [_mine, ["Man", "Car", "Tank", "Helicopter", "Plane", "Ship", "Wheeled_APC_F", "APC_F", "Tank_F"], 20];
-            _enemies = _enemies select {side _x isNotEqualTo _mineSide && alive _x};
-            if (count _enemies > 0) then {
-                //--- Damage all enemies in radius
-                {
-                    _x setDamage 1;
-                } forEach _enemies;
-                //--- Remove the mine
-                if (!isNull _mine) then { deleteVehicle _mine };
-                break;
+// Кандидаты-дороги: кольцо 300-400 м по длине дорожного графа
+private _candidateRoads = [];
+if (!isNull _start) then {
+    private _pathLen = createHashMap;
+    _pathLen set [str _start, 0];
+    private _queue = [[_start, 0]];
+    private _guard = 0;
+    while {count _queue > 0 && _guard < 3000} do {
+        _guard = _guard + 1;
+        private _cur = _queue deleteAt 0;
+        _cur params ["_road", "_len"];
+        if (_len > 450) then {continue};
+        if ((_pathLen getOrDefault [str _road, 1e9]) < _len) then {continue};
+        if (_len >= 300 && {_len <= 400}) then {_candidateRoads pushBackUnique _road};
+        private _roadPos = getPos _road;
+        {
+            private _next = _x;
+            private _newLen = _len + (_roadPos distance (getPos _next));
+            if (_newLen <= 450 && {_newLen < (_pathLen getOrDefault [str _next, 1e9])}) then {
+                _pathLen set [str _next, _newLen];
+                _queue pushBack [_next, _newLen];
             };
-            sleep 0.5;
+        } forEach (roadsConnectedTo _road);
+    };
+};
+// Если граф не нашёл кольцо - берём дороги в кольце 300-400 м ПО ПРЯМОЙ
+if (count _candidateRoads == 0) then {
+    _candidateRoads = (_town nearRoads 420) select {
+        private _d = (getPos _x) distance2D _townPos;
+        _d >= 300 && {_d <= 400}
+    };
+};
+// Если и по прямой в кольце дорог нет - расширяем радиус до 600 м
+if (count _candidateRoads == 0) then {
+    _candidateRoads = (_town nearRoads 620) select {
+        private _d = (getPos _x) distance2D _townPos;
+        _d >= 300
+    };
+};
+
+// Выбор до 4 точек по квадрантам вокруг города
+private _spots = [];
+if (count _candidateRoads > 0) then {
+    private _quads = [[], [], [], []];
+    {
+        private _az = _townPos getDir (getPos _x);
+        private _q = (floor (_az / 90)) min 3;
+        (_quads select _q) pushBack _x;
+    } forEach _candidateRoads;
+    {
+        if (count _x > 0) then {
+            private _road = selectRandom _x;
+            private _roadPos = getPos _road;
+            private _conns = roadsConnectedTo _road;
+            private _dir = 0;
+            if (count _conns > 0) then {_dir = _roadPos getDir (getPos (_conns select 0))};
+            _spots pushBack [_roadPos, _dir];
+        };
+    } forEach _quads;
+};
+// Если дорог нет вообще (островные городки) - случайные точки, но не в воде
+if (count _spots == 0) then {
+    private _randGuard = 0;
+    while {count _spots < 4 && _randGuard < 50} do {
+        _randGuard = _randGuard + 1;
+        private _p = _townPos getPos [300 + random 100, random 360];
+        if (!surfaceIsWater _p) then {_spots pushBack [_p, random 360]};
+    };
+};
+
+// Мины вдоль дороги в шахматном порядке, направленные - сектором от города
+private _created = 0;
+private _alongStep = 3;
+private _lane = 2.5;
+private _count = 6;
+private _startAlong = -((_count - 1) * _alongStep) / 2;
+{
+    _x params ["_p", "_dir"];
+    private _latDir = _dir + 90;
+    for "_i" from 0 to (_count - 1) do {
+        // шахматный порядок вдоль дороги: чётные слева от оси, нечётные справа
+        private _laneOff = if ((_i % 2) == 0) then {-_lane} else {_lane};
+        private _along = _startAlong + _i * _alongStep;
+        private _mPos = _p getPos [_along, _dir];
+        _mPos = _mPos getPos [_laneOff, _latDir];
+        private _mine = createMine [selectRandom ["ATMine", "ATMine", "SLAMDirectionalMine"], _mPos, [], 0];
+        if (!isNull _mine) then {
+            // сектор направленной мины от города, навстречу противнику
+            _mine setDir (_townPos getDir _mPos);
+            resistance revealMine _mine;
+            _created = _created + 1;
         };
     };
-};
+} forEach _spots;
 
-//--- Setup observer
-if (!isNull _observer) then {
-    _observer setUnitPos "MIDDLE";
-    _observer setDir _roadDir;
-    _observer setSkill 0.7;
-    _observer setSkill ["spotDistance", 0.9];
-    
-    private _observerPos = getPos _observer;
-    private _wp = _group addWaypoint [_observerPos, 10];
-    _wp setWaypointType "SENTRY";
-    _wp setWaypointBehaviour "AWARE";
-};
-
-// Регистрируем
-private _town_groups = _town getVariable ["SR_groups", []];
-_town_groups pushBack _group;
-_town setVariable ["SR_groups", _town_groups, true];
-
-diag_log format ["[SR] :: Minefield created at %1 (%2 mines)", _minePos, count _minesCreated];
+if (_created == 0) exitWith {false};
+// Поле поставлено, повторно не ставить
+_town setVariable ["SR_minefieldDone", true, true];
 true

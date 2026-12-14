@@ -9,7 +9,7 @@ if (!isServer) exitWith {};
 /* STREAMING_CHUNK:Настройка глобальных параметров */
 waitUntil {!isNil "CTI_Init_Server" && {CTI_Init_Server}};
 
-AA_Altitude = 50; //Высота полета
+AA_Altitude = 100; //Высота полета
 AA_Speed = 400; // Скорость (в м/с).
 AA_SpawnDistance = 4000; // появление начальное 
 AA_DeleteDistance = 4000; // исчезает 
