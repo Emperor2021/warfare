@@ -234,4 +234,7 @@ with missionNamespace do {
 	//--- SVB: выкуп города сопротивления
 	CTI_PVF_Request_TownBuyout = { _this spawn svb_fnc_townBuyoutServer };
 	CTI_PVF_Request_TownBuyoutRefuse = { _this spawn svb_fnc_townBuyoutRefuse };
-};
+	CTI_PVF_Request_TownDefenseBuy = { _this spawn svb_fnc_townDefenseBuy };
+	//--- SVB: удаление техники из обороны города
+	CTI_PVF_Request_TownDefenseRemove = { _this spawn svb_fnc_townDefenseRemove };
+	};

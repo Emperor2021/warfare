@@ -293,6 +293,13 @@ class CTI_RscInteraction {
 			action = "['OnDisDef'] call compile preprocessFileLineNumbers 'Addons\Strat_mode\Tablet\Events_UI_Interact.sqf'";
 			toolTip=$STR_Icon_DisDef;
 		};
+		class CTI_Icon_TownDef : CTI_Icon_fpk {
+   		 	idc = 511036;
+  			x = "SafeZoneX + SafeZoneW*0.65";
+  			text = "Rsc\Pictures\icon_def.paa";
+    		action = "['OnTownDef'] call compile preprocessFileLineNumbers 'Addons\Strat_mode\Tablet\Events_UI_Interact.sqf'";
+    		toolTip = "Оборона города";
+		};
 	};
 };
 

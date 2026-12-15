@@ -7,9 +7,9 @@ _lb_queued_content = [];
 while { true } do {
 	if (isNil {uiNamespace getVariable "cti_dialog_ui_purchasemenu"}) exitWith {}; //--- Menu is closed.
 	if (Client_AN_Connected) then {
-		for "_i" from 110000 to 110007 /* step +1 */ do { ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl _i) ctrlEnable true};
-	}else{
-		for "_i" from 110000 to 110007 /* step +1 */ do { ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl _i) ctrlEnable false};
+		for "_i" from 110001 to 110008 do { ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl _i) ctrlEnable true};
+	} else {
+		for "_i" from 110001 to 110008 do { ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl _i) ctrlEnable false};
 	};
 	_factory = uiNamespace getVariable "cti_dialog_ui_purchasemenu_factory";
 	if !(isNil '_factory') then {
@@ -36,65 +36,70 @@ while { true } do {
 		};
 	};
 
-	//--- Remove old content.
-	{
-		_request = _x;
+	//--- SVB: в режиме обороны список 110013 занят купленной техникой — очередь не рендерим
+	if !(uiNamespace getVariable ["svb_purchase_defense_mode", false]) then {
 
-		_req_seed = _x select 0;
-		_req_classname = _x select 1;
-
-		_is_present = false;
+		//--- Remove old content.
 		{
-			if (_x select 0 == _req_seed && _x select 1 == _req_classname) exitWith {_is_present = true};
-		} forEach +CTI_P_PurchaseRequests;
+			_request = _x;
 
-		if !(_is_present) then {
-			((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013) lbDelete _forEachIndex;
-			_lb_queued_content set [_forEachIndex, "!nil!"];
-		};
-	} forEach _lb_queued_content;
+			_req_seed = _x select 0;
+			_req_classname = _x select 1;
 
-	_lb_queued_content = _lb_queued_content - ["!nil!"];
+			_is_present = false;
+			{
+				if (_x select 0 == _req_seed && _x select 1 == _req_classname) exitWith {_is_present = true};
+			} forEach +CTI_P_PurchaseRequests;
 
-	//--- Check for new content
-	{
-		_request = _x;
-
-		_req_seed = _x select 0;
-		_req_classname = _x select 1;
-		_req_manning = _x select 2;
-		_req_to = _x select 4;
-
-		_var = missionNamespace getVariable _req_classname;
-
-		_is_present = false;
-		{
-			if (_x select 0 == _req_seed && _x select 1 == _req_classname) exitWith {_is_present = true};
+			if !(_is_present) then {
+				((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013) lbDelete _forEachIndex;
+				_lb_queued_content set [_forEachIndex, "!nil!"];
+			};
 		} forEach _lb_queued_content;
 
-		if !(_is_present) then {
-			_lb_queued_content pushBack _request;
-			_name = _var select CTI_UNIT_LABEL;
+		_lb_queued_content = _lb_queued_content - ["!nil!"];
 
-			_label = "";
-			if (_req_classname isKindOf "Man") then {
-				_label = _name;
-				if (_req_to != group player) then {_label = _label + format [" To %1", _req_to]};
-			} else {
-				_empty = false;
-				if (count _req_manning > 0) then {
-					if !(_req_manning select 0 || _req_manning select 1 || _req_manning select 2 || _req_manning select 3) then { _empty = true };
+		//--- Check for new content
+		{
+			_request = _x;
+
+			_req_seed = _x select 0;
+			_req_classname = _x select 1;
+			_req_manning = _x select 2;
+			_req_to = _x select 4;
+
+			_var = missionNamespace getVariable _req_classname;
+
+			_is_present = false;
+			{
+				if (_x select 0 == _req_seed && _x select 1 == _req_classname) exitWith {_is_present = true};
+			} forEach _lb_queued_content;
+
+			if !(_is_present) then {
+				_lb_queued_content pushBack _request;
+				_name = _var select CTI_UNIT_LABEL;
+
+				_label = "";
+				if (_req_classname isKindOf "Man") then {
+					_label = _name;
+					if (_req_to != group player) then {_label = _label + format [" To %1", _req_to]};
+				} else {
+					_empty = false;
+					if (count _req_manning > 0) then {
+						if !(_req_manning select 0 || _req_manning select 1 || _req_manning select 2 || _req_manning select 3) then { _empty = true };
+					};
+					if (_empty) then {_label = "Empty "};
+					_label = _label + _name;
+					if (_req_to != group player) then {_label = _label + format [" To %1", _req_to]};
 				};
-				if (_empty) then {_label = "Empty "};
-				_label = _label + _name;
-				if (_req_to != group player) then {_label = _label + format [" To %1", _req_to]};
-			};
 
-			((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013) lbAdd _label;
-			((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013) lbSetValue [(lbSize ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013)) - 1, round _req_seed];
-			((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013) lbSetData [(lbSize ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013)) - 1, _req_classname];
-		};
-	} forEach +CTI_P_PurchaseRequests;
+				((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013) lbAdd _label;
+				((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013) lbSetValue [(lbSize ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013)) - 1, round _req_seed];
+				((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013) lbSetData [(lbSize ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013)) - 1, _req_classname];
+			};
+		} forEach +CTI_P_PurchaseRequests;
+
+	}; //--- конец SVB обёртки
 
 	_funds = call CTI_CL_FNC_GetPlayerFunds;
 

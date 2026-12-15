@@ -432,6 +432,27 @@ switch (_action) do {
 							_show = true;
 						};
 					};
+					case 36: { // CTI_Icon_TownDef - оборона города (покупаем технику в гарнизон)
+    if (vehicle player == player && CTI_Town_InRange) then {
+        // Город должен принадлежать стороне игрока
+        private _nearTown = objNull;
+        private _best = 1e9;
+        {
+            if (!isNull _x && {(_x getVariable ["cti_town_sideID", -1]) isEqualTo CTI_P_SideID}) then {
+                private _d = player distance _x;
+                if (_d < _best) then { _best = _d; _nearTown = _x };
+            };
+        } forEach CTI_Towns;
+        if (!isNull _nearTown && {_nearTown distance player <= CTI_TOWNS_CAPTURE_RANGE}) then {
+            _ctrl ctrlSetTextColor [0.2, 0.6, 1, 1];
+            _show = true;
+        } else {
+            _ctrl ctrlSetTextColor [0.4, 0.4, 0.4, 0.25];
+        };
+    } else {
+        _ctrl ctrlSetTextColor [0.4, 0.4, 0.4, 0.25];
+    };
+};
 				};
 
 				// Если кнопка подходит под условия, заносим ее в радиальный пул, иначе — полностью прячем
@@ -735,6 +756,12 @@ if (_inter_count > 0) then {
 		// Clear fallback after use
 		uiNamespace setVariable ["svb_disdef_target", objNull];
 	};
+	
+case "OnTownDef": {
+    closedialog 0;
+    uiNamespace setVariable ["svb_purchase_defense_mode", true];
+    createDialog "CTI_RscTabletPurchaseMenu";
+};
 	case "OnAircraftCust": {
 		_structures = (CTI_P_SideJoined) call CTI_CO_FNC_GetSideStructures;
 		_ammo_depots = [CTI_AMMO, _structures, player] call CTI_CO_FNC_GetSideStructuresByType;

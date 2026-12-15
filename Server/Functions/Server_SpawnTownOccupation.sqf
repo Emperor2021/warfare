@@ -267,4 +267,29 @@ _positions = [];
 	[_town, _group, _sideID] execFSM "Server\FSM\town_patrol.fsm";*/
 } forEach _teams;
 
+// === SVB TOWNDEF: покупная техника в обороне города ===
+// ФАЙЛ: Server\Functions\Server_SpawnTownOccupation.sqf
+// ВСТАВИТЬ в самый конец, ПЕРЕД финальной строкой  [_teams, _groups, _positions]
+// (после закрывающей  } forEach _teams;  )._GREEN/resistance не трогаем — это occupation west/east.
+
+private _svb_def = _town getVariable ["svb_town_defense_units", []];
+if (count _svb_def > 0) then {
+    private _svb_dbg = missionNamespace getVariable ["svb_towndef_debug", false];
+    {
+        private _vclass = _x;
+        private _vpos = [getPos _town, 25, CTI_TOWNS_OCCUPATION_SPAWN_RANGE] call CTI_CO_FNC_GetRandomPosition;
+        _vpos = [_vpos, 50] call CTI_CO_FNC_GetEmptyPosition;
+        private _vgrp = createGroup _side;
+        _vgrp setVariable ["cti_server_group", str _side];
+        _teams pushBack [_vclass];
+        _groups pushBack _vgrp;
+        _positions pushBack _vpos;
+        if (_svb_dbg) then {
+            diag_log text format ["[SVB][TOWNDEF] append %1 -> %2 | всего доп:%3", _vclass, _town getVariable ["cti_town_name","?"], count _svb_def];
+        };
+    } forEach _svb_def;
+};
+// === КОНЕЦ ВСТАВКИ ===
+
+
 [_teams, _groups, _positions]

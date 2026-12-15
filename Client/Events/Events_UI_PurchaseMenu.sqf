@@ -10,10 +10,9 @@ switch (_action) do {
 		_factory_type = _get select 2;
 
 		if (isNull _factory) exitWith { closeDialog 0; };
-		// if (count _factories == 0) exitWith {  }; //debug
 
 		{if (isNil {uiNamespace getVariable format ["cti_dialog_ui_purchasemenu_vehicon_%1", _x]}) then {uiNamespace setVariable [format ["cti_dialog_ui_purchasemenu_vehicon_%1", _x], true]}} forEach ['driver','gunner','commander','turrets','lock','shield'];
-		uiNamespace setVariable ["cti_dialog_ui_purchasemenu_unitcost", 90000]; //--- Muhahahah!
+		uiNamespace setVariable ["cti_dialog_ui_purchasemenu_unitcost", 90000];
 
 		call CTI_UI_Purchase_SetVehicleIconsColor;
 		(_factory_index) call CTI_UI_Purchase_SetIcons;
@@ -22,8 +21,10 @@ switch (_action) do {
 
 		(_factory_type) call CTI_UI_Purchase_LoadFactories;
 
+		//--- SVB TOWNDEF: применяем режим обороны (работает на любой вкладке)
+		call CTI_UI_Purchase_ApplyDefenseMode;
+
 		if (_factory_type != CTI_REPAIR || !(call CTI_CL_FNC_IsPlayerCommander)) then {((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 100016) ctrlenable false};
-		//((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 100016) ctrlSetPosition [SafeZoneX + (SafeZoneW * 0.535), SafeZoneY + (SafeZoneH * 0.825), SafeZoneW * 0.275, SafeZoneH * 0.04]; ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 100016) ctrlCommit 0;
 
 		_groups = [group player];
 		if (call CTI_CL_FNC_IsPlayerCommander) then {
@@ -65,9 +66,12 @@ switch (_action) do {
 		if (alive _factory) then {
 			[_factory, 2, .175] call CTI_UI_Purchase_CenterMap;
 			uiNamespace setVariable ["cti_dialog_ui_purchasemenu_factory", _factory];
+
+			//--- SVB TOWNDEF: сменили город - перерисовали список обороны
+			if (uiNamespace getVariable ["svb_purchase_defense_mode", false]) then { call CTI_UI_Purchase_FillDefenseList };
 		} else {
 			if ({alive _x} count (uiNamespace getVariable "cti_dialog_ui_purchasemenu_factories") > 0) then {
-				(uiNamespace getVariable "cti_dialog_ui_purchasemenu_factory_type") call CTI_UI_Purchase_LoadFactories;//reload.
+				(uiNamespace getVariable "cti_dialog_ui_purchasemenu_factory_type") call CTI_UI_Purchase_LoadFactories;
 			} else {
 				['onLoad'] call compile preprocessFileLineNumbers 'Client\Events\Events_UI_PurchaseMenu.sqf'
 			};
@@ -90,6 +94,9 @@ switch (_action) do {
 			call CTI_UI_Purchase_OnUnitListLoad;
 
 			(_factory_type) call CTI_UI_Purchase_LoadFactories;
+
+			//--- SVB TOWNDEF: применяем режим обороны (работает на любой вкладке)
+			call CTI_UI_Purchase_ApplyDefenseMode;
 		};
 	};
 	case "onVehicleIconClicked": {
@@ -125,14 +132,35 @@ switch (_action) do {
 	case "onPurchase": {
 		_selected = _this select 1;
 
-		if (_selected == -1) exitWith {}; //nothing selected.
+		if (_selected == -1) exitWith {};
+
+				//--- SVB TOWNDEF: покупка в гарнизон города
+		if (uiNamespace getVariable ["svb_purchase_defense_mode", false]) exitWith {
+			private _town = uiNamespace getVariable ["svb_purchase_defense_town", objNull];
+			private _class = ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 111007) lnbData [_selected, 0];
+			if (isNull _town || {_class isEqualTo ""}) exitWith {};
+			private _cost = uiNamespace getVariable ["cti_dialog_ui_purchasemenu_unitcost", 0];
+			if ((call CTI_CL_FNC_GetPlayerFunds) < _cost) exitWith { hint parseText localize "STR_Upgrade_Not_Funds"; };
+			private _before = count (_town getVariable ["svb_town_defense_units", []]);
+			["SERVER", "Request_TownDefenseBuy", [_town, _class, player]] call CTI_CO_FNC_NetSend;
+			diag_log text format ["[SVB][TOWNDEF] buy request | town:%1 class:%2 cost:%3", _town getVariable ["cti_town_name","?"], _class, _cost];
+			[_town, _before] spawn {
+				params ["_town", "_before"];
+				private _deadline = time + 3;
+				while {time < _deadline} do {
+					if (count (_town getVariable ["svb_town_defense_units", []]) != _before) exitWith {};
+					sleep 0.25;
+				};
+				call CTI_UI_Purchase_FillDefenseList;
+			};
+		};
 
 		_funds = call CTI_CL_FNC_GetPlayerFunds;
 		private _price = uiNamespace getVariable "cti_dialog_ui_purchasemenu_unitcost";
-		if (missionNamespace getVariable ["CTI_INSTANT_BUILD", 0] == 2) then { _price = 0; }; //--- Бесплатные юниты в режиме 2
+		if (missionNamespace getVariable ["CTI_INSTANT_BUILD", 0] == 2) then { _price = 0; };
 		if (_funds > _price) then {
 			_classname = ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 111007) lnbData [_selected, 0];
-			_selected_group = (uiNamespace getVariable "cti_dialog_ui_purchasemenu_teams") select (lbCurSel ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110018)); //todo Change that by combo value
+			_selected_group = (uiNamespace getVariable "cti_dialog_ui_purchasemenu_teams") select (lbCurSel ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110018));
 
 			_isEmpty = false;
 			_onShield = false;
@@ -148,13 +176,10 @@ switch (_action) do {
 				};
 			};
 
-
-
 			if (alive(uiNamespace getVariable "cti_dialog_ui_purchasemenu_factory")) then {
 				_ai_enabled = missionNamespace getVariable "CTI_AI_TEAMS_ENABLED";
 				if (_ai_enabled >0 || ((isPlayer leader _selected_group || (missionNamespace getVariable "CTI_BUY_RESTRICT_LEADER" == 0 ))&& _ai_enabled == 0)) then {
-//					if ((count units _selected_group) <= (CTI_PLAYERS_GROUPSIZE + ({isplayer _x } count ( units _selected_group ))) || _isEmpty) then { //todo ai != player limit
-					if ((count units _selected_group) < ((call CTI_CL_FNC_GetGroupSize) + ({isplayer _x } count ( units _selected_group ))) || _isEmpty) then { //todo ai != player limit
+					if ((count units _selected_group) < ((call CTI_CL_FNC_GetGroupSize) + ({isplayer _x } count ( units _selected_group ))) || _isEmpty) then {
 						_proc_purchase = true;
 						if (_isEmpty && _selected_group != group player) then {
 							_proc_purchase = false;
@@ -192,7 +217,7 @@ switch (_action) do {
 		if !(_in_use) then {
 			_funds = call CTI_CL_FNC_GetPlayerFunds;
 			private _price = CTI_VEHICLES_SALVAGER_PRICE;
-			if (missionNamespace getVariable ["CTI_INSTANT_BUILD", 0] == 2) then { _price = 0; }; //--- Бесплатный эвакуатор в режиме 2
+			if (missionNamespace getVariable ["CTI_INSTANT_BUILD", 0] == 2) then { _price = 0; };
 			if (_funds >= _price) then {
 				if (count(CTI_P_SideLogic getVariable "cti_salvagers") < CTI_VEHICLES_SALVAGE_INDEPENDENT_MAX) then {
 					if (time - CTI_P_LastIndepSalvagerPurchased > 5) then {
@@ -214,11 +239,31 @@ switch (_action) do {
 	case "onQueueCancel": {
 		_selected = _this select 1;
 
+		//--- SVB TOWNDEF: удаление из гарнизона города (без возврата бабок)
+		if (uiNamespace getVariable ["svb_purchase_defense_mode", false]) exitWith {
+			if (_selected < 0) exitWith {};
+			private _lb = (uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013;
+			private _class = _lb lbData _selected;
+			private _town = uiNamespace getVariable ["svb_purchase_defense_town", objNull];
+			if (isNull _town || {_class isEqualTo ""}) exitWith {};
+			private _before = count (_town getVariable ["svb_town_defense_units", []]);
+			["SERVER", "Request_TownDefenseRemove", [_town, _class, player]] call CTI_CO_FNC_NetSend;
+			diag_log text format ["[SVB][TOWNDEF] remove request | town:%1 class:%2", _town getVariable ["cti_town_name","?"], _class];
+			[_town, _before] spawn {
+				params ["_town", "_before"];
+				private _deadline = time + 3;
+				while {time < _deadline} do {
+					if (count (_town getVariable ["svb_town_defense_units", []]) != _before) exitWith {};
+					sleep 0.25;
+				};
+				call CTI_UI_Purchase_FillDefenseList;
+			};
+		};
+
 		if (_selected != -1) then {
 			_classname = ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013) lbData _selected;
 			_rounded_seed = ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013) lbValue _selected;
 
-			// player sidechat format ["trying to remove %1 %2", _classname, _rounded_seed];
 			_is_present = false;
 			_req_can_alter = true;
 			_req_factory = objNull;
@@ -237,12 +282,9 @@ switch (_action) do {
 			} forEach CTI_P_PurchaseRequests;
 
 			if (_is_present) then {
-				//--- Yes it's here, but can we alter it ?
 				if (_req_can_alter) then {
 					CTI_P_PurchaseRequests set [_index, "!nil!"];
 					CTI_P_PurchaseRequests = CTI_P_PurchaseRequests - ["!nil!"];
-
-					//--- Notify the server thread that our request has been canceled.
 					["SERVER", "Request_PurchaseCancel", [_seed, _classname, _req_factory, _req_team, group player]] call CTI_CO_FNC_NetSend;
 				} else {
 					hint "commander assigned units may not be removed";
@@ -252,5 +294,8 @@ switch (_action) do {
 	};
 	case "onUnload": {
 		uiNamespace setVariable ["cti_dialog_ui_purchasemenu_action", objNull];
+
+		//--- SVB TOWNDEF: сброс режима при закрытии меню
+		uiNamespace setVariable ["svb_purchase_defense_mode", nil];
 	};
 };

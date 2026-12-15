@@ -339,6 +339,114 @@ if (isServer) then {
     if (svb_town_buyout_enabled) then { [] spawn svb_fnc_townDealerLoop; };
 };
 
+// ВСТАВИТЬ ПЕРЕД "// ============================================================"
+// "// КЛИЕНТСКАЯ ЧАСТЬ" в файле Addons/SVB/SVB_TownBuyout.sqf
+
+// --- Серверный handler: покупка техники в оборону города ---
+svb_fnc_townDefenseBuy = {
+    params [["_town", objNull, [objNull]], ["_classname", "", [""]], ["_client", objNull, [objNull]]];
+    
+    private _tag = "[SVB][TOWNDEFENSE]";
+    diag_log text format ["%1 START | town:%2 class:%3 client:%4", _tag, _town getVariable ["cti_town_name","?"], _classname, name _client];
+    
+    // Базовые проверки
+    if (!isServer) exitWith { diag_log text format ["%1 ABORT: не сервер", _tag]; };
+    if (isNull _town || isNull _client) exitWith { diag_log text format ["%1 ABORT: null объекты", _tag]; };
+    if !(_town in CTI_Towns) exitWith { diag_log text format ["%1 ABORT: не город", _tag]; };
+    if !(alive _client && isPlayer _client) exitWith { diag_log text format ["%1 ABORT: клиент мёртв или бот", _tag]; };
+    
+    private _side = side _client;
+    if !(_side in [west, east]) exitWith { diag_log text format ["%1 ABORT: сторона %2 не поддерживается", _tag, _side]; };
+    
+    // Город должен принадлежать стороне игрока
+    private _townSideID = _town getVariable ["cti_town_sideID", -1];
+    private _playerSideID = _side call CTI_CO_FNC_GetSideID;
+    if (_townSideID != _playerSideID) exitWith {
+        diag_log text format ["%1 ABORT: город принадлежит %2, а не %3", _tag, _townSideID, _playerSideID];
+        [["CLIENT", _client], "Client_OnMessageReceived", ["town-defense", ["STR_SVB_TownDefense_WrongOwner", []]]] call CTI_CO_FNC_NetSend;
+    };
+    
+    /* 
+     Проверка класснейма в списке доступной техники
+    private _availableUnits = missionNamespace getVariable [format["CTI_%1_%2Units", _side, "Town"], []];
+    if !(_classname in _availableUnits) exitWith {
+        diag_log text format ["%1 ABORT: %2 не в списке TownUnits", _tag, _classname];
+        [["CLIENT", _client], "Client_OnMessageReceived", ["town-defense", ["STR_SVB_TownDefense_InvalidClass", []]]] call CTI_CO_FNC_NetSend;
+    };
+    */
+    // Проверка существования класснейма в missionNamespace (любой завод)
+    private _varData = missionNamespace getVariable _classname;
+    if (isNil "_varData") exitWith {
+        diag_log text format ["%1 ABORT: %2 не найден в missionNamespace", _tag, _classname];
+        [["CLIENT", _client], "Client_OnMessageReceived", ["town-defense", ["STR_SVB_TownDefense_InvalidClass", []]]] call CTI_CO_FNC_NetSend;
+    };
+
+    // Расчёт цены: базовая × CTI_TOWNS_SHOPS
+    private _varData = missionNamespace getVariable _classname;
+    if (isNil "_varData") exitWith { diag_log text format ["%1 ABORT: нет данных для %2", _tag, _classname]; };
+    private _basePrice = _varData param [2, 0]; // индекс 2 = цена
+    private _price = round (_basePrice * CTI_TOWNS_SHOPS);
+    
+    // Проверка бабок
+    private _group = group _client;
+    private _funds = [_group, _side] call CTI_CO_FNC_GetFunds;
+    if (_funds < _price) exitWith {
+        diag_log text format ["%1 ABORT: не хватает денег (есть %2, нужно %3)", _tag, _funds, _price];
+        [["CLIENT", _client], "Client_OnMessageReceived", ["town-defense", ["STR_SVB_TownDefense_NoFunds", [_price]]]] call CTI_CO_FNC_NetSend;
+    };
+    
+    // Проверка лимита (30 юнитов на город, зеркалит CTI_BASE_DEFENSES_AUTO_LIMIT)
+    private _townDefUnits = _town getVariable ["svb_town_defense_units", []];
+    private _limit = missionNamespace getVariable ["CTI_TOWN_DEFENSE_UNIT_LIMIT", 30];
+    if (count _townDefUnits >= _limit) exitWith {
+        diag_log text format ["%1 ABORT: лимит %2 достигнут (сейчас %3)", _tag, _limit, count _townDefUnits];
+        [["CLIENT", _client], "Client_OnMessageReceived", ["town-defense", ["STR_SVB_TownDefense_LimitReached", [_limit]]]] call CTI_CO_FNC_NetSend;
+    };
+    
+    // Списание денег
+    [_group, _side, -_price] call CTI_CO_FNC_ChangeFunds;
+    diag_log text format ["%1 PAID: %2 денег списано с %3", _tag, _price, name _client];
+    
+    // Добавление в массив обороны города
+    _townDefUnits pushBack _classname;
+    _town setVariable ["svb_town_defense_units", _townDefUnits, true];
+    
+    // Успех
+    diag_log text format ["%1 SUCCESS: %2 добавлен в оборону %3 (всего: %4)", _tag, _classname, _town getVariable ["cti_town_name","?"], count _townDefUnits];
+    [["CLIENT", _client], "Client_OnMessageReceived", ["town-defense", ["STR_SVB_TownDefense_Success", [_classname, _price]]]] call CTI_CO_FNC_NetSend;
+};
+
+// --- SVB: удаление купленной техники из обороны города. Возврата бабок нет. ---
+svb_fnc_townDefenseRemove = {
+    params [["_town", objNull, [objNull]], ["_classname", "", [""]], ["_client", objNull, [objNull]]];
+
+    private _tag = "[SVB][TOWNDEFREMOVE]";
+    diag_log text format ["%1 START | town:%2 class:%3 client:%4", _tag, _town getVariable ["cti_town_name","?"], _classname, name _client];
+
+    if (!isServer) exitWith { diag_log text format ["%1 ABORT: не сервер", _tag]; };
+    if (isNull _town || isNull _client) exitWith { diag_log text format ["%1 ABORT: null объекты", _tag]; };
+    if !(_town in CTI_Towns) exitWith { diag_log text format ["%1 ABORT: не город", _tag]; };
+    if !(alive _client && isPlayer _client) exitWith { diag_log text format ["%1 ABORT: клиент мёртв или бот", _tag]; };
+
+    private _side = side _client;
+    if !(_side in [west, east]) exitWith { diag_log text format ["%1 ABORT: сторона %2", _tag, _side]; };
+
+    // Город должен принадлежать стороне игрока
+    private _townSideID = _town getVariable ["cti_town_sideID", -1];
+    private _playerSideID = _side call CTI_CO_FNC_GetSideID;
+    if (_townSideID != _playerSideID) exitWith { diag_log text format ["%1 ABORT: город чужой (%2 != %3)", _tag, _townSideID, _playerSideID]; };
+
+    // Удаляем ОДНО вхождение класса (если куплено несколько — убираем по одному)
+    private _units = _town getVariable ["svb_town_defense_units", []];
+    private _idx = _units find _classname;
+    if (_idx < 0) exitWith { diag_log text format ["%1 ABORT: %2 не найден в обороне", _tag, _classname]; };
+
+    _units deleteAt _idx;
+    _town setVariable ["svb_town_defense_units", _units, true];
+
+    diag_log text format ["%1 SUCCESS: %2 удалён из обороны %3 (осталось: %4)", _tag, _classname, _town getVariable ["cti_town_name","?"], count _units];
+};
+
 // ============================================================
 // КЛИЕНТСКАЯ ЧАСТЬ
 // ============================================================
