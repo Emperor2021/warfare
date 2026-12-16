@@ -295,7 +295,11 @@ switch (_action) do {
 	case "onUnload": {
 		uiNamespace setVariable ["cti_dialog_ui_purchasemenu_action", objNull];
 
-		//--- SVB TOWNDEF: сброс режима при закрытии меню
+		//--- SVB TOWNDEF: сброс режима, города обороны и счётчика при закрытии меню.
+		//--- Без сброса города следующий город откроет оборону предыдущего.
 		uiNamespace setVariable ["svb_purchase_defense_mode", nil];
+		uiNamespace setVariable ["svb_purchase_defense_town", nil];
+		uiNamespace setVariable ["svb_defmenu_lastcount", nil];
+
 	};
 };

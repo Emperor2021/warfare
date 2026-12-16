@@ -380,20 +380,21 @@ CTI_UI_Purchase_ApplyDefenseMode = {
 	} forEach (allControls _disp);
 
 	if (_on) then {
-		// Город обороны фиксируем один раз при входе
+		// SVB: город обороны выбираем заново при каждом применении режима.
+		// Кеш прошлой сессии не используем: иначе у второго города откроется оборона первого.
+		// Диалог блокирует движение игрока, поэтому ближайший свой город
+		// не сменится посреди сессии (переключение вкладок даёт тот же город).
 		_towns = missionNamespace getVariable ["CTI_Towns", []];
-		_dtown = uiNamespace getVariable ["svb_purchase_defense_town", objNull];
-		if (isNull _dtown || {!(_dtown in _towns)}) then {
-			_dtown = objNull;
-			_best = 1e9;
-			{
-				if (!isNull _x && {(_x getVariable ["cti_town_sideID", -1]) isEqualTo CTI_P_SideID}) then {
-					_d = player distance _x;
-					if (_d < _best) then { _best = _d; _dtown = _x };
-				};
-			} forEach _towns;
-			uiNamespace setVariable ["svb_purchase_defense_town", _dtown];
-		};
+		_dtown = objNull;
+		_best = 1e9;
+		{
+			if (!isNull _x && {(_x getVariable ["cti_town_sideID", -1]) isEqualTo CTI_P_SideID}) then {
+				_d = player distance _x;
+				if (_d < _best) then { _best = _d; _dtown = _x };
+			};
+		} forEach _towns;
+		uiNamespace setVariable ["svb_purchase_defense_town", _dtown];
+
 		// Заголовок и счётчик в широкие полосы сверху
 		_bar2 ctrlSetPosition [0.515, 0.1, 0.386, 0.055];
 		_bar2 ctrlCommit 0;
