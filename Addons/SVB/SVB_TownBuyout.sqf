@@ -441,10 +441,20 @@ svb_fnc_townDefenseRemove = {
     private _idx = _units find _classname;
     if (_idx < 0) exitWith { diag_log text format ["%1 ABORT: %2 не найден в обороне", _tag, _classname]; };
 
-    _units deleteAt _idx;
+  _units deleteAt _idx;
     _town setVariable ["svb_town_defense_units", _units, true];
 
-    diag_log text format ["%1 SUCCESS: %2 удалён из обороны %3 (осталось: %4)", _tag, _classname, _town getVariable ["cti_town_name","?"], count _units];
+    // SVB: возврат 30% от уплаченной стоимости (база × CTI_TOWNS_SHOPS)
+    private _data = missionNamespace getVariable _classname;
+    private _refund = 0;
+    if (!isNil "_data" && {_data isEqualType []}) then {
+        _refund = round ((_data param [CTI_UNIT_PRICE, 0]) * (missionNamespace getVariable ["CTI_TOWNS_SHOPS", 2]) * 0.3);
+    };
+    if (_refund > 0) then {
+        [group _client, _side, _refund] call CTI_CO_FNC_ChangeFunds;
+    };
+
+    diag_log text format ["%1 SUCCESS: %2 удалён из обороны %3 (осталось: %4, возврат: %5)", _tag, _classname, _town getVariable ["cti_town_name","?"], count _units, _refund];
 };
 
 // ============================================================

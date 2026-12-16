@@ -267,14 +267,27 @@ _positions = [];
 	[_town, _group, _sideID] execFSM "Server\FSM\town_patrol.fsm";*/
 } forEach _teams;
 
-// === SVB TOWNDEF: покупная техника в обороне города ===
+// === SVB TOWNDEF: покупная техника в обороне города ( ground + AIR ) ===
 // ФАЙЛ: Server\Functions\Server_SpawnTownOccupation.sqf
-// ВСТАВИТЬ в самый конец, ПЕРЕД финальной строкой  [_teams, _groups, _positions]
-// (после закрывающей  } forEach _teams;  )._GREEN/resistance не трогаем — это occupation west/east.
+// Заменяет предыдущий SVB-блок. Наземная техника — как раньше.
+// Воздушная (самолёты, вертолёты, БПЛА) — спавн в воздухе с CYCLE-патрулём.
 
 private _svb_def = _town getVariable ["svb_town_defense_units", []];
 if (count _svb_def > 0) then {
     private _svb_dbg = missionNamespace getVariable ["svb_towndef_debug", false];
+
+    // Разделяем на наземные и воздушные классы
+    private _ground_classes = [];
+    private _air_classes = [];
+    {
+        if (_x isKindOf "Air") then {
+            _air_classes pushBack _x;
+        } else {
+            _ground_classes pushBack _x;
+        };
+    } forEach _svb_def;
+
+    // --- НАЗЕМНАЯ ТЕХНИКА: старая логика (через CreateTownUnits) ---
     {
         private _vclass = _x;
         private _vpos = [getPos _town, 25, CTI_TOWNS_OCCUPATION_SPAWN_RANGE] call CTI_CO_FNC_GetRandomPosition;
@@ -285,9 +298,125 @@ if (count _svb_def > 0) then {
         _groups pushBack _vgrp;
         _positions pushBack _vpos;
         if (_svb_dbg) then {
-            diag_log text format ["[SVB][TOWNDEF] append %1 -> %2 | всего доп:%3", _vclass, _town getVariable ["cti_town_name","?"], count _svb_def];
+            diag_log text format ["[SVB][TOWNDEF] GROUND append %1 -> %2", _vclass, _town getVariable ["cti_town_name","?"]];
         };
-    } forEach _svb_def;
+    } forEach _ground_classes;
+
+    // --- ВОЗДУШНАЯ ТЕХНИКА: спавн в воздухе с CYCLE-патрулём ---
+    // Считаем индексы одинаковых классов для разнесения по азимуту
+    private _air_class_indices = createHashMap;
+    private _baseDirs = [0, 120, 240, 60, 180, 300, 30, 90, 150, 210, 270, 330];
+    private _center = getPosATL _town;
+
+    {
+        private _vclass = _x;
+        private _idx = _air_class_indices getOrDefault [_vclass, 0];
+        _air_class_indices set [_vclass, _idx + 1];
+
+        // Направление спавна: базовое по индексу + случайный разброс ±15°
+        private _dir = (_baseDirs select (_idx mod (count _baseDirs))) + (random 30 - 15);
+        if (_dir < 0) then { _dir = _dir + 360 };
+        if (_dir >= 360) then { _dir = _dir - 360 };
+
+        // Определяем подтип: UAV / Plane / Helicopter
+        private _isUAV = (getNumber (configFile >> "CfgVehicles" >> _vclass >> "isUav")) == 1;
+        private _isPlane = _vclass isKindOf "Plane";
+
+        // === ВЕРТОЛЁТЫ (дефолт) ===
+        private _alt = 300;          // <-- высота патруля, метры
+        private _radius = 400;       // <-- радиус круга патруля вокруг города, метры
+        private _spawnSpeed = 30;    // <-- стартовая скорость при спавне, м/с (30 = 108 км/ч)
+        private _wpCount = 4;        // <-- сколько точек в круге патруля
+
+        if (_isUAV) then {
+            // === БПЛА ===
+            _alt = 500;              // <-- высота БПЛА
+            _radius = 300;           // <-- радиус БПЛА
+            _spawnSpeed = 25;        // <-- стартовая скорость БПЛА (25 = 90 км/ч)
+            _wpCount = 4;
+        } else {
+            if (_isPlane) then {
+                // === САМОЛЁТЫ ===
+                _alt = 1000;         // <-- высота самолёта
+                _radius = 2000;      // <-- радиус самолёта (широкий круг)
+                _spawnSpeed = 194;   // <-- стартовая скорость самолёта (120 = 432 км/ч) формула  км/ч ÷ 3.6 = м/с м/с × 3.6 = км/ч
+                _wpCount = 6;
+            };
+        };
+
+        // Позиция спавна: от города на расстоянии SPAWN_RANGE в направлении _dir, на высоте _alt
+        private _spawnPos = _town getPos [CTI_TOWNS_OCCUPATION_SPAWN_RANGE, _dir];
+        _spawnPos set [2, _alt];
+
+        // Создаём группу и технику с флагом FLY (сразу в воздухе)
+        private _vgrp = createGroup _side;
+        _vgrp setVariable ["cti_server_group", str _side];
+        private _veh = createVehicle [_vclass, _spawnPos, [], 0, "FLY"];
+        if (isNull _veh) then {
+            if (_svb_dbg) then { diag_log text format ["[SVB][TOWNDEF] AIR FAILED %1 (createVehicle null)", _vclass]; };
+            deleteGroup _vgrp;
+        } else {
+            _veh setDir _dir;
+            _veh setVelocity [sin _dir * _spawnSpeed, cos _dir * _spawnSpeed, 0];
+
+            // Экипаж: UAV — через createVehicleCrew, пилотируемые — через ManVehicle
+            if (_isUAV) then {
+                createVehicleCrew _veh;
+                { [_x] joinSilent _vgrp } forEach crew _veh;
+            } else {
+                private _pilotClass = missionNamespace getVariable [format ["%1_SOLDIER_PILOT", _side], ""];
+                if (_pilotClass isEqualType []) then { _pilotClass = _pilotClass param [0, ""] };
+                if !(_pilotClass isEqualTo "") then {
+                    [_veh, _pilotClass, _vgrp, _sideID] call CTI_CO_FNC_ManVehicle;
+                } else {
+                    createVehicleCrew _veh;
+                    { [_x] joinSilent _vgrp } forEach crew _veh;
+                };
+            };
+
+            // Боевой режим
+            _vgrp setCombatMode "RED";
+            _vgrp setBehaviour "COMBAT";
+            _vgrp allowFleeing 0;
+
+            // CYCLE-патруль вокруг города на заданной высоте
+            private _angleStep = 360 / _wpCount;
+            for "_i" from 0 to (_wpCount - 1) do {
+                private _angle = _i * _angleStep;
+                private _wpPos = _center getPos [_radius, _angle];
+                private _wp = _vgrp addWaypoint [[_wpPos select 0, _wpPos select 1, _alt], 0];
+                _wp setWaypointType "MOVE";
+                _wp setWaypointSpeed "FULL";
+                _wp setWaypointBehaviour "COMBAT";
+            };
+            private _wpCycle = _vgrp addWaypoint [_center, 0];
+            _wpCycle setWaypointType "CYCLE";
+
+             // SVB: регистрируем воздушную группу и технику напрямую в переменных оккупации города.
+            // FSM Cleanup (town_occupation.fsm state Cleanup) читает именно их при деактивации.
+            // В _teams/_groups/_positions НЕ добавляем — иначе CreateTownUnits создаст дубль на земле.
+            private _occ_groups = _town getVariable ["cti_town_occupation_groups", []];
+            _occ_groups pushBack _vgrp;
+            _town setVariable ["cti_town_occupation_groups", _occ_groups, true];
+
+            private _occ_vehs = _town getVariable ["cti_town_occupation_active_vehicles", []];
+            _occ_vehs pushBack _veh;
+            _town setVariable ["cti_town_occupation_active_vehicles", _occ_vehs, true];
+
+            if (_svb_dbg) then {
+                private _type = if (_isUAV) then {"UAV"} else { if (_isPlane) then {"PLANE"} else {"HELI"} };
+                diag_log text format ["[SVB][TOWNDEF] AIR %1 #%2 | type:%3 dir:%4° alt:%5m r:%6m class:%7",
+                    _type, _idx + 1, _type, round _dir, _alt, _radius, _vclass];
+            };
+        };
+    } forEach _air_classes;
+
+    // Покупка потрачена — сбрасываем список (broadcast)
+    _town setVariable ["svb_town_defense_units", [], true];
+    if (_svb_dbg) then {
+        diag_log text format ["[SVB][TOWNDEF] consumed | town:%1 ground:%2 air:%3",
+            _town getVariable ["cti_town_name","?"], count _ground_classes, count _air_classes];
+    };
 };
 // === КОНЕЦ ВСТАВКИ ===
 

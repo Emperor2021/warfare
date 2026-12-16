@@ -185,7 +185,8 @@ CTI_UI_Purchase_UpdateCost = {
 		_var = missionNamespace getVariable _classname;
 		_cost = _var select 2;		
 		_shield_cost = round (_cost / 100) * 20;
-		if !(_classname isKindOf "Man") then { //--- Add the vehicle crew cost if applicable
+		// SVB: в режиме обороны экипаж ставится автоматически — его цену не считаем, цена = база × CTI_TOWNS_SHOPS
+		if (!(_classname isKindOf "Man") && {!(uiNamespace getVariable ["svb_purchase_defense_mode", false])}) then { //--- Add the vehicle crew cost if applicable
 			_crew = switch (true) do { case (_classname isKindOf "Tank"): {"Crew"}; case (_classname isKindOf "Air"): {"Pilot"}; default {"Soldier"}};
 			_crew = missionNamespace getVariable format["CTI_%1_%2", CTI_P_SideJoined, _crew];
 
@@ -311,9 +312,9 @@ CTI_UI_Purchase_GetVehicleInfo = {
 
 	_returned
 };
-//--- SVB: рендер купленной обороны города в список 110013. Город берём из отдельной переменной.
+//--- SVB: рендер купленной обороны города в 110013. Строка = название и цена продажи (30%). Счётчик в полосу 110901.
 CTI_UI_Purchase_FillDefenseList = {
-	private ["_class", "_data", "_disp", "_label", "_lb", "_mult", "_price", "_row", "_town", "_towns", "_units"];
+	private ["_class", "_data", "_disp", "_label", "_lb", "_mult", "_price", "_refund", "_row", "_town", "_towns", "_units", "_limit", "_left"];
 	_disp = uiNamespace getVariable ["cti_dialog_ui_purchasemenu", displayNull];
 	if (isNull _disp) exitWith {};
 
@@ -321,11 +322,16 @@ CTI_UI_Purchase_FillDefenseList = {
 	_towns = missionNamespace getVariable ["CTI_Towns", []];
 	_lb = _disp displayCtrl 110013;
 	lbClear _lb;
+
+	// Счётчик лимита: купили - убавился, убрали - прибавился
+	_limit = missionNamespace getVariable ["CTI_TOWN_DEFENSE_UNIT_LIMIT", 30];
+	_units = if (isNull _town || {!(_town in _towns)}) then { [] } else { _town getVariable ["svb_town_defense_units", []] };
+	_left = _limit - (count _units);
+	(_disp displayCtrl 110901) ctrlSetStructuredText (parseText format ["<t align='center'>%1</t>", format [localize "STR_SVB_TownDef_Limit", _left, _limit]]);
+
 	if (isNull _town || {!(_town in _towns)}) exitWith {};
 
-	_units = _town getVariable ["svb_town_defense_units", []];
 	_mult = missionNamespace getVariable ["CTI_TOWNS_SHOPS", 2];
-
 	{
 		_class = _x;
 		_data = missionNamespace getVariable _class;
@@ -334,55 +340,51 @@ CTI_UI_Purchase_FillDefenseList = {
 			if (_label isEqualTo "") then { _label = getText (configFile >> "CfgVehicles" >> _class >> "displayName") };
 			if (_label isEqualTo "") then { _label = _class };
 			_price = round ((_data param [CTI_UNIT_PRICE, 0]) * _mult);
-			_row = _lb lbAdd format ["%1 — $%2", _label, _price];
+			// В списке только цена продажи (30% от уплаченного), без слова "возврат"
+			_refund = round (_price * 0.3);
+			_row = _lb lbAdd format ["%1 — $%2", _label, _refund];
 			_lb lbSetData [_row, _class];
 		};
 	} forEach _units;
 };
 
-//--- SVB: вкл/выкл режима обороны. Работает на ЛЮБОЙ вкладке.
+//--- SVB: вкл/выкл режима обороны. Работает на любой вкладке. Правый столбец собирается заново.
 CTI_UI_Purchase_ApplyDefenseMode = {
-	private ["_btn", "_disp", "_hide", "_on", "_pos", "_lb", "_bg", "_dtown", "_towns", "_best", "_d"];
+	private ["_btn", "_disp", "_hide", "_on", "_pos", "_lb", "_bg", "_bar1", "_bar2", "_dtown", "_towns", "_best", "_d", "_y", "_w"];
 	_disp = uiNamespace getVariable ["cti_dialog_ui_purchasemenu", displayNull];
 	if (isNull _disp) exitWith {};
 
 	_on = uiNamespace getVariable ["svb_purchase_defense_mode", false];
-	// Прячем: команда, размер группы, утилизатор, IN USE, карта, комбо завода
-	_hide = [110018, 110902, 100016, 110901, 110010, 110009];
+	// Прячем: команда, комбо завода, карта, утилизатор, иконки экипажа и щита
+	_hide = [110018, 110009, 110010, 100016, 110100, 110101, 110102, 110103, 110104, 110105];
 	{ (_disp displayCtrl _x) ctrlShow (!_on); } forEach _hide;
 
-	// Label "Команда :" и "Завод :" без IDC — ловим по позиции из дампа
-	{
-		_pos = ctrlPosition _x;
-		if (ctrlIDC _x < 0 && {abs ((_pos select 0) - 0.515) < 0.01} && {abs ((_pos select 1) - 0.1) < 0.01}) exitWith { _x ctrlShow (!_on); };
-	} forEach (allControls _disp);
-	{
-		_pos = ctrlPosition _x;
-		if (ctrlIDC _x < 0 && {abs ((_pos select 0) - 0.515) < 0.01} && {abs ((_pos select 1) - 0.173) < 0.01}) exitWith { _x ctrlShow (!_on); };
-	} forEach (allControls _disp);
+	_bar1 = _disp displayCtrl 110901; // полоса счётчика
+	_bar2 = _disp displayCtrl 110902; // полоса заголовка
+	_lb = _disp displayCtrl 110013;
+	_btn = _disp displayCtrl 100012;
+	_bg = controlNull;
 
-	// Две пустые подложки справа (y=0.247) прячем в режиме обороны
+	// Узкие label и лишние подложки прячем; рамку комбо отличаем от label по ширине
 	{
 		_pos = ctrlPosition _x;
-		if (ctrlIDC _x < 0 && {abs ((_pos select 0) - 0.515) < 0.01} && {abs ((_pos select 1) - 0.247) < 0.005} && {abs ((_pos select 2) - 0.386) < 0.01}) then {
-			if (abs ((_pos select 3) - 0.055) < 0.01 || {abs ((_pos select 3) - 0.273) < 0.01}) then { _x ctrlShow (!_on); };
+		if (ctrlIDC _x < 0 && {abs ((_pos select 0) - 0.515) < 0.01}) then {
+			_y = _pos select 1;
+			_w = _pos select 2;
+			if (abs (_y - 0.1) < 0.01 && {_w < 0.2}) then { _x ctrlShow (!_on) };
+			if (abs (_y - 0.173) < 0.01 && {_w < 0.2}) then { _x ctrlShow (!_on) };
+			if (abs (_y - 0.1) < 0.01 && {_w > 0.3}) then { _x ctrlShow (!_on) };
+			if (abs (_y - 0.247) < 0.01 && {_w > 0.3}) then { _x ctrlShow (!_on) };
+			if (abs (_y - 0.524) < 0.01 && {_w > 0.3}) then { _bg = _x };
 		};
 	} forEach (allControls _disp);
 
-	// Список 110013 + его подложка: растягиваем / возвращаем
-	_lb = _disp displayCtrl 110013;
-	_bg = controlNull;
-	{
-		_pos = ctrlPosition _x;
-		if (ctrlIDC _x < 0 && {abs ((_pos select 0) - 0.515) < 0.01} && {abs ((_pos select 1) - 0.524) < 0.01} && {abs ((_pos select 3) - 0.251) < 0.01}) exitWith { _bg = _x };
-	} forEach (allControls _disp);
-
-	_btn = _disp displayCtrl 100012;
 	if (_on) then {
-		// Город обороны фиксируем ОДИН РАЗ при входе: ближайший свой в радиусе захвата
+		// Город обороны фиксируем один раз при входе
+		_towns = missionNamespace getVariable ["CTI_Towns", []];
 		_dtown = uiNamespace getVariable ["svb_purchase_defense_town", objNull];
-		if (isNull _dtown) then {
-			_towns = missionNamespace getVariable ["CTI_Towns", []];
+		if (isNull _dtown || {!(_dtown in _towns)}) then {
+			_dtown = objNull;
 			_best = 1e9;
 			{
 				if (!isNull _x && {(_x getVariable ["cti_town_sideID", -1]) isEqualTo CTI_P_SideID}) then {
@@ -392,16 +394,35 @@ CTI_UI_Purchase_ApplyDefenseMode = {
 			} forEach _towns;
 			uiNamespace setVariable ["svb_purchase_defense_town", _dtown];
 		};
-		_btn ctrlSetText format ["Убрать из обороны: %1", if (!isNull _dtown) then { _dtown getVariable ["cti_town_name", "?"] } else { "-" }];
-		_lb ctrlSetPosition [0.515, 0.247, 0.386, 0.526];
-		if (!isNull _bg) then { _bg ctrlSetPosition [0.515, 0.247, 0.386, 0.526]; _bg ctrlCommit 0 };
+		// Заголовок и счётчик в широкие полосы сверху
+		_bar2 ctrlSetPosition [0.515, 0.1, 0.386, 0.055];
+		_bar2 ctrlCommit 0;
+		_bar2 ctrlSetStructuredText (parseText format ["<t align='center'>%1</t>", localize "STR_SVB_TownDef_Title"]);
+		_bar1 ctrlSetPosition [0.515, 0.173, 0.386, 0.055];
+		_bar1 ctrlCommit 0;
+		// Список и подложка опускаются на уровень левого списка, кнопка на уровень "Купить"
+		_lb ctrlSetPosition [0.515, 0.316, 0.386, 0.484];
+		if (!isNull _bg) then { _bg ctrlSetPosition [0.515, 0.316, 0.386, 0.484]; _bg ctrlCommit 0 };
 		_lb ctrlCommit 0;
+		_btn ctrlSetPosition [0.515, 0.836, 0.386, 0.055];
+		_btn ctrlCommit 0;
+		_btn ctrlSetText format ["%1: %2", localize "STR_SVB_TownDef_Remove", if (!isNull _dtown) then { _dtown getVariable ["cti_town_name", "?"] } else { "-" }];
 		call CTI_UI_Purchase_FillDefenseList;
+		uiNamespace setVariable ["svb_defmenu_lastcount", count (_dtown getVariable ["svb_town_defense_units", []])];
 	} else {
-		_btn ctrlSetText (localize "STR_Menu_Control_CancelQueu");
+		_bar2 ctrlSetPosition [0.641, 0.247, 0.26, 0.055];
+		_bar2 ctrlCommit 0;
+		_bar2 ctrlSetStructuredText parseText "";
+		_bar1 ctrlSetPosition [0.515, 0.247, 0.126, 0.055];
+		_bar1 ctrlCommit 0;
+		_bar1 ctrlSetStructuredText parseText "";
 		_lb ctrlSetPosition [0.515, 0.524, 0.386, 0.251];
 		if (!isNull _bg) then { _bg ctrlSetPosition [0.515, 0.524, 0.386, 0.251]; _bg ctrlCommit 0 };
 		_lb ctrlCommit 0;
+		_btn ctrlSetPosition [0.515, 0.778, 0.386, 0.055];
+		_btn ctrlCommit 0;
+		_btn ctrlSetText (localize "STR_Menu_Control_CancelQueu");
 		lbClear _lb;
+		uiNamespace setVariable ["svb_defmenu_lastcount", -2];
 	};
 };

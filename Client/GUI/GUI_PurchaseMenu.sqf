@@ -12,33 +12,36 @@ while { true } do {
 		for "_i" from 110001 to 110008 do { ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl _i) ctrlEnable false};
 	};
 	_factory = uiNamespace getVariable "cti_dialog_ui_purchasemenu_factory";
-	if !(isNil '_factory') then {
-		_in_use = _factory getVariable "cti_inuse";
-		if (isNil '_in_use') then { _in_use = false };
-		if !(_in_use) then {
+	//--- SVB: флаг режима обороны. В нём правые полосы и очередь не трогаем.
+	_defmode = uiNamespace getVariable ["svb_purchase_defense_mode", false];
+	_size = -1;
+
+	if !(_defmode) then {
+		if !(isNil '_factory') then {
+			_in_use = _factory getVariable "cti_inuse";
+			if (isNil '_in_use') then { _in_use = false };
+			if !(_in_use) then {
+				if (_show_inuse) then {	_show_inuse = false; ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110901) ctrlSetStructuredText parseText "" };
+			} else {
+				if !(_show_inuse) then { _show_inuse = true; ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110901) ctrlSetStructuredText parseText "IN USE" };
+			};
+		} else {
 			if (_show_inuse) then {	_show_inuse = false; ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110901) ctrlSetStructuredText parseText "" };
-		} else {
-//			if !(_show_inuse) then { _show_inuse = true; ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110901) ctrlSetStructuredText parseText "Factory in use" };
-			if !(_show_inuse) then { _show_inuse = true; ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110901) ctrlSetStructuredText parseText "IN USE" };
 		};
-	} else {
-		if (_show_inuse) then {	_show_inuse = false; ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110901) ctrlSetStructuredText parseText "" };
-	};
 
-	_group = uiNamespace getVariable "cti_dialog_ui_purchasemenu_team";
-	_size = (count units _group) - ({isplayer _x } count (units _group )) ;
-	if (_size != _last_size) then {
-//		((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110902) ctrlSetStructuredText (parseText format[localize "STR_GUI_Group_Size", _size, if (isPlayer leader _group) then {CTI_PLAYERS_GROUPSIZE} else {CTI_AI_TEAMS_GROUPSIZE}]);
-		if (CTI_PLAYERS_GROUPSIZE > 100) then  {
-			((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110902) ctrlSetStructuredText (parseText format[localize "STR_GUI_Group_Size_With_Score_Bonus", _size, (CTI_PLAYERS_GROUPSIZE - 100), ( (call CTI_CL_FNC_GetGroupSize) - (CTI_PLAYERS_GROUPSIZE - 100) )]);
-		} else {
-			((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110902) ctrlSetStructuredText (parseText format[localize "STR_GUI_Group_Size", _size, if (isPlayer leader _group) then {CTI_PLAYERS_GROUPSIZE} else {CTI_AI_TEAMS_GROUPSIZE}]);
+		_group = uiNamespace getVariable "cti_dialog_ui_purchasemenu_team";
+		_size = (count units _group) - ({isplayer _x } count (units _group )) ;
+		if (_size != _last_size) then {
+			if (CTI_PLAYERS_GROUPSIZE > 100) then  {
+				((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110902) ctrlSetStructuredText (parseText format[localize "STR_GUI_Group_Size_With_Score_Bonus", _size, (CTI_PLAYERS_GROUPSIZE - 100), ( (call CTI_CL_FNC_GetGroupSize) - (CTI_PLAYERS_GROUPSIZE - 100) )]);
+			} else {
+				((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110902) ctrlSetStructuredText (parseText format[localize "STR_GUI_Group_Size", _size, if (isPlayer leader _group) then {CTI_PLAYERS_GROUPSIZE} else {CTI_AI_TEAMS_GROUPSIZE}]);
+			};
 		};
 	};
 
-	//--- SVB: в режиме обороны список 110013 занят купленной техникой — очередь не рендерим
-	if !(uiNamespace getVariable ["svb_purchase_defense_mode", false]) then {
-
+	//--- SVB: очередь в режиме обороны не рендерим, список 110013 занят обороной
+	if !(_defmode) then {
 		//--- Remove old content.
 		{
 			_request = _x;
@@ -98,8 +101,17 @@ while { true } do {
 				((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013) lbSetData [(lbSize ((uiNamespace getVariable "cti_dialog_ui_purchasemenu") displayCtrl 110013)) - 1, _req_classname];
 			};
 		} forEach +CTI_P_PurchaseRequests;
+	};
 
-	}; //--- конец SVB обёртки
+	//--- SVB: в режиме обороны следим за счётчиком города и перерисовываем список сами
+	if (_defmode) then {
+		_dtown = uiNamespace getVariable ["svb_purchase_defense_town", objNull];
+		_cnt = if (!isNull _dtown) then { count (_dtown getVariable ["svb_town_defense_units", []]) } else { -1 };
+		if (_cnt != (uiNamespace getVariable ["svb_defmenu_lastcount", -2])) then {
+			uiNamespace setVariable ["svb_defmenu_lastcount", _cnt];
+			call CTI_UI_Purchase_FillDefenseList;
+		};
+	};
 
 	_funds = call CTI_CL_FNC_GetPlayerFunds;
 

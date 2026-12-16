@@ -3191,6 +3191,22 @@
 			<Original>Negotiator</Original>
 			<Russian>Переговорщик</Russian>
 		</Key>
+		<Key ID="STR_SVB_TownDef_Title">
+	<English>PMC Defense Reinforcement</English>
+	<Russian>Усиление обороны ЧВК</Russian>
+</Key>
+<Key ID="STR_SVB_TownDef_Limit">
+	<English>Placement limit: %1/%2</English>
+	<Russian>Лимит размещения: %1/%2</Russian>
+</Key>
+<Key ID="STR_SVB_TownDef_Refund">
+	<English>refund: $%1</English>
+	<Russian>возврат: $%1</Russian>
+</Key>
+<Key ID="STR_SVB_TownDef_Remove">
+	<English>Remove from defense</English>
+	<Russian>Убрать из обороны</Russian>
+</Key>
 		<Key ID="STR_SVB_TownBuyout_Greet">
 			<Original>[Negotiator] %1 will surrender without a fight for $%2. Or take it by force.</Original>
 			<Russian>[Переговорщик] %1 сдастся без боя за $%2. Или бери силой.</Russian>
