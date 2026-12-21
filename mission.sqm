@@ -8,7 +8,7 @@ class EditorData
 	toggles=513;
 	class ItemIDProvider
 	{
-		nextID=954;
+		nextID=955;
 	};
 	class MarkerIDProvider
 	{
@@ -16,10 +16,10 @@ class EditorData
 	};
 	class Camera
 	{
-		pos[]={24201.266,14.765265,19072.74};
-		dir[]={0.77448821,-0.48011336,0.41189706};
-		up[]={0.42389351,0.87720644,0.22543985};
-		aside[]={0.46955544,0,-0.88290298};
+		pos[]={9253.0264,67.637657,21692.035};
+		dir[]={-0.69388813,-0.6188243,-0.36820617};
+		up[]={-0.54663116,0.78552943,-0.29006544};
+		aside[]={-0.46873632,0,0.88333821};
 	};
 };
 binarizationWanted=0;
@@ -127,7 +127,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=213;
+		items=214;
 		class Item0
 		{
 			dataType="Marker";
@@ -723,13 +723,13 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={20847.055,33.430763,18419.723};
+				position[]={18810.904,35.805927,16638.389};
 			};
 			name="Town4";
 			init="nullReturn = [this, localize ""str_a3_rodopoli0"", resistance, 250] execVM ""Common\Init\Init_Location.sqf""";
 			id=315;
 			type="Logic";
-			atlOffset=3.9848843;
+			atlOffset=3.9852238;
 		};
 		class Item64
 		{
@@ -775,13 +775,13 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={26322.816,29.944809,23699.697};
+				position[]={25830.199,20.381596,23437.67};
 			};
 			name="Town9";
 			init="nullReturn = [this, localize ""str_a3_telos0"", resistance, 150] execVM ""Common\Init\Init_Location.sqf""";
 			id=319;
 			type="Logic";
-			atlOffset=3.9765663;
+			atlOffset=3.9764957;
 		};
 		class Item68
 		{
@@ -970,13 +970,13 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={27874.523,7.8002877,23667.305};
+				position[]={25696.021,24.391918,21364.133};
 			};
 			name="Town25";
 			init="nullReturn = [this, localize ""str_a3_sofia0"", resistance, 250] execVM ""Common\Init\Init_Location.sqf""";
 			id=335;
 			type="Logic";
-			atlOffset=3.9799654;
+			atlOffset=3.9808159;
 		};
 		class Item83
 		{
@@ -1048,13 +1048,13 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={19622.271,29.708475,19144.039};
+				position[]={17761.287,8.360405,18063.277};
 			};
 			name="Town32";
 			init="nullReturn = [this, localize ""str_a3_kalithea0"", resistance, 125] execVM ""Common\Init\Init_Location.sqf""";
 			id=341;
 			type="Logic";
-			atlOffset=3.9766998;
+			atlOffset=3.8146143;
 		};
 		class Item89
 		{
@@ -1139,13 +1139,13 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={9195.498,20.247553,21589.533};
+				position[]={9202.6299,18.592319,21666.932};
 			};
 			name="Town38";
 			init="nullReturn = [this, localize ""STR_Map_North_Airfield"", resistance, 500] execVM ""Common\Init\Init_Location.sqf""";
 			id=348;
 			type="Logic";
-			atlOffset=3.9788761;
+			atlOffset=3.9789457;
 		};
 		class Item96
 		{
@@ -1204,13 +1204,13 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={21836.436,24.108498,19246.307};
+				position[]={21611.217,74.281914,19618.656};
 			};
 			name="Town43";
 			init="nullReturn = [this, localize ""STR_Map_Hotel_Complex"", resistance, 200] execVM ""Common\Init\Init_Location.sqf""";
 			id=353;
 			type="Logic";
-			atlOffset=4.0246887;
+			atlOffset=4.0262756;
 		};
 		class Item101
 		{
@@ -1230,13 +1230,13 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={21090.623,5.771924,14768.929};
+				position[]={21320.299,5.9237223,14810.064};
 			};
 			name="Town45";
 			init="nullReturn = [this, localize ""str_a3_limni0"", resistance, 140] execVM ""Common\Init\Init_Location.sqf""";
 			id=355;
 			type="Logic";
-			atlOffset=4.0084391;
+			atlOffset=4.0085096;
 		};
 		class Item103
 		{
@@ -1282,13 +1282,13 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={21497.869,18.987904,19881.168};
+				position[]={19627.557,29.692253,19151.389};
 			};
 			name="Town49";
 			init="nullReturn = [this, localize ""str_a3_nidasos0"", resistance, 145] execVM ""Common\Init\Init_Location.sqf""";
 			id=359;
 			type="Logic";
-			atlOffset=3.9822083;
+			atlOffset=3.9831123;
 		};
 		class Item107
 		{
@@ -3532,13 +3532,13 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={6039.2207,112.98975,12827.091};
+				position[]={6036.1069,112.91906,12823.51};
 			};
 			name="Town73";
 			init="nullReturn = [this, localize ""str_agios_stratos"", resistance, 100] execVM ""Common\Init\Init_Location.sqf""";
 			id=666;
 			type="Logic";
-			atlOffset=3.9782715;
+			atlOffset=3.9782639;
 		};
 		class Item199
 		{
@@ -3714,11 +3714,24 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={22357.213,16.434143,18420.666};
+				position[]={22292.67,18.994865,18403.656};
 			};
 			name="Town86";
 			init="nullReturn = [this, localize ""str_highway_9"", resistance, 175] execVM ""Common\Init\Init_Location.sqf""";
 			id=887;
+			type="Logic";
+			atlOffset=3.9780102;
+		};
+		class Item213
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={24364.129,27.150461,20538.004};
+			};
+			name="Town87";
+			init="nullReturn = [this, localize ""str_highway_11"", resistance, 200] execVM ""Common\Init\Init_Location.sqf""";
+			id=954;
 			type="Logic";
 			atlOffset=3.9780006;
 		};
@@ -3727,11 +3740,11 @@ class Mission
 	{
 		class LinkIDProvider
 		{
-			nextID=188;
+			nextID=176;
 		};
 		class Links
 		{
-			items=188;
+			items=176;
 			class Item0
 			{
 				linkID=0;
@@ -4395,8 +4408,8 @@ class Mission
 			class Item66
 			{
 				linkID=66;
-				item0=340;
-				item1=343;
+				item0=549;
+				item1=357;
 				class CustomData
 				{
 					type="Sync";
@@ -4405,8 +4418,8 @@ class Mission
 			class Item67
 			{
 				linkID=67;
-				item0=549;
-				item1=357;
+				item0=315;
+				item1=341;
 				class CustomData
 				{
 					type="Sync";
@@ -4415,8 +4428,8 @@ class Mission
 			class Item68
 			{
 				linkID=68;
-				item0=346;
-				item1=347;
+				item0=478;
+				item1=481;
 				class CustomData
 				{
 					type="Sync";
@@ -4425,8 +4438,8 @@ class Mission
 			class Item69
 			{
 				linkID=69;
-				item0=315;
-				item1=341;
+				item0=483;
+				item1=550;
 				class CustomData
 				{
 					type="Sync";
@@ -4435,8 +4448,8 @@ class Mission
 			class Item70
 			{
 				linkID=70;
-				item0=478;
-				item1=481;
+				item0=357;
+				item1=312;
 				class CustomData
 				{
 					type="Sync";
@@ -4445,8 +4458,8 @@ class Mission
 			class Item71
 			{
 				linkID=71;
-				item0=340;
-				item1=550;
+				item0=332;
+				item1=312;
 				class CustomData
 				{
 					type="Sync";
@@ -4455,8 +4468,8 @@ class Mission
 			class Item72
 			{
 				linkID=72;
-				item0=483;
-				item1=550;
+				item0=357;
+				item1=552;
 				class CustomData
 				{
 					type="Sync";
@@ -4465,8 +4478,8 @@ class Mission
 			class Item73
 			{
 				linkID=73;
-				item0=357;
-				item1=312;
+				item0=552;
+				item1=553;
 				class CustomData
 				{
 					type="Sync";
@@ -4475,8 +4488,8 @@ class Mission
 			class Item74
 			{
 				linkID=74;
-				item0=332;
-				item1=312;
+				item0=553;
+				item1=357;
 				class CustomData
 				{
 					type="Sync";
@@ -4485,8 +4498,8 @@ class Mission
 			class Item75
 			{
 				linkID=75;
-				item0=357;
-				item1=552;
+				item0=549;
+				item1=554;
 				class CustomData
 				{
 					type="Sync";
@@ -4495,8 +4508,8 @@ class Mission
 			class Item76
 			{
 				linkID=76;
-				item0=552;
-				item1=553;
+				item0=490;
+				item1=554;
 				class CustomData
 				{
 					type="Sync";
@@ -4505,8 +4518,8 @@ class Mission
 			class Item77
 			{
 				linkID=77;
-				item0=553;
-				item1=357;
+				item0=490;
+				item1=549;
 				class CustomData
 				{
 					type="Sync";
@@ -4515,8 +4528,8 @@ class Mission
 			class Item78
 			{
 				linkID=78;
-				item0=549;
-				item1=554;
+				item0=483;
+				item1=343;
 				class CustomData
 				{
 					type="Sync";
@@ -4525,8 +4538,8 @@ class Mission
 			class Item79
 			{
 				linkID=79;
-				item0=490;
-				item1=554;
+				item0=312;
+				item1=493;
 				class CustomData
 				{
 					type="Sync";
@@ -4535,8 +4548,8 @@ class Mission
 			class Item80
 			{
 				linkID=80;
-				item0=490;
-				item1=549;
+				item0=312;
+				item1=484;
 				class CustomData
 				{
 					type="Sync";
@@ -4545,8 +4558,8 @@ class Mission
 			class Item81
 			{
 				linkID=81;
-				item0=483;
-				item1=343;
+				item0=314;
+				item1=355;
 				class CustomData
 				{
 					type="Sync";
@@ -4555,8 +4568,8 @@ class Mission
 			class Item82
 			{
 				linkID=82;
-				item0=312;
-				item1=493;
+				item0=482;
+				item1=314;
 				class CustomData
 				{
 					type="Sync";
@@ -4565,8 +4578,8 @@ class Mission
 			class Item83
 			{
 				linkID=83;
-				item0=493;
-				item1=484;
+				item0=338;
+				item1=349;
 				class CustomData
 				{
 					type="Sync";
@@ -4575,8 +4588,8 @@ class Mission
 			class Item84
 			{
 				linkID=84;
-				item0=484;
-				item1=332;
+				item0=485;
+				item1=339;
 				class CustomData
 				{
 					type="Sync";
@@ -4585,8 +4598,8 @@ class Mission
 			class Item85
 			{
 				linkID=85;
-				item0=312;
-				item1=484;
+				item0=339;
+				item1=551;
 				class CustomData
 				{
 					type="Sync";
@@ -4595,8 +4608,8 @@ class Mission
 			class Item86
 			{
 				linkID=86;
-				item0=355;
-				item1=482;
+				item0=342;
+				item1=551;
 				class CustomData
 				{
 					type="Sync";
@@ -4605,8 +4618,8 @@ class Mission
 			class Item87
 			{
 				linkID=87;
-				item0=482;
-				item1=316;
+				item0=478;
+				item1=317;
 				class CustomData
 				{
 					type="Sync";
@@ -4615,8 +4628,8 @@ class Mission
 			class Item88
 			{
 				linkID=88;
-				item0=316;
-				item1=314;
+				item0=481;
+				item1=317;
 				class CustomData
 				{
 					type="Sync";
@@ -4625,8 +4638,8 @@ class Mission
 			class Item89
 			{
 				linkID=89;
-				item0=314;
-				item1=355;
+				item0=351;
+				item1=313;
 				class CustomData
 				{
 					type="Sync";
@@ -4635,8 +4648,8 @@ class Mission
 			class Item90
 			{
 				linkID=90;
-				item0=335;
-				item1=317;
+				item0=487;
+				item1=489;
 				class CustomData
 				{
 					type="Sync";
@@ -4645,8 +4658,8 @@ class Mission
 			class Item91
 			{
 				linkID=91;
-				item0=338;
-				item1=317;
+				item0=487;
+				item1=488;
 				class CustomData
 				{
 					type="Sync";
@@ -4655,8 +4668,8 @@ class Mission
 			class Item92
 			{
 				linkID=92;
-				item0=485;
-				item1=482;
+				item0=345;
+				item1=485;
 				class CustomData
 				{
 					type="Sync";
@@ -4665,8 +4678,8 @@ class Mission
 			class Item93
 			{
 				linkID=93;
-				item0=482;
-				item1=312;
+				item0=333;
+				item1=345;
 				class CustomData
 				{
 					type="Sync";
@@ -4675,8 +4688,8 @@ class Mission
 			class Item94
 			{
 				linkID=94;
-				item0=482;
-				item1=338;
+				item0=344;
+				item1=321;
 				class CustomData
 				{
 					type="Sync";
@@ -4685,8 +4698,8 @@ class Mission
 			class Item95
 			{
 				linkID=95;
-				item0=482;
-				item1=314;
+				item0=321;
+				item1=345;
 				class CustomData
 				{
 					type="Sync";
@@ -4695,8 +4708,8 @@ class Mission
 			class Item96
 			{
 				linkID=96;
-				item0=338;
-				item1=349;
+				item0=348;
+				item1=485;
 				class CustomData
 				{
 					type="Sync";
@@ -4705,8 +4718,8 @@ class Mission
 			class Item97
 			{
 				linkID=97;
-				item0=485;
-				item1=339;
+				item0=345;
+				item1=487;
 				class CustomData
 				{
 					type="Sync";
@@ -4715,8 +4728,8 @@ class Mission
 			class Item98
 			{
 				linkID=98;
-				item0=339;
-				item1=551;
+				item0=348;
+				item1=345;
 				class CustomData
 				{
 					type="Sync";
@@ -4725,8 +4738,8 @@ class Mission
 			class Item99
 			{
 				linkID=99;
-				item0=342;
-				item1=551;
+				item0=326;
+				item1=348;
 				class CustomData
 				{
 					type="Sync";
@@ -4735,8 +4748,8 @@ class Mission
 			class Item100
 			{
 				linkID=100;
-				item0=478;
-				item1=317;
+				item0=486;
+				item1=348;
 				class CustomData
 				{
 					type="Sync";
@@ -4745,8 +4758,8 @@ class Mission
 			class Item101
 			{
 				linkID=101;
-				item0=481;
-				item1=335;
+				item0=323;
+				item1=348;
 				class CustomData
 				{
 					type="Sync";
@@ -4755,8 +4768,8 @@ class Mission
 			class Item102
 			{
 				linkID=102;
-				item0=481;
-				item1=317;
+				item0=324;
+				item1=337;
 				class CustomData
 				{
 					type="Sync";
@@ -4765,8 +4778,8 @@ class Mission
 			class Item103
 			{
 				linkID=103;
-				item0=351;
-				item1=313;
+				item0=337;
+				item1=325;
 				class CustomData
 				{
 					type="Sync";
@@ -4775,8 +4788,8 @@ class Mission
 			class Item104
 			{
 				linkID=104;
-				item0=319;
-				item1=313;
+				item0=334;
+				item1=337;
 				class CustomData
 				{
 					type="Sync";
@@ -4785,8 +4798,8 @@ class Mission
 			class Item105
 			{
 				linkID=105;
-				item0=313;
-				item1=318;
+				item0=334;
+				item1=325;
 				class CustomData
 				{
 					type="Sync";
@@ -4795,8 +4808,8 @@ class Mission
 			class Item106
 			{
 				linkID=106;
-				item0=341;
-				item1=346;
+				item0=336;
+				item1=324;
 				class CustomData
 				{
 					type="Sync";
@@ -4805,8 +4818,8 @@ class Mission
 			class Item107
 			{
 				linkID=107;
-				item0=315;
-				item1=347;
+				item0=324;
+				item1=354;
 				class CustomData
 				{
 					type="Sync";
@@ -4815,8 +4828,8 @@ class Mission
 			class Item108
 			{
 				linkID=108;
-				item0=487;
-				item1=489;
+				item0=354;
+				item1=336;
 				class CustomData
 				{
 					type="Sync";
@@ -4825,8 +4838,8 @@ class Mission
 			class Item109
 			{
 				linkID=109;
-				item0=487;
-				item1=488;
+				item0=329;
+				item1=323;
 				class CustomData
 				{
 					type="Sync";
@@ -4835,8 +4848,8 @@ class Mission
 			class Item110
 			{
 				linkID=110;
-				item0=345;
-				item1=485;
+				item0=326;
+				item1=486;
 				class CustomData
 				{
 					type="Sync";
@@ -4845,8 +4858,8 @@ class Mission
 			class Item111
 			{
 				linkID=111;
-				item0=333;
-				item1=345;
+				item0=491;
+				item1=322;
 				class CustomData
 				{
 					type="Sync";
@@ -4855,8 +4868,8 @@ class Mission
 			class Item112
 			{
 				linkID=112;
-				item0=344;
-				item1=321;
+				item0=491;
+				item1=352;
 				class CustomData
 				{
 					type="Sync";
@@ -4865,8 +4878,8 @@ class Mission
 			class Item113
 			{
 				linkID=113;
-				item0=321;
-				item1=345;
+				item0=322;
+				item1=352;
 				class CustomData
 				{
 					type="Sync";
@@ -4875,8 +4888,8 @@ class Mission
 			class Item114
 			{
 				linkID=114;
-				item0=348;
-				item1=485;
+				item0=352;
+				item1=551;
 				class CustomData
 				{
 					type="Sync";
@@ -4885,8 +4898,8 @@ class Mission
 			class Item115
 			{
 				linkID=115;
-				item0=345;
-				item1=487;
+				item0=551;
+				item1=549;
 				class CustomData
 				{
 					type="Sync";
@@ -4895,8 +4908,8 @@ class Mission
 			class Item116
 			{
 				linkID=116;
-				item0=348;
-				item1=345;
+				item0=350;
+				item1=337;
 				class CustomData
 				{
 					type="Sync";
@@ -4905,8 +4918,8 @@ class Mission
 			class Item117
 			{
 				linkID=117;
-				item0=326;
-				item1=348;
+				item0=339;
+				item1=350;
 				class CustomData
 				{
 					type="Sync";
@@ -4915,8 +4928,8 @@ class Mission
 			class Item118
 			{
 				linkID=118;
-				item0=486;
-				item1=348;
+				item0=556;
+				item1=342;
 				class CustomData
 				{
 					type="Sync";
@@ -4925,8 +4938,8 @@ class Mission
 			class Item119
 			{
 				linkID=119;
-				item0=323;
-				item1=348;
+				item0=556;
+				item1=551;
 				class CustomData
 				{
 					type="Sync";
@@ -4935,8 +4948,8 @@ class Mission
 			class Item120
 			{
 				linkID=120;
-				item0=324;
-				item1=337;
+				item0=319;
+				item1=351;
 				class CustomData
 				{
 					type="Sync";
@@ -4945,8 +4958,8 @@ class Mission
 			class Item121
 			{
 				linkID=121;
-				item0=337;
-				item1=325;
+				item0=318;
+				item1=351;
 				class CustomData
 				{
 					type="Sync";
@@ -4955,8 +4968,8 @@ class Mission
 			class Item122
 			{
 				linkID=122;
-				item0=334;
-				item1=337;
+				item0=618;
+				item1=555;
 				class CustomData
 				{
 					type="Sync";
@@ -4965,8 +4978,8 @@ class Mission
 			class Item123
 			{
 				linkID=123;
-				item0=334;
-				item1=325;
+				item0=618;
+				item1=329;
 				class CustomData
 				{
 					type="Sync";
@@ -4975,8 +4988,8 @@ class Mission
 			class Item124
 			{
 				linkID=124;
-				item0=336;
-				item1=324;
+				item0=667;
+				item1=669;
 				class CustomData
 				{
 					type="Sync";
@@ -4985,8 +4998,8 @@ class Mission
 			class Item125
 			{
 				linkID=125;
-				item0=324;
-				item1=354;
+				item0=669;
+				item1=668;
 				class CustomData
 				{
 					type="Sync";
@@ -4995,8 +5008,8 @@ class Mission
 			class Item126
 			{
 				linkID=126;
-				item0=354;
-				item1=336;
+				item0=666;
+				item1=667;
 				class CustomData
 				{
 					type="Sync";
@@ -5006,7 +5019,7 @@ class Mission
 			{
 				linkID=127;
 				item0=329;
-				item1=323;
+				item1=665;
 				class CustomData
 				{
 					type="Sync";
@@ -5015,8 +5028,8 @@ class Mission
 			class Item128
 			{
 				linkID=128;
-				item0=326;
-				item1=486;
+				item0=665;
+				item1=666;
 				class CustomData
 				{
 					type="Sync";
@@ -5025,8 +5038,8 @@ class Mission
 			class Item129
 			{
 				linkID=129;
-				item0=491;
-				item1=322;
+				item0=668;
+				item1=670;
 				class CustomData
 				{
 					type="Sync";
@@ -5035,8 +5048,8 @@ class Mission
 			class Item130
 			{
 				linkID=130;
-				item0=491;
-				item1=352;
+				item0=555;
+				item1=329;
 				class CustomData
 				{
 					type="Sync";
@@ -5045,8 +5058,8 @@ class Mission
 			class Item131
 			{
 				linkID=131;
-				item0=322;
-				item1=352;
+				item0=331;
+				item1=330;
 				class CustomData
 				{
 					type="Sync";
@@ -5055,8 +5068,8 @@ class Mission
 			class Item132
 			{
 				linkID=132;
-				item0=352;
-				item1=551;
+				item0=670;
+				item1=671;
 				class CustomData
 				{
 					type="Sync";
@@ -5065,8 +5078,8 @@ class Mission
 			class Item133
 			{
 				linkID=133;
-				item0=551;
-				item1=549;
+				item0=671;
+				item1=360;
 				class CustomData
 				{
 					type="Sync";
@@ -5075,8 +5088,8 @@ class Mission
 			class Item134
 			{
 				linkID=134;
-				item0=350;
-				item1=337;
+				item0=360;
+				item1=673;
 				class CustomData
 				{
 					type="Sync";
@@ -5085,8 +5098,8 @@ class Mission
 			class Item135
 			{
 				linkID=135;
-				item0=339;
-				item1=350;
+				item0=673;
+				item1=327;
 				class CustomData
 				{
 					type="Sync";
@@ -5095,8 +5108,8 @@ class Mission
 			class Item136
 			{
 				linkID=136;
-				item0=556;
-				item1=342;
+				item0=671;
+				item1=492;
 				class CustomData
 				{
 					type="Sync";
@@ -5105,8 +5118,8 @@ class Mission
 			class Item137
 			{
 				linkID=137;
-				item0=556;
-				item1=551;
+				item0=492;
+				item1=342;
 				class CustomData
 				{
 					type="Sync";
@@ -5115,8 +5128,8 @@ class Mission
 			class Item138
 			{
 				linkID=138;
-				item0=319;
-				item1=351;
+				item0=327;
+				item1=674;
 				class CustomData
 				{
 					type="Sync";
@@ -5125,8 +5138,8 @@ class Mission
 			class Item139
 			{
 				linkID=139;
-				item0=318;
-				item1=351;
+				item0=674;
+				item1=330;
 				class CustomData
 				{
 					type="Sync";
@@ -5135,8 +5148,8 @@ class Mission
 			class Item140
 			{
 				linkID=140;
-				item0=618;
-				item1=555;
+				item0=347;
+				item1=353;
 				class CustomData
 				{
 					type="Sync";
@@ -5145,8 +5158,8 @@ class Mission
 			class Item141
 			{
 				linkID=141;
-				item0=618;
-				item1=329;
+				item0=347;
+				item1=485;
 				class CustomData
 				{
 					type="Sync";
@@ -5155,8 +5168,8 @@ class Mission
 			class Item142
 			{
 				linkID=142;
-				item0=667;
-				item1=669;
+				item0=351;
+				item1=347;
 				class CustomData
 				{
 					type="Sync";
@@ -5165,8 +5178,8 @@ class Mission
 			class Item143
 			{
 				linkID=143;
-				item0=669;
-				item1=668;
+				item0=339;
+				item1=483;
 				class CustomData
 				{
 					type="Sync";
@@ -5175,8 +5188,8 @@ class Mission
 			class Item144
 			{
 				linkID=144;
-				item0=666;
-				item1=667;
+				item0=483;
+				item1=312;
 				class CustomData
 				{
 					type="Sync";
@@ -5185,8 +5198,8 @@ class Mission
 			class Item145
 			{
 				linkID=145;
-				item0=329;
-				item1=665;
+				item0=483;
+				item1=675;
 				class CustomData
 				{
 					type="Sync";
@@ -5195,8 +5208,8 @@ class Mission
 			class Item146
 			{
 				linkID=146;
-				item0=665;
-				item1=666;
+				item0=676;
+				item1=483;
 				class CustomData
 				{
 					type="Sync";
@@ -5205,8 +5218,8 @@ class Mission
 			class Item147
 			{
 				linkID=147;
-				item0=668;
-				item1=670;
+				item0=329;
+				item1=677;
 				class CustomData
 				{
 					type="Sync";
@@ -5215,8 +5228,8 @@ class Mission
 			class Item148
 			{
 				linkID=148;
-				item0=555;
-				item1=329;
+				item0=677;
+				item1=665;
 				class CustomData
 				{
 					type="Sync";
@@ -5225,8 +5238,8 @@ class Mission
 			class Item149
 			{
 				linkID=149;
-				item0=331;
-				item1=330;
+				item0=884;
+				item1=338;
 				class CustomData
 				{
 					type="Sync";
@@ -5235,8 +5248,8 @@ class Mission
 			class Item150
 			{
 				linkID=150;
-				item0=670;
-				item1=671;
+				item0=885;
+				item1=338;
 				class CustomData
 				{
 					type="Sync";
@@ -5245,8 +5258,8 @@ class Mission
 			class Item151
 			{
 				linkID=151;
-				item0=671;
-				item1=360;
+				item0=349;
+				item1=887;
 				class CustomData
 				{
 					type="Sync";
@@ -5255,8 +5268,8 @@ class Mission
 			class Item152
 			{
 				linkID=152;
-				item0=360;
-				item1=673;
+				item0=485;
+				item1=312;
 				class CustomData
 				{
 					type="Sync";
@@ -5265,8 +5278,8 @@ class Mission
 			class Item153
 			{
 				linkID=153;
-				item0=673;
-				item1=327;
+				item0=317;
+				item1=351;
 				class CustomData
 				{
 					type="Sync";
@@ -5275,8 +5288,8 @@ class Mission
 			class Item154
 			{
 				linkID=154;
-				item0=671;
-				item1=492;
+				item0=485;
+				item1=341;
 				class CustomData
 				{
 					type="Sync";
@@ -5285,8 +5298,8 @@ class Mission
 			class Item155
 			{
 				linkID=155;
-				item0=492;
-				item1=342;
+				item0=315;
+				item1=316;
 				class CustomData
 				{
 					type="Sync";
@@ -5295,8 +5308,8 @@ class Mission
 			class Item156
 			{
 				linkID=156;
-				item0=327;
-				item1=674;
+				item0=316;
+				item1=887;
 				class CustomData
 				{
 					type="Sync";
@@ -5305,8 +5318,8 @@ class Mission
 			class Item157
 			{
 				linkID=157;
-				item0=674;
-				item1=330;
+				item0=886;
+				item1=338;
 				class CustomData
 				{
 					type="Sync";
@@ -5315,8 +5328,8 @@ class Mission
 			class Item158
 			{
 				linkID=158;
-				item0=347;
-				item1=353;
+				item0=335;
+				item1=478;
 				class CustomData
 				{
 					type="Sync";
@@ -5325,8 +5338,8 @@ class Mission
 			class Item159
 			{
 				linkID=159;
-				item0=487;
-				item1=347;
+				item0=338;
+				item1=351;
 				class CustomData
 				{
 					type="Sync";
@@ -5335,8 +5348,8 @@ class Mission
 			class Item160
 			{
 				linkID=160;
-				item0=347;
-				item1=485;
+				item0=351;
+				item1=348;
 				class CustomData
 				{
 					type="Sync";
@@ -5345,8 +5358,8 @@ class Mission
 			class Item161
 			{
 				linkID=161;
-				item0=351;
-				item1=347;
+				item0=338;
+				item1=549;
 				class CustomData
 				{
 					type="Sync";
@@ -5355,8 +5368,8 @@ class Mission
 			class Item162
 			{
 				linkID=162;
-				item0=315;
-				item1=353;
+				item0=549;
+				item1=350;
 				class CustomData
 				{
 					type="Sync";
@@ -5365,8 +5378,8 @@ class Mission
 			class Item163
 			{
 				linkID=163;
-				item0=347;
-				item1=338;
+				item0=348;
+				item1=350;
 				class CustomData
 				{
 					type="Sync";
@@ -5375,8 +5388,8 @@ class Mission
 			class Item164
 			{
 				linkID=164;
-				item0=359;
-				item1=347;
+				item0=350;
+				item1=338;
 				class CustomData
 				{
 					type="Sync";
@@ -5385,8 +5398,8 @@ class Mission
 			class Item165
 			{
 				linkID=165;
-				item0=353;
-				item1=359;
+				item0=348;
+				item1=338;
 				class CustomData
 				{
 					type="Sync";
@@ -5395,8 +5408,8 @@ class Mission
 			class Item166
 			{
 				linkID=166;
-				item0=346;
-				item1=359;
+				item0=485;
+				item1=549;
 				class CustomData
 				{
 					type="Sync";
@@ -5405,7 +5418,7 @@ class Mission
 			class Item167
 			{
 				linkID=167;
-				item0=483;
+				item0=338;
 				item1=485;
 				class CustomData
 				{
@@ -5415,8 +5428,8 @@ class Mission
 			class Item168
 			{
 				linkID=168;
-				item0=339;
-				item1=483;
+				item0=316;
+				item1=314;
 				class CustomData
 				{
 					type="Sync";
@@ -5426,7 +5439,7 @@ class Mission
 			{
 				linkID=169;
 				item0=483;
-				item1=312;
+				item1=485;
 				class CustomData
 				{
 					type="Sync";
@@ -5435,8 +5448,8 @@ class Mission
 			class Item170
 			{
 				linkID=170;
-				item0=483;
-				item1=549;
+				item0=340;
+				item1=483;
 				class CustomData
 				{
 					type="Sync";
@@ -5445,8 +5458,8 @@ class Mission
 			class Item171
 			{
 				linkID=171;
-				item0=483;
-				item1=675;
+				item0=349;
+				item1=954;
 				class CustomData
 				{
 					type="Sync";
@@ -5455,8 +5468,8 @@ class Mission
 			class Item172
 			{
 				linkID=172;
-				item0=343;
-				item1=675;
+				item0=954;
+				item1=335;
 				class CustomData
 				{
 					type="Sync";
@@ -5465,8 +5478,8 @@ class Mission
 			class Item173
 			{
 				linkID=173;
-				item0=676;
-				item1=550;
+				item0=347;
+				item1=338;
 				class CustomData
 				{
 					type="Sync";
@@ -5475,8 +5488,8 @@ class Mission
 			class Item174
 			{
 				linkID=174;
-				item0=676;
-				item1=483;
+				item0=347;
+				item1=346;
 				class CustomData
 				{
 					type="Sync";
@@ -5485,128 +5498,8 @@ class Mission
 			class Item175
 			{
 				linkID=175;
-				item0=329;
-				item1=677;
-				class CustomData
-				{
-					type="Sync";
-				};
-			};
-			class Item176
-			{
-				linkID=176;
-				item0=677;
-				item1=665;
-				class CustomData
-				{
-					type="Sync";
-				};
-			};
-			class Item177
-			{
-				linkID=177;
-				item0=349;
-				item1=884;
-				class CustomData
-				{
-					type="Sync";
-				};
-			};
-			class Item178
-			{
-				linkID=178;
-				item0=884;
-				item1=338;
-				class CustomData
-				{
-					type="Sync";
-				};
-			};
-			class Item179
-			{
-				linkID=179;
-				item0=885;
-				item1=338;
-				class CustomData
-				{
-					type="Sync";
-				};
-			};
-			class Item180
-			{
-				linkID=180;
-				item0=884;
-				item1=885;
-				class CustomData
-				{
-					type="Sync";
-				};
-			};
-			class Item181
-			{
-				linkID=181;
-				item0=886;
-				item1=885;
-				class CustomData
-				{
-					type="Sync";
-				};
-			};
-			class Item182
-			{
-				linkID=182;
-				item0=349;
-				item1=887;
-				class CustomData
-				{
-					type="Sync";
-				};
-			};
-			class Item183
-			{
-				linkID=183;
-				item0=887;
-				item1=886;
-				class CustomData
-				{
-					type="Sync";
-				};
-			};
-			class Item184
-			{
-				linkID=184;
-				item0=485;
-				item1=312;
-				class CustomData
-				{
-					type="Sync";
-				};
-			};
-			class Item185
-			{
-				linkID=185;
-				item0=487;
-				item1=318;
-				class CustomData
-				{
-					type="Sync";
-				};
-			};
-			class Item186
-			{
-				linkID=186;
-				item0=318;
-				item1=357;
-				class CustomData
-				{
-					type="Sync";
-				};
-			};
-			class Item187
-			{
-				linkID=187;
-				item0=317;
-				item1=351;
+				item0=347;
+				item1=359;
 				class CustomData
 				{
 					type="Sync";

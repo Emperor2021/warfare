@@ -136,6 +136,7 @@ removeHeadgear player;
 //--- Initialize the client PV
 call compile preprocessFile "Client\Init\Init_PublicVariables.sqf";
 call compile preprocessFileLineNumbers "Common\Functions\Common_AutoRearmFunctions.sqf";
+call compile preprocessFileLineNumbers "Client\Functions\UI\Functions_UI_MapPanel.sqf"; // SVB: панель оперативного управления на карте (M)
 //--- Call the UI Functions
 
 call compile preprocessFile "Client\Functions\UI\Functions_UI_AIMicromanagementMenu.sqf";
@@ -150,6 +151,7 @@ call compile preprocessFile "Client\Functions\UI\Functions_UI_SatelliteCamera.sq
 call compile preprocessFile "Client\Functions\UI\Functions_UI_ServiceMenu.sqf";
 call compile preprocessFile "Client\Functions\UI\Functions_UI_UnitsCamera.sqf";
 call compile preprocessFile "Client\Functions\UI\Functions_UI_UpgradeMenu.sqf";
+
 
 if ((missionNamespace getVariable ["CTI_AC_ENABLED", 0]) > 0) then {
 if (isNil "CTI_AC_Init_Started") then {

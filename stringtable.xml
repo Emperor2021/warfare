@@ -2675,6 +2675,10 @@
 			<Original>highway 9</Original>
 			<Russian>Шоссе 9</Russian>
 		</Key>
+		<Key ID="str_highway_11">
+			<Original>highway 11</Original>
+			<Russian>Шоссе 11</Russian>
+		</Key>
 	</Package>
 	<Package name="Platforms">
 		<Key ID="STR_Platform_Navy_Base">
@@ -3277,5 +3281,51 @@
 			<English>Disengage</English>
 			<Russian>Прекратить бой</Russian>
 		</Key>
+	</Package>
+		<Package name="SVB_MapPanel">
+		<Key ID="STR_SVB_MapPanel_SecBase"><Original>BASE AND STRATEGY</Original><Russian>БАЗА И СТРАТЕГИЯ</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_SecForces"><Original>FORCES AND SUPPORT</Original><Russian>СИЛЫ И ПОДДЕРЖКА</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_SecStaff"><Original>STAFF AND SERVICE</Original><Russian>ШТАБ И СЕРВИС</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_SecAI"><Original>SQUAD AND AI TACTICS</Original><Russian>ОТРЯД И ТАКТИКА ИИ</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Upgrades"><Original>Factory upgrades</Original><Russian>Улучшение заводов</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Priority"><Original>Priority town</Original><Russian>Приоритетный город</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Disactivate"><Original>Deactivate town</Original><Russian>Снять приоритет с города</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Workers"><Original>Base management</Original><Russian>Управление базой</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Nuke"><Original>Nuclear strike launch</Original><Russian>Запуск ядерной ракеты</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Service"><Original>Service menu</Original><Russian>Сервисное меню</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Arty"><Original>Artillery</Original><Russian>Артиллерия</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Sat"><Original>Satellite view</Original><Russian>Вид со спутника</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_UnitsCam"><Original>Units camera</Original><Russian>Камера юнитов</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Group"><Original>Squad</Original><Russian>Отряд</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Transfer"><Original>Transfer funds</Original><Russian>Передать деньги</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_NetOn"><Original>Network: ON</Original><Russian>Сеть: ВКЛ</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_NetOff"><Original>Network: OFF</Original><Russian>Сеть: ВЫКЛ</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Halo"><Original>HALO jump</Original><Russian>Прыжок с парашюта</Russian></Key>
+		
+		<Key ID="STR_SVB_MapPanel_TacticalView"><Original>Tactical view</Original><Russian>Тактический вид</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_TacticalViewOn"><Original>Tactical view: ON</Original><Russian>Тактический вид: ВКЛ</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_TacticalViewOff"><Original>Tactical view: OFF</Original><Russian>Тактический вид: ВЫКЛ</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_EarpPlugsOn"><Original>Ear plugs: ON</Original><Russian>Беруши: ВКЛ</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_EarpPlugsOff"><Original>Ear plugs: OFF</Original><Russian>Беруши: ВЫКЛ</Russian></Key>
+
+
+		<Key ID="STR_SVB_MapPanel_Eject"><Original>Commander eject request</Original><Russian>Запрос на снятие командования</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Help"><Original>Help</Original><Russian>Помощь</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Video"><Original>Video settings</Original><Russian>Видео настройки</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_MapCmd"><Original>Map commanding</Original><Russian>Командовать на карте</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_AIMicro"><Original>AI management</Original><Russian>Управление ИИ</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_Back"><Original>BACK</Original><Russian>НАЗАД</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_DenyCom"><Original>Commander only</Original><Russian>Только командующий</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_DenyCC"><Original>No Control Center link</Original><Russian>Нет связи с центром командования</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_DenyCCCom"><Original>Commander + Control Center link</Original><Russian>Командующий + связь с CC</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_DenyAN"><Original>No AN network</Original><Russian>Нет сети AN</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_DenyArty"><Original>Artillery unavailable</Original><Russian>Артиллерия недоступна</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_DenySat"><Original>Satellite: upgrade + CC required</Original><Russian>Спутник: апгрейд + CC</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_DenyHalo"><Original>HALO: on foot, at point, upgrade, cooldown</Original><Russian>HALO: пешком, у точки, апгрейд, кулдаун</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_DenyNuke"><Original>Commander + $%1</Original><Russian>Командующий + $%1</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_DenyPriority"><Original>Commander, not building/repairing</Original><Russian>Командующий, не строит/чинит</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_DenyDisac"><Original>No priority / cooldown</Original><Russian>Нет приоритета / кулдаун</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_DenyANET"><Original>AdvNet disabled</Original><Russian>AdvNet выключен</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_DenyVoteTutorial"><Original>Voting after tutorial</Original><Russian>Голосование после туториала</Russian></Key>
 	</Package>
 </Project>
