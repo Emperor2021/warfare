@@ -92,37 +92,21 @@ class FSM
        "CTI_Base_AmmoInRange = true;" \n
        "CTI_Base_RepairInRange = true;*/" \n
        "" \n
-       "//--- Map info." \n
+              "//--- Map info." \n
        "if (visibleMap) then {" \n
-       "	_reserved = ""                                                                                          ""; //--- Dont touch this! This space reserved for misson name." \n
-       "" \n
-       "	_income_p = call CTI_CL_FNC_GetPlayerIncome;" \n
-       "" \n
-       "	_income_s = (CTI_P_SideJoined) call CTI_CO_FNC_GetTownsResources;" \n
-       "	_income_b = missionNamespace getVariable ""CTI_ECONOMY_BASE_PLAYER_INCOME"";" \n
-       "	_percent_award = CTI_P_SideLogic getVariable ""cti_pool_award"";" \n
-       "	_percent_resources = CTI_P_SideLogic getVariable ""cti_pool_resources"";" \n
-       "	_pool_award = _income_s * _percent_award;" \n
-       "	_pool_income_total = _income_s - _pool_award; //--- The resources pool overall" \n
-       "	_pool_income_players = _pool_income_total * _percent_resources; //--- The resources pool for the players" \n
-       "	_pool_income_commander = round (_income_b + _pool_income_total - _pool_income_players);" \n
-       "	_income_c = _pool_income_commander;" \n
-       "" \n
-       "	_funds_p = call CTI_CL_FNC_GetPlayerFunds;" \n
-       "	_funds_c = (CTI_P_SideJoined) call CTI_CO_FNC_GetFundsCommander;" \n
-       "" \n
-       "	_HQ_cost = round (CTI_BASE_HQ_REPAIR_PRICE * (time / 60 / 60));" \n
-       "" \n
-       "	_health = format [""%1%2"",round (100 - (getDammage player * 100)),""%""];" \n
-       "" \n
-       "	_skill = call CTI_CL_FNC_GetSkillAI;" \n
-       "	_skill = (round (_skill * 100)) / 100;" \n
-       "" \n
-       "	_txt = _reserved + format [localize ""STR_Additional_Map_Screen_Information"", _income_p,_income_c,_funds_p,_funds_c,_HQ_cost,_skill];" \n
-       "" \n
-       "	(findDisplay 12 displayCtrl 1020) ctrlSetText _txt;" \n
+       "	// SVB: верхняя полоса - название системы. Свой RscStructuredText 899980: движковый 1020 не даёт надёжно центрировать и менять шрифт." \n
+       "	_col = switch (CTI_P_SideJoined) do {case east: {""#FF4444""}; case west: {""#4488FF""}; default {""#FFFFFF""}};" \n
+       "	_d12 = findDisplay 12;" \n
+       "	if (!isNull _d12) then {" \n
+       "		_tb = _d12 displayCtrl 899980;" \n
+       "		if (isNull _tb) then { _tb = _d12 ctrlCreate [""RscStructuredText"", 899980] };" \n
+       "		if (!isNull _tb) then {" \n
+       "			_tb ctrlSetPosition [safezoneX, safezoneY + 0.004, safezoneW, safezoneH * 0.05];" \n
+       "			_tb ctrlSetStructuredText parseText format [""<t align='center' font='PuristaBold' size='1.4' color='%1' shadow='2' shadowColor='#000000'>%2</t>"", _col, localize ""STR_SVB_MapPanel_TopBar""];" \n
+       "			_tb ctrlCommit 0;" \n
+       "		};" \n
+       "	};" \n
        "};" \n
-       "" \n
        "// --- 1911 Was here" \n
        "// --- Nuke action" \n
        "if (alive (CTI_P_SideJoined call CTI_CO_FNC_GetSideHQ)) then {" \n

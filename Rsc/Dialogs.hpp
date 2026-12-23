@@ -4,7 +4,7 @@ class CTI_RscInteraction {
 	movingEnable = 0;
 	idd = 510000;
 	onLoad = "uiNamespace setVariable ['cti_dialog_ui_interractions', _this select 0];['onLoad'] execVM 'Addons\Strat_mode\Tablet\Events_UI_Interact.sqf';";
-	onUnload = "uiNamespace setVariable ['cti_dialog_ui_interractions', nil]; ['onUnload'] call compile preprocessFileLineNumbers 'Addons\Strat_mode\Tablet\Events_UI_Interact.sqf';";
+	onUnload = "uiNamespace setVariable ['cti_dialog_ui_interractions', nil]; uiNamespace setVariable ['svb_hub_display', nil]; [] call svb_fnc_hub_teardown; ['onUnload'] call compile preprocessFileLineNumbers 'Addons\Strat_mode\Tablet\Events_UI_Interact.sqf';";
 	class controlsBackground {};
 	class controls {
 		class CTI_Background : RscText {

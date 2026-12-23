@@ -137,7 +137,8 @@ removeHeadgear player;
 call compile preprocessFile "Client\Init\Init_PublicVariables.sqf";
 call compile preprocessFileLineNumbers "Common\Functions\Common_AutoRearmFunctions.sqf";
 call compile preprocessFileLineNumbers "Client\Functions\UI\Functions_UI_MapPanel.sqf"; // SVB: панель оперативного управления на карте (M)
-//--- Call the UI Functions
+call compile preprocessFileLineNumbers "Client\Functions\UI\Functions_UI_HubMenu.sqf"; // SVB: hub-меню на удержании ~
+
 
 call compile preprocessFile "Client\Functions\UI\Functions_UI_AIMicromanagementMenu.sqf";
 call compile preprocessFile "Client\Functions\UI\Functions_UI_ArtilleryMenu.sqf";
@@ -280,8 +281,8 @@ _return=false;
 disableSerialization;
 
 if (! (_this select 2) && ! (_this select 3) && ! (_this select 4) &&(_this select 1) in ([(profilenamespace getvariable ['CTI_TABLET_KEY',41])]+(actionKeys "User5"))  && !visibleMap && !CTI_P_PreBuilding &&!CTI_P_Repairing && isNull (uiNamespace getVariable ['cti_dialog_ui_interractions',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_defensemenu',objnull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_purchasemenu',objnull]) && isnull (uiNamespace getVariable ["cti_dialog_ui_tabletmain",objnull]) && (isnull (findDisplay 60490))) then {
-		uiNamespace setVariable ["INT_TARG", call TABLET_GET_TARGET];
-		createdialog "CTI_RscInteraction";
+		// SVB: держалка радиалки убрана - на ~ работает hub-меню (Functions_UI_HubMenu.sqf),
+		// а CTI_RscInteraction открывается кнопкой хаба "Действия" как обычный диалог.
 		_return=true;
 };
 _return

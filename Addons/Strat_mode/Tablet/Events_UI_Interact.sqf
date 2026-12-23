@@ -474,28 +474,19 @@ if (_show) then {
 
 		// 3. МАТЕМАТИЧЕСКИЙ РАСЧЕТ РАДИАЛЬНЫХ ПОЗИЦИЙ НА ОСНОВЕ ГРАДУСОВ
 		// ================================================
-// БЛОК А: ОСНОВНОЕ РАДИАЛЬНОЕ МЕНЮ (круг, как было)
 // ================================================
-private _total_count = count _active_controls;
-if (_total_count > 0) then {
-    // ШАГ А: собираем все иконки в центр экрана
-    {
-        _x ctrlSetPosition [_base_x - (_btn_w * 0.5), _base_y - (_btn_h * 0.5), _btn_w, _btn_h];
-        _x ctrlCommit 0;
-    } forEach _active_controls;
-
-    // Угол между иконками
-    private _angle_step = 360 / _total_count;
-
-    // ШАГ Б: раздвигаем по кругу с анимацией
-    {
-        private _index = _forEachIndex;
-        private _angle = (_index * _angle_step) - 90;
-        private _pos_x = _base_x + (_radius_x * (cos _angle)) - (_btn_w * 0.5);
-        private _pos_y = _base_y + (_radius_y * (sin _angle)) - (_btn_h * 0.5);
-        _x ctrlSetPosition [_pos_x, _pos_y, _btn_w, _btn_h];
-        _x ctrlCommit 0.15;
-    } forEach _active_controls;
+// БЛОК А (SVB): радиальный круг УДАЛЁН.
+// Иконки 1-9 прячем, вместо круга рисуем наш хаб на этом же дисплее.
+// Верхняя панель (БЛОК Б) ниже не тронута.
+// ================================================
+{
+	_x ctrlSetPosition [-1, -1, 0, 0];
+	_x ctrlCommit 0;
+} forEach _active_controls;
+// хаб строим один раз на открытие; повторные onLoad (обновление иконок) не пересоздают его
+if !(missionNamespace getVariable ["svb_hub_open", false]) then {
+	uiNamespace setVariable ["svb_hub_display", _display];
+	[] call svb_fnc_hub_build;
 };
 
 // ================================================

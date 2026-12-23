@@ -3301,14 +3301,11 @@
 		<Key ID="STR_SVB_MapPanel_NetOn"><Original>Network: ON</Original><Russian>Сеть: ВКЛ</Russian></Key>
 		<Key ID="STR_SVB_MapPanel_NetOff"><Original>Network: OFF</Original><Russian>Сеть: ВЫКЛ</Russian></Key>
 		<Key ID="STR_SVB_MapPanel_Halo"><Original>HALO jump</Original><Russian>Прыжок с парашюта</Russian></Key>
-		
 		<Key ID="STR_SVB_MapPanel_TacticalView"><Original>Tactical view</Original><Russian>Тактический вид</Russian></Key>
 		<Key ID="STR_SVB_MapPanel_TacticalViewOn"><Original>Tactical view: ON</Original><Russian>Тактический вид: ВКЛ</Russian></Key>
 		<Key ID="STR_SVB_MapPanel_TacticalViewOff"><Original>Tactical view: OFF</Original><Russian>Тактический вид: ВЫКЛ</Russian></Key>
 		<Key ID="STR_SVB_MapPanel_EarpPlugsOn"><Original>Ear plugs: ON</Original><Russian>Беруши: ВКЛ</Russian></Key>
 		<Key ID="STR_SVB_MapPanel_EarpPlugsOff"><Original>Ear plugs: OFF</Original><Russian>Беруши: ВЫКЛ</Russian></Key>
-
-
 		<Key ID="STR_SVB_MapPanel_Eject"><Original>Commander eject request</Original><Russian>Запрос на снятие командования</Russian></Key>
 		<Key ID="STR_SVB_MapPanel_Help"><Original>Help</Original><Russian>Помощь</Russian></Key>
 		<Key ID="STR_SVB_MapPanel_Video"><Original>Video settings</Original><Russian>Видео настройки</Russian></Key>
@@ -3327,5 +3324,25 @@
 		<Key ID="STR_SVB_MapPanel_DenyDisac"><Original>No priority / cooldown</Original><Russian>Нет приоритета / кулдаун</Russian></Key>
 		<Key ID="STR_SVB_MapPanel_DenyANET"><Original>AdvNet disabled</Original><Russian>AdvNet выключен</Russian></Key>
 		<Key ID="STR_SVB_MapPanel_DenyVoteTutorial"><Original>Voting after tutorial</Original><Russian>Голосование после туториала</Russian></Key>
+
+				<Key ID="STR_SVB_MapPanel_HUD">
+			<Original>Time left: &lt;t color='%1'&gt;%2&lt;/t&gt; of %3&lt;br/&gt;Income: side %4$ / player %5$&lt;br/&gt;Towns: %6 total / %7 captured / %8 left&lt;br/&gt;HQ: %9$ | Bot skill: %10</Original>
+			<Russian>До конца: &lt;t color='%1'&gt;%2&lt;/t&gt; из %3&lt;br/&gt;Доход: сторона %4$ / игрок %5$&lt;br/&gt;Города: %6 всего / %7 захвачено / остаток %8&lt;br/&gt;КШМ: %9$ | Навык ботов: %10</Russian>
+				</Key>
+
+		<Key ID="STR_SVB_MapPanel_HUD_NoLimit"><Original>no limit</Original><Russian>без лимита</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_HUD_Victory"><Original>VICTORY</Original><Russian>ПОБЕДА</Russian></Key>
+		<Key ID="STR_SVB_MapPanel_TopBar"><Original>Tactical Command System</Original><Russian>Тактическая система управления</Russian></Key>
+				
+		<Key ID="STR_SVB_Hub_Gear"><Original>Buy gear</Original><Russian>Купить снаряжение</Russian></Key>
+		<Key ID="STR_SVB_Hub_Units"><Original>Buy units</Original><Russian>Купить юнитов</Russian></Key>
+		<Key ID="STR_SVB_Hub_Build"><Original>Build: factories/defense</Original><Russian>Стройка: заводы/оборона</Russian></Key>
+		<Key ID="STR_SVB_Hub_Actions"><Original>Actions</Original><Russian>Действия</Russian></Key>
+		<Key ID="STR_SVB_Hub_Deny_NoNet"><Original>No connection to the HQ network.</Original><Russian>Нет подключения к сети штаба.</Russian></Key>
+		<Key ID="STR_SVB_Hub_Deny_NoFactories"><Original>Commander has not built any factories yet. Purchases unlock once factories are built.</Original><Russian>Командир ещё не построил заводы. Покупки станут доступны, когда командир построит заводы.</Russian></Key>
+		<Key ID="STR_SVB_Hub_Deny_FarFactories"><Original>Factories are built, but none are in range. Move closer to a factory or capture a town.</Original><Russian>Заводы построены, но все слишком далеко. Подойди к заводу или захвати город.</Russian></Key>
+		<Key ID="STR_SVB_Hub_Deny_GearNoUnits"><Original>Commander has not built any factories yet. Purchases unlock once barracks are built.</Original><Russian>Командир ещё не построил заводы. Покупки станут доступны, когда командир построит казармы.</Russian></Key>
+		<Key ID="STR_SVB_Hub_Deny_BuildFar"><Original>Construction is available near the HQ (mobile HQ).</Original><Russian>Стройка доступна рядом с КШМ (штабом).</Russian></Key>
+		
 	</Package>
 </Project>
