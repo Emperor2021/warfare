@@ -381,6 +381,8 @@ svb_fnc_mapHUD_refresh = {
 	if (isNil "CTI_CL_FNC_GetMissionTime" || {isNil "CTI_CO_FNC_GetTownsResources"} || {isNil "CTI_CL_FNC_GetPlayerIncome"} || {isNil "CTI_CL_FNC_GetSkillAI"} || {isNil "CTI_Towns"} || {isNil "CTI_P_SideJoined"}) exitWith {};
 	private _d = findDisplay 12;
 	if (isNull _d) exitWith {};
+	private _barBlocker = _d displayCtrl 899980;
+	if (!isNull _barBlocker && {ctrlEnabled _barBlocker}) then { _barBlocker ctrlEnable false };
 	private _c = _d displayCtrl 899990;
 	if (isNull _c) then { _c = _d ctrlCreate ["RscStructuredText", 899990] };
 	if (isNull _c) exitWith { ["ERROR", "HUD: ctrlCreate failed"] call svb_fnc_mapPanel_log };

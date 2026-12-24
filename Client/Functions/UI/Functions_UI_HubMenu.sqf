@@ -1,13 +1,14 @@
 /*
 	Script: Client\Functions\UI\Functions_UI_HubMenu.sqf
 	Alias: svb_fnc_hub_*
-	Description: hub-меню по удержанию ~ (DIK 41) в дисплее CTI_RscInteraction (IDD 510000):
-	             вместо радиального круга столбик кнопок, верхняя панель взаимодействия остаётся.
-	             Кнопки покупки/стройки дают понятный хинт вместо молчаливого отказа.
+	Description: hub-меню по удержанию ~ (DIK 41) в дисплее CTI_RscInteraction (IDD 510000).
+	             Кнопки: стройка (командир), снаряжение, юниты. Отказ - понятный хинт.
+	             Второй уровень меню не закрывается по отпусканию ~.
 	Locality: client (hasInterface). Установка: compile из Init_Client.sqf, EH KeyDown/KeyUp на display 46.
 */
 if (!hasInterface) exitWith {};
 
+// логгер: INFO только при svb_debug_enabled, ERROR/WARN всегда
 svb_fnc_hub_log = {
 	params [["_lvl", "INFO", [""]], ["_msg", "", [""]]];
 	private _always = _lvl in ["ERROR", "WARN"];
@@ -16,7 +17,7 @@ svb_fnc_hub_log = {
 	diag_log text format ["[SVB][HUB][%1][cli:%2 t:%3] %4", _lvl, clientOwner, diag_tickTime toFixed 3, _msg];
 };
 
-// сколько у стороны построено заводов/фабрик (без КШМ и прочего)
+// сколько у стороны построено заводов/фабрик
 svb_fnc_hub_factCount = {
 	private _types = [CTI_BARRACKS, CTI_LIGHT, CTI_HEAVY, CTI_AIR, CTI_AMMO, CTI_REPAIR, CTI_NAVAL];
 	private _n = 0;
@@ -27,10 +28,8 @@ svb_fnc_hub_factCount = {
 	_n
 };
 
-// пре-чек покупки/стройки: возвращает ключ локализации отказа или "" если можно
-// ВАЖНО: стройка (OnBFact) НЕ зависит от сети - в миссионном обработчике OnBFact
-// проверки Client_AN_Connected нет, гейт только командир+лидер+рядом с КШМ.
-// Сеть проверяем только для покупки юнитов и снаряжения.
+// пре-чек: ключ локализации отказа или "" если можно.
+// Стройка (OnBFact) НЕ зависит от сети - в миссионном обработчике проверки AN нет.
 svb_fnc_hub_checkBuy = {
 	params ["_hnd"];
 	private _deny = "";
@@ -59,33 +58,65 @@ svb_fnc_hub_checkBuy = {
 	_deny
 };
 
+// закрыть безопасно: если открыт второй уровень - диалоги не трогаем, только кнопки хаба
 svb_fnc_hub_hide = {
 	private _second =
 		(!isNull findDisplay 600000) ||
-		(!isNull findDisplay 70000)  ||
+		(!isNull findDisplay 70000) ||
 		(!isNull findDisplay 1000000) ||
 		(!isNull findDisplay 200000);
 	missionNamespace setVariable ["svb_hub_open", false];
 	private _refs = missionNamespace getVariable ["svb_hub_refs", []];
 	missionNamespace setVariable ["svb_hub_refs", []];
 	{ if (!isNull _x) then { ctrlDelete _x } } forEach _refs;
-	if (_second) exitWith { ["INFO", "HIDE soft: second level open, dialogs untouched"] call svb_fnc_hub_log; };
+	if (_second) exitWith { ["INFO", "HIDE soft: second level open"] call svb_fnc_hub_log };
 	if (isNull findDisplay 510000) exitWith {};
 	closeDialog 0;
 	["INFO", "HIDE done"] call svb_fnc_hub_log;
 };
 
+// уборка при закрытии дисплея + запоминание курсора.
+// getMousePosition отдаёт абсолютные UI-координаты, setMousePosition ждёт 0..1 - переводим.
 svb_fnc_hub_teardown = {
+	private _mp = getMousePosition;
+	if (_mp isEqualType [] && {count _mp >= 2}) then {
+		private _nx = ((_mp select 0) - safeZoneX) / safeZoneW;
+		private _ny = ((_mp select 1) - safeZoneY) / safeZoneH;
+		private _ok = (_nx >= 0 && _nx <= 1 && _ny >= 0 && _ny <= 1);
+		if (_ok) then {
+			missionNamespace setVariable ["svb_hub_mouse_saved", [_nx, _ny]];
+			["INFO", format ["MOUSE saved raw:%1 norm:%2", _mp, [_nx, _ny]]] call svb_fnc_hub_log;
+		} else {
+			missionNamespace setVariable ["svb_hub_mouse_saved", nil];
+			["INFO", format ["MOUSE discard raw:%1 norm:%2", _mp, [_nx, _ny]]] call svb_fnc_hub_log;
+		};
+	};
 	missionNamespace setVariable ["svb_hub_open", false];
 	private _refs = missionNamespace getVariable ["svb_hub_refs", []];
 	missionNamespace setVariable ["svb_hub_refs", []];
 	{ if (!isNull _x) then { ctrlDelete _x } } forEach _refs;
 };
 
+// построение кнопок на дисплее меню (вызывается из onLoad CTI_RscInteraction)
 svb_fnc_hub_build = {
 	private _d = uiNamespace getVariable ["svb_hub_display", displayNull];
 	if (isNull _d) exitWith { ["ERROR", "build: hub display isNull"] call svb_fnc_hub_log };
 
+	// курсор: сохранённая позиция (0..1) или центр
+	private _saved = missionNamespace getVariable ["svb_hub_mouse_saved", []];
+	private _hasSaved = (count _saved == 2);
+	if (_hasSaved) then {
+		_hasSaved = ((_saved select 0) >= 0 && (_saved select 0) <= 1 && (_saved select 1) >= 0 && (_saved select 1) <= 1);
+	};
+	if (_hasSaved) then {
+		setMousePosition _saved;
+		["INFO", format ["MOUSE restore: %1", _saved]] call svb_fnc_hub_log;
+	} else {
+		setMousePosition [0.5, 0.5];
+		["INFO", "MOUSE center"] call svb_fnc_hub_log;
+	};
+
+	// чистим прошлые контролы, чтобы не было дублей при повторном onLoad
 	private _oldRefs = missionNamespace getVariable ["svb_hub_refs", []];
 	{ if (!isNull _x) then { ctrlDelete _x } } forEach _oldRefs;
 	for "_i" from 890500 to 890520 do {
@@ -124,16 +155,20 @@ svb_fnc_hub_build = {
 			_b ctrlSetBackgroundColor [0.10,0.14,0.18,0.90];
 			_b ctrlSetTextColor [0.90,0.95,1.00,1.00];
 			_b ctrlSetPosition [0.5 - _w/2, 0.5 - _h/2, _w, _h];
-			_b ctrlSetFade 1; _b ctrlCommit 0;
+			_b ctrlSetFade 1;
+			_b ctrlCommit 0;
 			_b setVariable ["svb_hub_target", _trect];
 
+			// скобки ховера по бокам
 			private _brs = [];
 			{
-				private _idc = _idcB; _idcB = _idcB + 1;
+				private _idc = _idcB;
+				_idcB = _idcB + 1;
 				private _s = _d ctrlCreate ["RscText", _idc];
 				_s ctrlSetPosition _x;
 				_s ctrlSetBackgroundColor [0.45,0.85,1.00,0.95];
-				_s ctrlSetFade 1; _s ctrlCommit 0;
+				_s ctrlSetFade 1;
+				_s ctrlCommit 0;
 				_brs pushBack _s;
 				_refs pushBack _s;
 			} forEach [
@@ -162,18 +197,13 @@ svb_fnc_hub_build = {
 				params ["_ctrl"];
 				private _hnd = _ctrl getVariable ["svb_hub_handler", ""];
 				private _lbl = _ctrl getVariable ["svb_hub_label", ""];
-				// пре-чек: понятный хинт вместо молчаливого отказа, хаб остаётся открытым
 				private _deny = [_hnd] call svb_fnc_hub_checkBuy;
 				if (_deny != "") exitWith {
 					["WARN", format ["DENY: %1 -> %2", _lbl, _deny]] call svb_fnc_hub_log;
 					hint (localize _deny);
 				};
-				["INFO", format ["CLICK: %1 -> %2 | com:%3 HQinRange:%4 AN:%5",
-					_lbl, _hnd,
-					call CTI_CL_FNC_IsPlayerCommander,
-					missionNamespace getVariable ["CTI_Base_HQInRange", false],
-					missionNamespace getVariable ["Client_AN_Connected", false]
-				]] call svb_fnc_hub_log;
+				["INFO", format ["CLICK: %1 -> %2", _lbl, _hnd]] call svb_fnc_hub_log;
+				// флаг перехода глушит автоповтор миссионного KeyHandler (case 41)
 				missionNamespace setVariable ["svb_hub_transition", true];
 				call svb_fnc_hub_hide;
 				if (!isNil "TABLET_GET_TARGET") then { uiNamespace setVariable ["INT_TARG", call TABLET_GET_TARGET] };
@@ -196,17 +226,24 @@ svb_fnc_hub_build = {
 
 	missionNamespace setVariable ["svb_hub_refs", _refs];
 
+	// вылет из центра
 	{
 		private _t = _x getVariable ["svb_hub_target", []];
-		if (count _t == 4) then { _x ctrlSetPosition _t; _x ctrlSetFade 0; _x ctrlCommit 0.25 };
+		if (count _t == 4) then {
+			_x ctrlSetPosition _t;
+			_x ctrlSetFade 0;
+			_x ctrlCommit 0.25;
+		};
 	} forEach _refs;
 
+	// watchdog: таймаут только при потерянном keyup (held=false), иначе автоповтор открывает хаб заново
 	[] spawn {
 		waitUntil {
 			sleep 0.4;
 			private _open = missionNamespace getVariable ["svb_hub_open", false];
+			private _held = missionNamespace getVariable ["svb_hub_held", false];
 			private _t0 = missionNamespace getVariable ["svb_hub_t0", 0];
-			(!_open) || (visibleMap) || (!isNull findDisplay 49) || (!alive player) || (time - _t0 > 15)
+			(!_open) || (visibleMap) || (!isNull findDisplay 49) || (!alive player) || (!_held && (time - _t0 > 15))
 		};
 		if (missionNamespace getVariable ["svb_hub_open", false]) then {
 			["WARN", "watchdog: force hide"] call svb_fnc_hub_log;
@@ -262,6 +299,7 @@ svb_fnc_hub_install = {
 	["INFO", format ["INSTALLED eh:%1", [_idDown, _idUp]]] call svb_fnc_hub_log;
 };
 
+// display 46 на старте init может быть ещё null - ждём в spawn
 0 spawn {
 	waitUntil { sleep 0.1; !isNull findDisplay 46 };
 	call svb_fnc_hub_install;
