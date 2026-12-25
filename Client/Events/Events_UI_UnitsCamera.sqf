@@ -173,19 +173,28 @@ switch (_action) do {
             ((uiNamespace getVariable "cti_dialog_ui_unitscam") displayCtrl 180101) lbSetCurSel (_ais find (uiNamespace getVariable "cti_dialog_ui_unitscam_screenselect"));
             uiNamespace setVariable ["cti_dialog_ui_unitscam_screenselect", objNull];
         } else {
-            if (alive leader _group) then {
-                _target = leader _group;
-                if (vehicle _target != _target) then {_target = vehicle _target};
-                switch (uiNamespace getVariable "cti_dialog_ui_unitscam_camview") do {
-                    case "internal": {vehicle (leader _group) switchCamera "INTERNAL"};
-                    case "ironsight": {(vehicle (leader _group)) switchCamera "GUNNER"};
-                    case "external": {vehicle (leader _group) switchCamera "EXTERNAL"}
-                };
-                CTI_UnitsCamera camSetTarget _target;
-                CTI_UnitsCamera camSetRelPos [0,2.5,1.5];
-                CTI_UnitsCamera camCommit 0;
-                ((uiNamespace getVariable "cti_dialog_ui_unitscam") displayCtrl 180011) ctrlSetText format["Feed: %1", leader _group];
+                        if (alive leader _group) then {
                 uiNamespace setVariable ["cti_dialog_ui_unitscam_focus", leader _group];
+                
+                // Камера игроков: встроенная камера юнита (switchCamera) СЛЕДУЕТ за целью,
+                // как у ботов в onUnitsAILBSelChanged. Свободная CTI_UnitsCamera через
+                // camSetTarget только СМОТРИТ на цель, но не едет за ней - в этом был баг.
+                switch (uiNamespace getVariable "cti_dialog_ui_unitscam_camview") do {
+                    case "internal": {
+                        CTI_UnitsCamera cameraEffect["TERMINATE","BACK"];
+                        vehicle (leader _group) switchCamera "INTERNAL";
+                    };
+                    case "ironsight": {
+                        CTI_UnitsCamera cameraEffect["TERMINATE","BACK"];
+                        vehicle (leader _group) switchCamera "GUNNER";
+                    };
+                    case "external": {
+                        CTI_UnitsCamera cameraEffect["TERMINATE","BACK"];
+                        vehicle (leader _group) switchCamera "EXTERNAL";
+                    };
+                };
+                
+                ((uiNamespace getVariable "cti_dialog_ui_unitscam") displayCtrl 180011) ctrlSetText format["Feed: %1", leader _group];
                 [leader _group, "cti_dialog_ui_unitscam", 180017] call CTI_UI_SatelitteCamera_LoadEntityInformation;
             };
         };
