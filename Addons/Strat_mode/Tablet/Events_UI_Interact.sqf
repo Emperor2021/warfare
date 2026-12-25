@@ -313,7 +313,7 @@ switch (_action) do {
 							_show = true;
 						};
 					};
-					case 30: { // CTI_Icon_AC - Aircraft Loadout
+	case 30: { // CTI_Icon_AC - Aircraft Loadout
     // Проверяем, включена ли авиазагрузка в параметрах миссии
     if ((missionNamespace getVariable ["CTI_AC_ENABLED", 0]) > 0) then {
         // Игрок должен быть снаружи техники

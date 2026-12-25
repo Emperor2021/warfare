@@ -166,19 +166,6 @@ switch (_key) do {
 		};
 	};
 
-
-
-//--- Interaction (~) Key
-	case 41: {
-		disableSerialization;
-			if ( !(missionNamespace getVariable ["svb_hub_transition", false]) && !_alt && !_ctrl && !_shift && !visibleMap && isNull (findDisplay 60490) && !CTI_P_PreBuilding && !CTI_P_Repairing && isNull (uiNamespace getVariable ['cti_dialog_ui_interractions',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_tabletmain',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_buildmenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_videosettingsmenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_transferresourcesmenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_servicemenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_purchasemenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_upgrademenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_workersmenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_defensemenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_requestmenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_onlinehelpmenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_gear',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_respawnmenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_satcam',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_unitscam',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_teamsmenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_mapcommandmenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_hookmenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_aimicromenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_artillerymenu',objNull]) && isNull (uiNamespace getVariable ['cti_dialog_ui_aircraftloadoutmenu',objNull]) ) then {
-			uiNamespace setVariable ["INT_TARG", call TABLET_GET_TARGET];
-			createdialog "CTI_RscInteraction";
-			_ret = true;
-		};
-
-	};
-
 };
 
 _ret

@@ -58,23 +58,43 @@ svb_fnc_hub_checkBuy = {
 	_deny
 };
 
-// закрыть безопасно: если открыт второй уровень - диалоги не трогаем, только кнопки хаба
+// закрыть безопасно: если открыт второй уровень или чужой диалог (ИЗА и т.д.) - 
+// диалоги не трогаем, только кнопки хаба
 svb_fnc_hub_hide = {
 	private _second =
 		(!isNull findDisplay 600000) ||
 		(!isNull findDisplay 70000) ||
 		(!isNull findDisplay 1000000) ||
 		(!isNull findDisplay 200000);
+	
+	// ЗАЩИТА: если открыт диалог ИЗА (39000) или любой другой CTI-диалог кроме хаба -
+	// НЕ вызываем closeDialog 0, иначе убьём чужой диалог.
+	// closeDialog 0 закрывает ЛЮБОЙ открытый диалог, а не только 510000.
+	private _foreignDialog = 
+		(!isNull findDisplay 39000) ||
+		(!isNull findDisplay 500000) ||
+		(!isNil {uiNamespace getVariable "cti_dialog_ui_aircraftloadoutmenu"}) ||
+		(!isNil {uiNamespace getVariable "cti_dialog_ui_tabletmain"}) ||
+		(!isNil {uiNamespace getVariable "cti_dialog_ui_gear"}) ||
+		(!isNil {uiNamespace getVariable "cti_dialog_ui_purchasemenu"}) ||
+		(!isNil {uiNamespace getVariable "cti_dialog_ui_servicemenu"});
+	
 	missionNamespace setVariable ["svb_hub_open", false];
 	private _refs = missionNamespace getVariable ["svb_hub_refs", []];
 	missionNamespace setVariable ["svb_hub_refs", []];
 	{ if (!isNull _x) then { ctrlDelete _x } } forEach _refs;
-	if (_second) exitWith { ["INFO", "HIDE soft: second level open"] call svb_fnc_hub_log };
+	
+	if (_second || _foreignDialog) exitWith {
+		["INFO", format ["HIDE soft: second:%1 foreign:%2", _second, _foreignDialog]] call svb_fnc_hub_log;
+	};
 	if (isNull findDisplay 510000) exitWith {};
 	closeDialog 0;
 	["INFO", "HIDE done"] call svb_fnc_hub_log;
 };
 
+// уборка при закрытии дисплея + запоминание курсора.
+// getMousePosition отдаёт абсолютные UI-координаты, setMousePosition ждёт 0..1 - переводим.
+// ВАЖНО: сброс hub_open ПЕРВЫМ ДЕЛОМ, чтобы watchdog не убил чужой диалог (ИЗА и т.д.)
 // уборка при закрытии дисплея + запоминание курсора.
 // getMousePosition отдаёт абсолютные UI-координаты, setMousePosition ждёт 0..1 - переводим.
 svb_fnc_hub_teardown = {
@@ -259,7 +279,9 @@ svb_fnc_hub_keydown = {
 	if (_dik != 41) exitWith { false };
 	if (missionNamespace getVariable ["svb_hub_held", false]) exitWith { true };
 	missionNamespace setVariable ["svb_hub_held", true];
-	if (missionNamespace getVariable ["svb_hub_open", false]) exitWith { true };
+	if (missionNamespace getVariable ["svb_hub_open", false]) exitWith { call svb_fnc_hub_hide; true };
+	if ((!isNull findDisplay 600000)||(!isNull findDisplay 70000)||(!isNull findDisplay 1000000)||(!isNull findDisplay 200000)) exitWith { true };
+	if (!isNil "TABLET_GET_TARGET") then { uiNamespace setVariable ["INT_TARG", call TABLET_GET_TARGET] };
 	createDialog "CTI_RscInteraction";
 	true
 };
@@ -268,7 +290,6 @@ svb_fnc_hub_keyup = {
 	params ["_disp", "_dik"];
 	if (_dik != 41) exitWith { false };
 	missionNamespace setVariable ["svb_hub_held", false];
-	call svb_fnc_hub_hide;
 	true
 };
 

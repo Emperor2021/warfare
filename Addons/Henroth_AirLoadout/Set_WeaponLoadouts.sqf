@@ -443,92 +443,86 @@ CTI_LOADOUT_I_Plane_Fighter_04_F_MNT_OPTIONS =
 // ***************************
 CTI_LOADOUT_B_Plane_Fighter_01_F_MNT_OPTIONS =
 [
-	"Configuration Disabled - Unarm" ,
+	"Multirole - Configuration" ,
 	[
+		[ "Laserdesignator_pilotCamera" ,
+			[
+				[ "Laserbatteries" , "500" ]
+			]
+		] ,
+		[ "weapon_Fighter_Gun20mm_AA" ,
+			[
+				[ "magazine_Fighter04_Gun20mm_AA_x150" , "500" ] ,
+				[ "magazine_Fighter01_Gun20mm_AA_x450" , "1500" ]
+			]
+		] ,
+		[ "weapon_AMRAAMLauncher" ,
+			[
+				[ "PylonRack_Missile_AMRAAM_D_x1" , "2000" ]
+			]
+		] ,
+		[ "weapon_AMRAAMLauncher" ,
+			[
+				[ "PylonRack_Missile_AMRAAM_D_x1" , "2000" ]
+			]
+		] ,
+		[ "weapon_AGM_65Launcher" ,
+			[
+				[ "PylonRack_Missile_AGM_02_x2" , "10000" ]
+			]
+		] ,
+		[ "CMFlareLauncher_Singles" ,
+			[
+				[ "120Rnd_CMFlare_Chaff_Magazine" , "500" , [-1] ] ,
+				[ "168Rnd_CMFlare_Chaff_Magazine" , "1000" , [-1] ] ,
+				[ "192Rnd_CMFlare_Chaff_Magazine" , "1500" , [-1] ] ,
+				[ "240Rnd_CMFlare_Chaff_Magazine" , "2000" , [-1] ]
+			]
+		]
+	],
+	"Bomber - Configuration" ,
+	[
+		[ "Laserdesignator_pilotCamera" ,
+			[
+				[ "Laserbatteries" , "500" ]
+			]
+		] ,
+		[ "weapon_Fighter_Gun20mm_AA" ,
+			[
+				[ "magazine_Fighter04_Gun20mm_AA_x150" , "500" ] ,
+				[ "magazine_Fighter01_Gun20mm_AA_x450" , "1500" ]
+			]
+		] ,
+		[ "BombCluster_03_F" ,
+			[
+				[ "PylonMissile_1Rnd_BombCluster_03_F" , "4000" ]
+			]
+		] ,
+		[ "BombCluster_03_F" ,
+			[
+				[ "PylonMissile_1Rnd_BombCluster_03_F" , "4000" ]
+			]
+		] ,
+		[ "BombCluster_03_F" ,
+			[
+				[ "PylonMissile_1Rnd_BombCluster_03_F" , "4000" ]
+			]
+		] ,
+		[ "BombCluster_03_F" ,
+			[
+				[ "PylonMissile_1Rnd_BombCluster_03_F" , "4000" ]
+			]
+		] ,
+		[ "CMFlareLauncher_Singles" ,
+			[
+				[ "120Rnd_CMFlare_Chaff_Magazine" , "500" , [-1] ] ,
+				[ "168Rnd_CMFlare_Chaff_Magazine" , "1000" , [-1] ] ,
+				[ "192Rnd_CMFlare_Chaff_Magazine" , "1500" , [-1] ] ,
+				[ "240Rnd_CMFlare_Chaff_Magazine" , "2000" , [-1] ]
+			]
+		]
 	]
 ];
-//CTI_LOADOUT_B_Plane_Fighter_01_F_MNT_OPTIONS =
-//[
-//	"Multirole - Configuration" ,
-//	[
-//		[ "Laserdesignator_pilotCamera" ,
-//			[
-//				[ "Laserbatteries" , "500" ]
-//			]
-//		] ,
-//		[ "weapon_Fighter_Gun20mm_AA" ,
-//			[
-//				[ "magazine_Fighter04_Gun20mm_AA_x150" , "500" ] ,
-//				[ "magazine_Fighter01_Gun20mm_AA_x450" , "1500" ]
-//			]
-//		] ,
-//		[ "weapon_AMRAAMLauncher" ,
-//			[
-//				[ "PylonRack_Missile_AMRAAM_D_x1" , "2000" ]
-//			]
-//		] ,
-//		[ "weapon_AMRAAMLauncher" ,
-//			[
-//				[ "PylonRack_Missile_AMRAAM_D_x1" , "2000" ]
-//			]
-//		] ,
-//		[ "weapon_AGM_65Launcher" ,
-//			[
-//				[ "PylonRack_Missile_AGM_02_x2" , "10000" ]
-//			]
-//		] ,
-//		[ "CMFlareLauncher_Singles" ,
-//			[
-//				[ "120Rnd_CMFlare_Chaff_Magazine" , "500" , [-1] ] ,
-//				[ "168Rnd_CMFlare_Chaff_Magazine" , "1000" , [-1] ] ,
-//				[ "192Rnd_CMFlare_Chaff_Magazine" , "1500" , [-1] ] ,
-//				[ "240Rnd_CMFlare_Chaff_Magazine" , "2000" , [-1] ]
-//			]
-//		]
-//	],
-//	"Bomber - Configuration" ,
-//	[
-//		[ "Laserdesignator_pilotCamera" ,
-//			[
-//				[ "Laserbatteries" , "500" ]
-//			]
-//		] ,
-//		[ "weapon_Fighter_Gun20mm_AA" ,
-//			[
-//				[ "magazine_Fighter04_Gun20mm_AA_x150" , "500" ] ,
-//				[ "magazine_Fighter01_Gun20mm_AA_x450" , "1500" ]
-//			]
-//		] ,
-//		[ "BombCluster_03_F" ,
-//			[
-//				[ "PylonMissile_1Rnd_BombCluster_03_F" , "4000" ]
-//			]
-//		] ,
-//		[ "BombCluster_03_F" ,
-//			[
-//				[ "PylonMissile_1Rnd_BombCluster_03_F" , "4000" ]
-//			]
-//		] ,
-//		[ "BombCluster_03_F" ,
-//			[
-//				[ "PylonMissile_1Rnd_BombCluster_03_F" , "4000" ]
-//			]
-//		] ,
-//		[ "BombCluster_03_F" ,
-//			[
-//				[ "PylonMissile_1Rnd_BombCluster_03_F" , "4000" ]
-//			]
-//		] ,
-//		[ "CMFlareLauncher_Singles" ,
-//			[
-//				[ "120Rnd_CMFlare_Chaff_Magazine" , "500" , [-1] ] ,
-//				[ "168Rnd_CMFlare_Chaff_Magazine" , "1000" , [-1] ] ,
-//				[ "192Rnd_CMFlare_Chaff_Magazine" , "1500" , [-1] ] ,
-//				[ "240Rnd_CMFlare_Chaff_Magazine" , "2000" , [-1] ]
-//			]
-//		]
-//	]
-//];
 
 // ***************************
 // VTOL - V-44 X Infantry
@@ -1248,95 +1242,89 @@ CTI_LOADOUT_O_Heli_Light_02_unarmed_F_MNT_OPTIONS =
 // ***************************
 CTI_LOADOUT_O_Plane_Fighter_02_F_MNT_OPTIONS =
 [
-	"Configuration Disabled - Unarm" ,
+	"Multirole - Configuration" ,
 	[
+		[ "Laserdesignator_pilotCamera" ,
+			[
+				[ "Laserbatteries" , "500" ]
+			]
+		] ,
+		[ "weapon_Fighter_Gun_30mm" ,
+			[
+				[ "magazine_Fighter02_Gun30mm_AA_x180" , "500" ]
+			]
+		] ,
+		[ "weapon_R77Launcher" ,
+			[
+				[ "PylonMissile_Missile_AA_R77_x1" , "2000" ]
+			]
+		] ,
+		[ "weapon_R77Launcher" ,
+			[
+				[ "PylonMissile_Missile_AA_R77_x1" , "2000" ]
+			]
+		] ,
+		[ "weapon_AGM_KH25Launcher" ,
+			[
+				[ "PylonMissile_Missile_AGM_KH25_x1" , "5000" ]
+			]
+		] ,
+		[ "weapon_AGM_KH25Launcher" ,
+			[
+				[ "PylonMissile_Missile_AGM_KH25_x1" , "5000" ]
+			]
+		] ,
+		[ "CMFlareLauncher" ,
+			[
+				[ "120Rnd_CMFlare_Chaff_Magazine" , "500" , [-1] ] ,
+				[ "168Rnd_CMFlare_Chaff_Magazine" , "1000" , [-1] ] ,
+				[ "192Rnd_CMFlare_Chaff_Magazine" , "1500" , [-1] ] ,
+				[ "240Rnd_CMFlare_Chaff_Magazine" , "2000" , [-1] ]
+			]
+		]
+	],
+	"Bomber - Configuration" ,
+	[
+		[ "Laserdesignator_pilotCamera" ,
+			[
+				[ "Laserbatteries" , "500" ]
+			]
+		] ,
+		[ "weapon_Fighter_Gun_30mm" ,
+			[
+				[ "magazine_Fighter02_Gun30mm_AA_x180" , "500" ]
+			]
+		] ,
+		[ "BombCluster_02_F" ,
+			[
+				[ "PylonMissile_1Rnd_BombCluster_02_F" , "4000" ]
+			]
+		] ,
+		[ "BombCluster_02_F" ,
+			[
+				[ "PylonMissile_1Rnd_BombCluster_02_F" , "4000" ]
+			]
+		] ,
+		[ "BombCluster_02_F" ,
+			[
+				[ "PylonMissile_1Rnd_BombCluster_02_F" , "4000" ]
+			]
+		] ,
+		[ "BombCluster_02_F" ,
+			[
+				[ "PylonMissile_1Rnd_BombCluster_02_F" , "4000" ]
+			]
+		] ,
+		[ "CMFlareLauncher" ,
+			[
+				[ "120Rnd_CMFlare_Chaff_Magazine" , "500" , [-1] ] ,
+				[ "168Rnd_CMFlare_Chaff_Magazine" , "1000" , [-1]] ,
+				[ "192Rnd_CMFlare_Chaff_Magazine" , "1500" , [-1] ] ,
+				[ "240Rnd_CMFlare_Chaff_Magazine" , "2000" , [-1] ]
+			]
+		]
 	]
 ];
-//CTI_LOADOUT_O_Plane_Fighter_02_F_MNT_OPTIONS =
-//[
-//	"Multirole - Configuration" ,
-//	[
-//		[ "Laserdesignator_pilotCamera" ,
-//			[
-//				[ "Laserbatteries" , "500" ]
-//			]
-//		] ,
-//		[ "weapon_Fighter_Gun_30mm" ,
-//			[
-//				[ "magazine_Fighter02_Gun30mm_AA_x180" , "500" ]
-//			]
-//		] ,
-//		[ "weapon_R77Launcher" ,
-//			[
-//				[ "PylonMissile_Missile_AA_R77_x1" , "2000" ]
-//			]
-//		] ,
-//		[ "weapon_R77Launcher" ,
-//			[
-//				[ "PylonMissile_Missile_AA_R77_x1" , "2000" ]
-//			]
-//		] ,
-//		[ "weapon_AGM_KH25Launcher" ,
-//			[
-//				[ "PylonMissile_Missile_AGM_KH25_x1" , "5000" ]
-//			]
-//		] ,
-//		[ "weapon_AGM_KH25Launcher" ,
-//			[
-//				[ "PylonMissile_Missile_AGM_KH25_x1" , "5000" ]
-//			]
-//		] ,
-//		[ "CMFlareLauncher" ,
-//			[
-//				[ "120Rnd_CMFlare_Chaff_Magazine" , "500" , [-1] ] ,
-//				[ "168Rnd_CMFlare_Chaff_Magazine" , "1000" , [-1] ] ,
-//				[ "192Rnd_CMFlare_Chaff_Magazine" , "1500" , [-1] ] ,
-//				[ "240Rnd_CMFlare_Chaff_Magazine" , "2000" , [-1] ]
-//			]
-//		]
-//	],
-//	"Bomber - Configuration" ,
-//	[
-//		[ "Laserdesignator_pilotCamera" ,
-//			[
-//				[ "Laserbatteries" , "500" ]
-//			]
-//		] ,
-//		[ "weapon_Fighter_Gun_30mm" ,
-//			[
-//				[ "magazine_Fighter02_Gun30mm_AA_x180" , "500" ]
-//			]
-//		] ,
-//		[ "BombCluster_02_F" ,
-//			[
-//				[ "PylonMissile_1Rnd_BombCluster_02_F" , "4000" ]
-//			]
-//		] ,
-//		[ "BombCluster_02_F" ,
-//			[
-//				[ "PylonMissile_1Rnd_BombCluster_02_F" , "4000" ]
-//			]
-//		] ,
-//		[ "BombCluster_02_F" ,
-//			[
-//				[ "PylonMissile_1Rnd_BombCluster_02_F" , "4000" ]
-//			]
-//		] ,
-//		[ "BombCluster_02_F" ,
-//			[
-//				[ "PylonMissile_1Rnd_BombCluster_02_F" , "4000" ]
-//			]
-//		] ,
-//		[ "CMFlareLauncher" ,
-//			[
-//				[ "120Rnd_CMFlare_Chaff_Magazine" , "500" , [-1] ] ,
-//				[ "168Rnd_CMFlare_Chaff_Magazine" , "1000" , [-1]] ,
-//				[ "192Rnd_CMFlare_Chaff_Magazine" , "1500" , [-1] ] ,
-//				[ "240Rnd_CMFlare_Chaff_Magazine" , "2000" , [-1] ]
-//			]
-//		]
-//	]
-//];
 
 // ***************************
 // VTOL - Y-32 Infantry
@@ -2444,3 +2432,36 @@ CTI_ALM_CM_RESEARCHED_MAGAZINES =
 	"168Rnd_CMFlare_Chaff_Magazine" ,
 	"300Rnd_CMFlare_Chaff_Magazine"
 ];
+
+// ================================================================================
+// АЛИАСЫ ЗАГРУЗОК ДЛЯ ВАРИАНТОВ ТЕХНИКИ
+// --------------------------------------------------------------------------------
+// Меню ищет конфиг строго по typeOf (CTI_AC_GET_VEHICLE_LOADOUT_OPTIONS):
+//     missionNamespace getVariable ["CTI_LOADOUT_<typeOf>_MNT_OPTIONS", nil]
+// Поэтому варианты, которые покупаются с суффиксами _dynamicLoadout / _Stealth /
+// _Cluster, не находили конфиг базового класса и в меню была строка
+// "Нет конфигурации CTI_LOADOUT для этого класса техники".
+// Здесь такие варианты привязываются к готовым конфигам той же машины.
+// ВАЖНО: блок должен идти В КОНЦЕ файла - он ссылается на переменные,
+// объявленные выше. При переносе выше alias получит nil.
+// ================================================================================
+
+// --- Самолеты (BLUFOR) ---
+CTI_LOADOUT_B_Plane_CAS_01_dynamicLoadout_F_MNT_OPTIONS = CTI_LOADOUT_B_Plane_CAS_01_F_MNT_OPTIONS;
+CTI_LOADOUT_B_Plane_Fighter_01_Stealth_F_MNT_OPTIONS = CTI_LOADOUT_B_Plane_Fighter_01_F_MNT_OPTIONS;
+CTI_LOADOUT_B_Plane_Fighter_01_Cluster_F_MNT_OPTIONS = CTI_LOADOUT_B_Plane_Fighter_01_F_MNT_OPTIONS;
+
+// --- Самолеты (OPFOR) ---
+CTI_LOADOUT_O_Plane_CAS_02_dynamicLoadout_F_MNT_OPTIONS = CTI_LOADOUT_O_Plane_CAS_02_F_MNT_OPTIONS;
+CTI_LOADOUT_O_Plane_Fighter_02_Stealth_F_MNT_OPTIONS = CTI_LOADOUT_O_Plane_Fighter_02_F_MNT_OPTIONS;
+CTI_LOADOUT_O_Plane_Fighter_02_Cluster_F_MNT_OPTIONS = CTI_LOADOUT_O_Plane_Fighter_02_F_MNT_OPTIONS;
+CTI_LOADOUT_O_T_VTOL_02_vehicle_dynamicLoadout_F_MNT_OPTIONS = CTI_LOADOUT_O_T_VTOL_02_vehicle_F_MNT_OPTIONS;
+
+// --- Самолеты (AAF / INDEP) ---
+CTI_LOADOUT_I_Plane_Fighter_03_dynamicLoadout_F_MNT_OPTIONS = CTI_LOADOUT_I_Plane_Fighter_03_CAS_F_MNT_OPTIONS;
+CTI_LOADOUT_I_Plane_Fighter_04_Cluster_F_MNT_OPTIONS = CTI_LOADOUT_B_Plane_Fighter_01_F_MNT_OPTIONS;
+
+// --- БПЛА ---
+CTI_LOADOUT_B_UAV_02_dynamicLoadout_F_MNT_OPTIONS = CTI_LOADOUT_B_UAV_02_F_MNT_OPTIONS;
+CTI_LOADOUT_B_T_UAV_03_dynamicLoadout_F_MNT_OPTIONS = CTI_LOADOUT_B_T_UAV_03_F_MNT_OPTIONS;
+CTI_LOADOUT_O_UAV_02_dynamicLoadout_F_MNT_OPTIONS = CTI_LOADOUT_O_UAV_02_F_MNT_OPTIONS;
