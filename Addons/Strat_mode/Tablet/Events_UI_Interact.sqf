@@ -323,7 +323,7 @@ switch (_action) do {
                 // Проверяем, что переменная загрузки существует (если нет - создаем)
                 if (isNil {_target getVariable "CTI_AC_AIRCRAFT_LOADOUT_MOUNTED"}) then {
                     // Инициализируем загрузку по умолчанию
-                    private _emptyLoadout = [_target] call CTI_AC_GET_STANDARD_VANILLA_LOADOUT;
+                    private _emptyLoadout = _target call CTI_AC_GET_STANDARD_VANILLA_LOADOUT;
                     _target setVariable ["CTI_AC_AIRCRAFT_LOADOUT_MOUNTED", _emptyLoadout, true];
                     _target setVariable ["CTI_AC_AIRCRAFT_LOADOUT_COST", 0, true];
                 };

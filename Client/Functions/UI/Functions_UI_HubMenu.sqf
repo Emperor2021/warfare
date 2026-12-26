@@ -266,7 +266,6 @@ svb_fnc_hub_build = {
 			(!_open) || (visibleMap) || (!isNull findDisplay 49) || (!alive player) || (!_held && (time - _t0 > 15))
 		};
 		if (missionNamespace getVariable ["svb_hub_open", false]) then {
-			["WARN", "watchdog: force hide"] call svb_fnc_hub_log;
 			call svb_fnc_hub_hide;
 		};
 	};

@@ -1114,6 +1114,11 @@ CTI_AC_PURGE_ALL_WEAPONS =
 			};
 		};
 
+		// Очистка пилонов (визуально и логически) перед легаси-зачисткой
+		if (local _vehicle) then {
+			{ _vehicle setPylonLoadout [_x select 0, "", false, _x select 2]; } forEach (getAllPylonsInfo _vehicle);
+		};
+
 		// Remove all current weapons
 		{
 			_vehicle removeWeaponGlobal _x;
@@ -1123,7 +1128,6 @@ CTI_AC_PURGE_ALL_WEAPONS =
 		{
 			_vehicle removeMagazineGlobal _x;
 		} foreach ( magazines _vehicle );
-
 
 	};
 };
