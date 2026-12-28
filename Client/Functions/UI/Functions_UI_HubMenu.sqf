@@ -103,12 +103,24 @@ svb_fnc_hub_teardown = {
 		private _nx = ((_mp select 0) - safeZoneX) / safeZoneW;
 		private _ny = ((_mp select 1) - safeZoneY) / safeZoneH;
 		private _ok = (_nx >= 0 && _nx <= 1 && _ny >= 0 && _ny <= 1);
-		if (_ok) then {
+		// Проверка: позиция мыши должна быть в пределах экрана игры, не на рабочем столе
+		// При сворачивании игры getMousePosition возвращает координаты рабочего стола
+		private _safeMinX = safeZoneX;
+		private _safeMaxX = safeZoneX + safeZoneW;
+		private _safeMinY = safeZoneY;
+		private _safeMaxY = safeZoneY + safeZoneH;
+		private _inGameArea = (_mp select 0 >= _safeMinX && _mp select 0 <= _safeMaxX && 
+		                      _mp select 1 >= _safeMinY && _mp select 1 <= _safeMaxY);
+		if (_ok && _inGameArea) then {
 			missionNamespace setVariable ["svb_hub_mouse_saved", [_nx, _ny]];
 			["INFO", format ["MOUSE saved raw:%1 norm:%2", _mp, [_nx, _ny]]] call svb_fnc_hub_log;
 		} else {
-			missionNamespace setVariable ["svb_hub_mouse_saved", nil];
-			["INFO", format ["MOUSE discard raw:%1 norm:%2", _mp, [_nx, _ny]]] call svb_fnc_hub_log;
+			if (!_inGameArea) then {
+				["WARN", format ["MOUSE discard: out of game area raw:%1 norm:[%2,%3]", _mp, _nx, _ny]] call svb_fnc_hub_log;
+			} else {
+				missionNamespace setVariable ["svb_hub_mouse_saved", nil];
+				["WARN", format ["MOUSE discard: invalid coords raw:%1 norm:[%2,%3]", _mp, _nx, _ny]] call svb_fnc_hub_log;
+			};
 		};
 	};
 	missionNamespace setVariable ["svb_hub_open", false];
@@ -131,9 +143,6 @@ svb_fnc_hub_build = {
 	if (_hasSaved) then {
 		setMousePosition _saved;
 		["INFO", format ["MOUSE restore: %1", _saved]] call svb_fnc_hub_log;
-	} else {
-		setMousePosition [0.5, 0.5];
-		["INFO", "MOUSE center"] call svb_fnc_hub_log;
 	};
 
 	// чистим прошлые контролы, чтобы не было дублей при повторном onLoad
@@ -261,7 +270,9 @@ svb_fnc_hub_build = {
 		waitUntil {
 			sleep 0.4;
 			private _open = missionNamespace getVariable ["svb_hub_open", false];
+			if (typeName _open != "BOOL") then { _open = false };
 			private _held = missionNamespace getVariable ["svb_hub_held", false];
+			if (typeName _held != "BOOL") then { _held = false };
 			private _t0 = missionNamespace getVariable ["svb_hub_t0", 0];
 			(!_open) || (visibleMap) || (!isNull findDisplay 49) || (!alive player) || (!_held && (time - _t0 > 15))
 		};
@@ -289,6 +300,8 @@ svb_fnc_hub_keyup = {
 	params ["_disp", "_dik"];
 	if (_dik != 41) exitWith { false };
 	missionNamespace setVariable ["svb_hub_held", false];
+	// Отпустили клавишу — закрыть меню
+	call svb_fnc_hub_hide;
 	true
 };
 
