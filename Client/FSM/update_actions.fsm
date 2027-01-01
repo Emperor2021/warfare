@@ -91,22 +91,7 @@ class FSM
        "CTI_Base_AirInRange = true;" \n
        "CTI_Base_AmmoInRange = true;" \n
        "CTI_Base_RepairInRange = true;*/" \n
-       "" \n
-              "//--- Map info." \n
-       "if (visibleMap) then {" \n
-       "	// SVB: верхняя полоса - название системы. Свой RscStructuredText 899980: движковый 1020 не даёт надёжно центрировать и менять шрифт." \n
-       "	_col = switch (CTI_P_SideJoined) do {case east: {""#FF4444""}; case west: {""#4488FF""}; default {""#FFFFFF""}};" \n
-       "	_d12 = findDisplay 12;" \n
-       "	if (!isNull _d12) then {" \n
-       "		_tb = _d12 displayCtrl 899980;" \n
-       "		if (isNull _tb) then { _tb = _d12 ctrlCreate [""RscStructuredText"", 899980] };" \n
-       "		if (!isNull _tb) then {" \n
-       "			_tb ctrlSetPosition [safezoneX, safezoneY + 0.004, safezoneW, safezoneH * 0.05];" \n
-       "			_tb ctrlSetStructuredText parseText format [""<t align='center' font='PuristaBold' size='1.4' color='%1' shadow='2' shadowColor='#000000'>%2</t>"", _col, localize ""STR_SVB_MapPanel_TopBar""];" \n
-       "			_tb ctrlCommit 0;" \n
-       "		};" \n
-       "	};" \n
-       "};" \n
+       "" \n         
        "// --- 1911 Was here" \n
        "// --- Nuke action" \n
        "if (alive (CTI_P_SideJoined call CTI_CO_FNC_GetSideHQ)) then {" \n

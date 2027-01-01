@@ -1,8 +1,10 @@
 /*
 	Script: Client\Functions\UI\Functions_UI_MapPanel.sqf
 	Alias: svb_fnc_mapPanel_*, svb_fnc_mapHUD_refresh, svb_fnc_moneyText
-	Description: панель управления на основной карте (display 12), левая колонка + HUD-плашка сверху по центру.
+	Description: панель управления на основной карте (display 12): левая колонка разделов
+	             + HUD-плашка 899990 (захват сверху по центру, тикер под ним, отряд справа).
 	Locality: client (hasInterface). Установка: compile из Init_Client.sqf, Map EH идемпотентен.
+	Примечание: название системы (полоса 899980) убрано в Client\FSM\update_actions.fsm, здесь не рисуется.
 	Комментарии по-русски.
 */
 if (!hasInterface) exitWith {};
@@ -16,32 +18,21 @@ svb_fnc_mapPanel_log = {
 	diag_log text format ["[SVB][MAPPANEL][%1][cli:%2 t:%3] %4", _lvl, clientOwner, diag_tickTime toFixed 3, _msg];
 };
 
-// снос остаточного прототипа панели, если он ещё жив в сессии
-if (!isNil "svb_proto_mapmenu") then {
-	private _p = svb_proto_mapmenu;
-	{ if (!isNull _x) then { ctrlDelete _x } } forEach (_p getOrDefault ["refs", []]);
-	private _pe = _p getOrDefault ["ehMap", -1];
-	if (_pe >= 0) then { removeMissionEventHandler ["Map", _pe] };
-	svb_proto_mapmenu = nil;
-};
-
 // снос прошлой установки (повторный init / respawn)
 private _old = missionNamespace getVariable ["svb_mapPanel_state", objNull];
 if (_old isEqualType createHashMap) then {
 	{ if (!isNull _x) then { ctrlDelete _x } } forEach (_old getOrDefault ["refs", []]);
 	private _e = _old getOrDefault ["ehMap", -1];
 	if (_e >= 0) then { removeMissionEventHandler ["Map", _e] };
+	// тумблер слоя HUD живёт на главном дисплее - снимаем, иначе после respawn будет дубль
+	private _eL = _old getOrDefault ["ehLayer", -1];
+	private _d46 = findDisplay 46;
+	if (_eL >= 0 && {!isNull _d46}) then { _d46 displayRemoveEventHandler ["KeyDown", _eL] };
 };
+
 svb_mapPanel_state = createHashMap;
 private _mm = svb_mapPanel_state;
 _mm set ["refs", []]; _mm set ["idc", 890000]; _mm set ["runId", diag_tickTime]; _mm set ["view", "root"];
-
-// снос контрола прототипа HUD (IDC 890100), чтобы не висел рядом с боевым
-private _dInit = findDisplay 12;
-if (!isNull _dInit) then {
-	private _protoHud = _dInit displayCtrl 890100;
-	if (!isNull _protoHud) then { ctrlDelete _protoHud };
-};
 
 // разметка: экранные доли, перевод через SafeZone (резолюция-независимо)
 private _S = 0.7;
@@ -179,7 +170,7 @@ svb_fnc_mapPanel_button = {
 	_b
 };
 
-// заголовок: белый + жёсткая чёрная тень, читается на белом и чёрном
+// заголовок раздела: белый + жёсткая чёрная тень, читается на белом и чёрном
 svb_fnc_mapPanel_header = {
 	params ["_text","_fy"];
 	private _mm = svb_mapPanel_state; private _d = findDisplay 12;
@@ -196,7 +187,7 @@ svb_fnc_mapPanel_header = {
 
 // список по центру высоты; titleKey="" => без заголовка; возвращает кнопки пунктов
 // маркер "__separator__" = увеличенный зазор перед следующей кнопкой
-// ВАЖНО: exitWith внутри forEach прерывает ВЕСЬ цикл (ловушка scope, п.10) - только if/else
+// ВАЖНО: exitWith внутри forEach прерывает ВЕСЬ цикл (ловушка scope) - только if/else
 svb_fnc_mapPanel_list = {
 	params ["_titleKey","_items","_back"];
 	private _mm = svb_mapPanel_state;
@@ -236,8 +227,6 @@ svb_fnc_mapPanel_list = {
 				_labelKey = if (soundVolume < 1) then {"STR_SVB_MapPanel_EarpPlugsOn"} else {"STR_SVB_MapPanel_EarpPlugsOff"};
 			};
 			private _b = [localize _labelKey, [_mm get "x", _y, _mm get "w", _h], _x select 1, 0.16+_forEachIndex*0.03] call svb_fnc_mapPanel_button;
-			// ключ надписи на контроле: ctrlText у shortcut-кнопок не читается, верификация идёт по ключу
-			if (!isNull _b) then { _b setVariable ["svb_label_key", _labelKey] };
 			_created pushBack _b;
 			_y = _y + _h + _gap;
 		};
@@ -332,7 +321,6 @@ svb_fnc_mapPanel_showPage = {
 svb_fnc_mapPanel_root = {
 	private _mm = svb_mapPanel_state;
 	private _com = call CTI_CL_FNC_IsPlayerCommander;
-	_mm set ["lastCom", _com];
 	_mm set ["view", "root"];
 	private _items = []; private _idxs = [];
 	{
@@ -374,28 +362,54 @@ svb_fnc_moneyText = {
 	_out
 };
 
-// HUD-плашка на карте: создаёт/обновляет контрол 899990 (вне диапазона IDC панели)
+// HUD-плашка на карте: контрол 899990, слой не ест мышь, тумблер Ctrl+H
 svb_fnc_mapHUD_refresh = {
 	if (!hasInterface) exitWith {};
 	// ранний JIP: данные миссии ещё не поднялись - тихо ждём следующий тик
-	if (isNil "CTI_CL_FNC_GetMissionTime" || {isNil "CTI_CO_FNC_GetTownsResources"} || {isNil "CTI_CL_FNC_GetPlayerIncome"} || {isNil "CTI_CL_FNC_GetSkillAI"} || {isNil "CTI_Towns"} || {isNil "CTI_P_SideJoined"}) exitWith {};
+	if (isNil "CTI_CL_FNC_GetMissionTime" || {isNil "CTI_CO_FNC_GetTownsResources"} || {isNil "CTI_CL_FNC_GetPlayerIncome"} || {isNil "CTI_CL_FNC_GetSkillAI"} || {isNil "CTI_CL_FNC_GetGroupSize"} || {isNil "CTI_Towns"} || {isNil "CTI_P_SideJoined"} || {isNil "CTI_P_SideID"}) exitWith {};
 	private _d = findDisplay 12;
 	if (isNull _d) exitWith {};
-	private _barBlocker = _d displayCtrl 899980;
-	if (!isNull _barBlocker && {ctrlEnabled _barBlocker}) then { _barBlocker ctrlEnable false };
+
+	private _mm = missionNamespace getVariable ["svb_mapPanel_state", createHashMap];
+	if !(_mm isEqualType createHashMap) then { _mm = createHashMap };
+
 	private _c = _d displayCtrl 899990;
 	if (isNull _c) then { _c = _d ctrlCreate ["RscStructuredText", 899990] };
 	if (isNull _c) exitWith { ["ERROR", "HUD: ctrlCreate failed"] call svb_fnc_mapPanel_log };
+	// enabled статик перехватывает мышь над картой - отключаем, иначе не поставить маркер
+	if (ctrlEnabled _c) then { _c ctrlEnable false };
 
-	// ГЛАВНЫЙ ФИКС: GetMissionTime отдаёт то число (53), то строку с ведущим нулём ("05").
-	// parseNumber str "05" = 0, потому что str оборачивает строку в кавычки.
-	// Поэтому: число берём как есть, строку парсим напрямую.
+	// тумблер слоя: Ctrl+H, регистрируем один раз, состояние переживает закрытие карты
+	if ((_mm getOrDefault ["ehLayer", -1]) < 0) then {
+		private _d46 = findDisplay 46;
+		if (!isNull _d46) then {
+			private _eL = _d46 displayAddEventHandler ["KeyDown", {
+				params ["_dsp", "_dik", "_shift", "_ctrl", "_alt"];
+				private _handled = false;
+				if (visibleMap && {_ctrl} && {_dik == 35}) then { // 35 = DIK_H
+					private _m = missionNamespace getVariable ["svb_mapPanel_state", createHashMap];
+					if (_m isEqualType createHashMap) then {
+						private _on = !(_m getOrDefault ["hudLayerOn", true]);
+						_m set ["hudLayerOn", _on];
+						["INFO", format ["HUD layer:%1", _on]] call svb_fnc_mapPanel_log;
+					};
+					_handled = true;
+				};
+				_handled
+			}];
+			_mm set ["ehLayer", _eL];
+			["INFO", format ["HUD: layer toggle Ctrl+H, eh:%1", _eL]] call svb_fnc_mapPanel_log;
+		};
+	};
+	if !(_mm getOrDefault ["hudLayerOn", true]) exitWith { if (ctrlShown _c) then { _c ctrlShow false } };
+	if !(ctrlShown _c) then { _c ctrlShow true };
+
+	// GetMissionTime отдаёт то число, то строку с ведущим нулём - парсим напрямую
 	private _num = {
 		if (_this isEqualType 0) exitWith { _this };
 		if (_this isEqualType "") exitWith { parseNumber _this };
 		0
 	};
-
 	private _time = call CTI_CL_FNC_GetMissionTime;
 	private _days = 0; private _hours = 0; private _mins = 0; private _secs = 0;
 	if (_time isEqualType [] && {count _time >= 3}) then {
@@ -404,7 +418,6 @@ svb_fnc_mapHUD_refresh = {
 		_mins = (_time select 2) call _num;
 		if (count _time >= 4) then { _secs = (_time select 3) call _num };
 	};
-
 	private _maxHours = missionNamespace getVariable ["CTI_MAX_MISSION_TIME", 0];
 	if !(_maxHours isEqualType 0) then { _maxHours = 0 };
 	private _passedSec = _days * 86400 + _hours * 3600 + _mins * 60 + _secs;
@@ -415,30 +428,60 @@ svb_fnc_mapHUD_refresh = {
 		private _lh = floor (_leftSec / 3600);
 		private _lm = floor ((_leftSec mod 3600) / 60);
 		private _ls = floor (_leftSec mod 60);
-		// ЧЧ:ММ:СС - секунды видны, чтобы было понятно, что таймер идёт
 		_leftStr = format ["%1:%2:%3",
 			if (_lh < 10) then {"0" + str _lh} else {str _lh},
 			if (_lm < 10) then {"0" + str _lm} else {str _lm},
-			if (_ls < 10) then {"0" + str _ls} else {str _ls}
-		];
-	};
-	private _maxStr = format ["%1:00:00", _maxHours];
-
-	// трассировка раз в минуту (когда секунды обнулились), не каждый тик
-	if (_secs == 0) then {
-		["INFO", format ["TIME raw:%1 parsed d:%2 h:%3 m:%4 s:%5 passed:%6 left:%7", _time, _days, _hours, _mins, _secs, _passedSec, _leftSec]] call svb_fnc_mapPanel_log;
+			if (_ls < 10) then {"0" + str _ls} else {str _ls}];
 	};
 
-	private _sideIncome = (CTI_P_SideJoined) call CTI_CO_FNC_GetTownsResources;
-	private _playerIncome = call CTI_CL_FNC_GetPlayerIncome;
+	// города и доход меняются медленно: считаем раз в 5 секунд (замер: 88 городов ~1 мс)
+	private _sideIncome = _mm getOrDefault ["hudSideIncome", -1];
+	private _friendlyTowns = _mm getOrDefault ["hudFriendly", -1];
+	private _totalValue = _mm getOrDefault ["hudTotalValue", 0];
+	private _ourValue = _mm getOrDefault ["hudOurValue", 0];
+	if (diag_tickTime - (_mm getOrDefault ["hudCacheT", -100]) >= 5) then {
+		// GetSideUpgrades знает только west/east, на civilian/resistance вернёт [] и уронит select
+		if (CTI_P_SideJoined in [west, east]) then {
+			_sideIncome = (CTI_P_SideJoined) call CTI_CO_FNC_GetTownsResources;
+			if !(_sideIncome isEqualType 0) then { _sideIncome = -1 };
+		} else {
+			_sideIncome = -1;
+		};
+		private _ft = (CTI_P_SideJoined) call CTI_CO_FNC_GetFriendlyTowns;
+		_friendlyTowns = if (_ft isEqualType []) then { count _ft } else { -1 };
+		// ценность городов - основной показатель победы (update_victory.fsm:98), города справочно
+		_totalValue = 0;
+		_ourValue = 0;
+		{
+			private _val = _x getVariable ["cti_town_value", 0];
+			if (_val isEqualType 0) then {
+				_totalValue = _totalValue + _val;
+				private _sid = _x getVariable ["cti_town_sideID", -1];
+				if (_sid isEqualType 0 && {_sid == CTI_P_SideID}) then { _ourValue = _ourValue + _val };
+			};
+		} forEach CTI_Towns;
+		_mm set ["hudSideIncome", _sideIncome];
+		_mm set ["hudFriendly", _friendlyTowns];
+		_mm set ["hudTotalValue", _totalValue];
+		_mm set ["hudOurValue", _ourValue];
+		_mm set ["hudCacheT", diag_tickTime];
+	};
+
+	// победа в update_victory.fsm: все города (стр.92) ИЛИ ценность строго больше 75% (стр.98)
 	private _totalTowns = count (missionNamespace getVariable ["CTI_Towns", []]);
-	private _friendlyTowns = count ((CTI_P_SideJoined) call CTI_CO_FNC_GetFriendlyTowns);
-	private _victoryPercent = missionNamespace getVariable ["CTI_VICTORY_TOWN_PERCENTAGE", 0.7];
-	if !(_victoryPercent isEqualType 0) then { _victoryPercent = 0.7 };
-	private _victoryTowns = floor (_totalTowns * _victoryPercent);
-	private _remaining = _victoryTowns - _friendlyTowns;
+	private _townsLeft = if (_friendlyTowns >= 0) then { (_totalTowns - _friendlyTowns) max 0 } else { -1 };
+	private _needValue = floor (_totalValue * 0.75) + 1;
+	private _valueLeft = (_needValue - _ourValue) max 0;
+	// процент и остаток считаем по ценности: по ней миссия заканчивается раньше, чем по всем городам
+	private _pct = if (_totalValue > 0) then { round (_ourValue / _totalValue * 100) } else { 0 };
+	private _frText = if (_friendlyTowns >= 0) then { str _friendlyTowns } else { "--" };
+	private _won = (_totalTowns > 0 && {_friendlyTowns >= _totalTowns}) || {(_totalValue > 0) && {_ourValue >= _needValue}};
+	private _restColor = if (_won) then { "#7CFC00" } else { "#e8bd12" };
+	private _restText = if (_totalValue <= 0) then { "--" } else { if (_won) then { localize "STR_SVB_MapPanel_HUD_Victory" } else { str _valueLeft } };
+	private _sideIncomeText = if (_sideIncome >= 0) then { [_sideIncome] call svb_fnc_moneyText } else { "--" };
 
-	// КШМ: та же формула, что в update_actions.fsm (база x прошедшие часы), а не сырая база
+	private _playerIncome = call CTI_CL_FNC_GetPlayerIncome;
+	// КШМ: та же формула, что в update_actions.fsm (база x прошедшие часы)
 	private _hqBase = missionNamespace getVariable ["CTI_BASE_HQ_REPAIR_PRICE", 0];
 	if !(_hqBase isEqualType 0) then { _hqBase = 0 };
 	private _hqCost = round (_hqBase * (time / 60 / 60));
@@ -448,33 +491,44 @@ svb_fnc_mapHUD_refresh = {
 	if !(_aiSkill isEqualType 0) then { _aiSkill = 0 };
 	_aiSkill = (round (_aiSkill * 100)) / 100;
 
-	// цвет по стороне: восток красный, запад синий
+	// отряд: численность из штатной CTI_CL_FNC_GetGroupSize (база параметра + 1 за каждые 100 очков)
+	private _squadMax = call CTI_CL_FNC_GetGroupSize;
+	if !(_squadMax isEqualType 0) then { _squadMax = 0 };
+	private _gsParam = missionNamespace getVariable ["CTI_PLAYERS_GROUPSIZE", 0];
+	if !(_gsParam isEqualType 0) then { _gsParam = 0 };
+	private _score = if (isNull player) then {0} else {score player};
+	if !(_score isEqualType 0) then { _score = 0 };
+	private _toNext = 0;
+	if (_gsParam > 100) then {
+		// следующий порог = (текущий бонус + 1) * 100, остаток считаем от него (score бывает и минусовым)
+		_toNext = ceil ((((floor (_score / 100)) + 1) * 100) - _score);
+	};
+	private _toNextText = if (_gsParam > 100) then { str _toNext } else { "-" };
+
 	private _sideColor = switch (CTI_P_SideJoined) do {
 		case east: {"#FF4444"};
 		case west: {"#4488FF"};
 		default {"#FFFFFF"};
 	};
-	// остаток меньше часа - тревожный красный, иначе янтарный
 	private _timeColor = if (_leftSec >= 0 && {_leftSec < 3600}) then {"#FF4444"} else {"#e8bd12"};
 
-	private _open = format ["<t align='center' font='PuristaBold' size='1.15' color='%1' shadow='2' shadowColor='#000000'>", _sideColor];
-	private _body = format [
+	// вся вёрстка в ключе локализации: захват и тикер по центру, отряд справа
+	private _text = format [
 		localize "STR_SVB_MapPanel_HUD",
-		_timeColor, _leftStr, _maxStr,
-		[_sideIncome] call svb_fnc_moneyText, [_playerIncome] call svb_fnc_moneyText,
-		_totalTowns, _friendlyTowns,
-		if (_remaining > 0) then {str _remaining} else {localize "STR_SVB_MapPanel_HUD_Victory"},
-		[_hqCost] call svb_fnc_moneyText, _aiSkill toFixed 2
+		_sideColor, _frText, _totalTowns, _pct, _restColor, _restText,
+		_timeColor, _leftStr, _maxHours,
+		_sideIncomeText, [_playerIncome] call svb_fnc_moneyText, [_hqCost] call svb_fnc_moneyText,
+		_aiSkill toFixed 2, _squadMax, _toNextText
 	];
-	private _text = _open + _body + "</t>";
 
-	private _width = 0.9;
-	private _height = 0.24;
-	private _x = safezoneX + (safezoneW - _width) / 2;
-	private _y = safezoneY + 0.10;
-	_c ctrlSetPosition [_x, _y, _width, _height];
+	_c ctrlSetPosition [safezoneX + 0.01, safezoneY + 0.006, safezoneW - 0.02, 0.24];
 	_c ctrlSetStructuredText parseText _text;
 	_c ctrlCommit 0;
+
+	// трассировка раз в минуту, не каждый тик
+	if (_secs == 0) then {
+		["INFO", format ["HUD towns:%1/%2 left:%3 value:%4/%5 income:%6 skill:%7 size:%8 score:%9 toNext:%10", _friendlyTowns, _totalTowns, _townsLeft, _ourValue, _needValue, _sideIncome, _aiSkill, _squadMax, _score, _toNextText]] call svb_fnc_mapPanel_log;
+	};
 };
 
 // монитор командования + обновление HUD раз в секунду пока карта открыта
@@ -484,19 +538,17 @@ svb_fnc_mapPanel_monitor = {
 	private _gen = (_mm getOrDefault ["monGen", 0]) + 1;
 	_mm set ["monGen", _gen];
 	private _last = call CTI_CL_FNC_IsPlayerCommander;
-	_mm set ["lastCom", _last];
 	while {
 		visibleMap
 		&& !isNil "svb_mapPanel_state"
 		&& (svb_mapPanel_state getOrDefault ["runId", -1]) == _my
 		&& (svb_mapPanel_state getOrDefault ["monGen", -1]) == _gen
 	} do {
+		[] call svb_fnc_mapHUD_refresh; // HUD: сразу при открытии карты, дальше 1 Гц
 		sleep 1;
-		[] call svb_fnc_mapHUD_refresh; // HUD: 1 Гц, только при открытой карте
 		private _com = call CTI_CL_FNC_IsPlayerCommander;
 		if (_com != _last) then {
 			_last = _com;
-			_mm set ["lastCom", _com];
 			private _v = _mm getOrDefault ["view", "root"];
 			if (!_com && (_v isEqualType 0) && {_v == 0}) then { _mm set ["view", "root"] };
 			["INFO", format ["COM changed -> %1", _com]] call svb_fnc_mapPanel_log;
@@ -518,8 +570,7 @@ private _eh = addMissionEventHandler ["Map", {
 			if (isNull findDisplay 12) exitWith { ["ERROR", "map open timeout"] call svb_fnc_mapPanel_log };
 			sleep 0.05;
 			[] call svb_fnc_mapPanel_drawCurrent;
-			[] call svb_fnc_mapHUD_refresh;
-			[] spawn svb_fnc_mapPanel_monitor;
+			[] spawn svb_fnc_mapPanel_monitor; // монитор сам сразу обновит HUD
 		};
 	};
 }];
@@ -527,7 +578,6 @@ _mm set ["ehMap", _eh];
 
 if (!isNull findDisplay 12) then {
 	[] call svb_fnc_mapPanel_drawCurrent;
-	[] call svb_fnc_mapHUD_refresh;
 	[] spawn svb_fnc_mapPanel_monitor;
 };
 ["INFO", format ["INSTALLED MapEH:%1", _eh]] call svb_fnc_mapPanel_log;

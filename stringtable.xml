@@ -3325,10 +3325,10 @@
 		<Key ID="STR_SVB_MapPanel_DenyANET"><Original>AdvNet disabled</Original><Russian>AdvNet выключен</Russian></Key>
 		<Key ID="STR_SVB_MapPanel_DenyVoteTutorial"><Original>Voting after tutorial</Original><Russian>Голосование после туториала</Russian></Key>
 
-				<Key ID="STR_SVB_MapPanel_HUD">
-			<Original>Time left: &lt;t color='%1'&gt;%2&lt;/t&gt; of %3&lt;br/&gt;Income: side %4$ / player %5$&lt;br/&gt;Towns: %6 total / %7 captured / %8 left&lt;br/&gt;HQ: %9$ | Bot skill: %10</Original>
-			<Russian>До конца: &lt;t color='%1'&gt;%2&lt;/t&gt; из %3&lt;br/&gt;Доход: сторона %4$ / игрок %5$&lt;br/&gt;Города: %6 всего / %7 захвачено / остаток %8&lt;br/&gt;КШМ: %9$ | Навык ботов: %10</Russian>
-				</Key>
+		<Key ID="STR_SVB_MapPanel_HUD">
+			<Original>&lt;t align='center' font='PuristaBold' size='1.25' color='#DDDDDD' shadow='2' shadowColor='#000000'&gt;CAPTURE &lt;t color='%1'&gt;%2&lt;/t&gt;/%3   |   TO VICTORY &lt;t color='%5'&gt;%6&lt;/t&gt; value (%4%%)&lt;/t&gt;&lt;br/&gt;&lt;t align='center' font='PuristaBold' size='0.95' color='#BBBBBB' shadow='2' shadowColor='#000000'&gt;T-&lt;t color='%7'&gt;%8&lt;/t&gt; / %9:00:00   |   $%10 side / $%11 player   |   HQ $%12&lt;/t&gt;&lt;br/&gt;&lt;t align='right' font='PuristaBold' size='1.0' color='%1' shadow='2' shadowColor='#000000'&gt;SQUAD&lt;br/&gt;&lt;t color='#FFFFFF'&gt;Skill %13   Size %14&lt;/t&gt;&lt;br/&gt;&lt;t color='#e8bd12' size='0.85'&gt;%15 score left for +1&lt;/t&gt;&lt;/t&gt;</Original>
+			<Russian>&lt;t align='center' font='PuristaBold' size='1.25' color='#DDDDDD' shadow='2' shadowColor='#000000'&gt;ЗАХВАТ &lt;t color='%1'&gt;%2&lt;/t&gt;/%3   |   ДО ПОБЕДЫ &lt;t color='%5'&gt;%6&lt;/t&gt; ценности (%4%%)&lt;/t&gt;&lt;br/&gt;&lt;t align='center' font='PuristaBold' size='0.95' color='#BBBBBB' shadow='2' shadowColor='#000000'&gt;T-&lt;t color='%7'&gt;%8&lt;/t&gt; / %9:00:00   |   $%10 сторона / $%11 игрок   |   КШМ $%12&lt;/t&gt;&lt;br/&gt;&lt;t align='right' font='PuristaBold' size='1.0' color='%1' shadow='2' shadowColor='#000000'&gt;ОТРЯД&lt;br/&gt;&lt;t color='#FFFFFF'&gt;Навык %13   Численность %14&lt;/t&gt;&lt;br/&gt;&lt;t color='#e8bd12' size='0.85'&gt;до +1: %15 очков&lt;/t&gt;&lt;/t&gt;</Russian>
+		</Key>
 
 		<Key ID="STR_SVB_MapPanel_HUD_NoLimit"><Original>no limit</Original><Russian>без лимита</Russian></Key>
 		<Key ID="STR_SVB_MapPanel_HUD_Victory"><Original>VICTORY</Original><Russian>ПОБЕДА</Russian></Key>
